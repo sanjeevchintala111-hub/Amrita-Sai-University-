@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Home } from 'lucide-react';
 import { NAV_ITEMS } from '../data/siteData';
+import { TW } from '../utils/tw';
 
 export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
   const [openMenuId, setOpenMenuId] = useState(null);
@@ -27,14 +28,19 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
     onSelectTab(item.id);
   };
 
+  const dropdownItemBase =
+    'flex items-center justify-between gap-2.5 w-full text-left bg-transparent border-0 rounded-lg px-3.5 py-2.5 text-[13px] font-semibold text-ink-900 leading-[1.35] transition-colors duration-120 hover:bg-sage-100 hover:text-sage-800';
+
   return (
     <nav
       ref={navRef}
-      className={`main-nav ${mobileMenuOpen ? 'main-nav--open' : ''}`}
+      className={`main-nav bg-sage-50 border-t border-sage-100 border-b border-sage-300 relative z-25 ${
+        mobileMenuOpen ? 'block' : 'max-[900px]:hidden'
+      }`}
       aria-label="Primary navigation"
     >
-      <div className="container">
-        <ul className="main-nav__list">
+      <div className={TW.container}>
+        <ul className="flex items-stretch justify-between list-none m-0 p-0 min-h-[46px] gap-0.5 max-[900px]:flex-col max-[900px]:py-2">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             const hasDropdown = Boolean(item.subItems?.length);
@@ -47,16 +53,22 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
             return (
               <li
                 key={item.id}
-                className="main-nav__item"
+                className="relative flex items-stretch max-[900px]:flex-col"
                 onMouseEnter={() => hasDropdown && openMenu(item.id)}
                 onMouseLeave={() => hasDropdown && setOpenMenuId(null)}
               >
                 <button
                   type="button"
-                  className={`main-nav__link ${
-                    item.iconOnly ? 'main-nav__link--icon-only' : ''
-                  } ${isActive ? 'main-nav__link--active' : ''} ${
-                    isMenuOpen ? 'main-nav__link--hovered' : ''
+                  className={`inline-flex items-center gap-1 bg-transparent border-0 border-b-[2.5px] border-b-transparent text-[13px] max-[1120px]:text-[12px] font-semibold transition-colors duration-150 whitespace-nowrap hover:text-ink-900 hover:bg-sage-100 max-[900px]:w-full max-[900px]:px-4 max-[900px]:py-[11px] max-[900px]:border-b-0 max-[900px]:border-l-[3px] max-[900px]:border-l-transparent ${
+                    item.iconOnly
+                      ? 'px-3.5 max-[1120px]:px-2.5 max-[900px]:justify-start'
+                      : 'px-[9px] max-[1120px]:px-1.5 max-[900px]:justify-between'
+                  } ${
+                    isActive
+                      ? 'bg-sage-100 text-ink-900 border-b-sage-700 max-[900px]:border-l-sage-700'
+                      : isMenuOpen
+                        ? 'text-sage-700'
+                        : 'text-ink-900'
                   }`}
                   aria-label={item.iconOnly ? item.label : undefined}
                   aria-current={isActive ? 'page' : undefined}
@@ -69,19 +81,31 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
                     <ChevronDown
                       size={13}
                       strokeWidth={2}
-                      className={`main-nav__chevron ${isMenuOpen ? 'main-nav__chevron--open' : ''}`}
+                      className={`transition-transform duration-150 shrink-0 ${
+                        isMenuOpen ? 'rotate-180 text-sage-900' : 'text-sage-700'
+                      }`}
                     />
                   )}
                 </button>
 
                 {hasDropdown && isMenuOpen && (
                   <div
-                    className={`main-nav__dropdown ${
-                      hasNestedColumn ? 'main-nav__dropdown--mega' : ''
-                    } ${item.alignRight ? 'main-nav__dropdown--right' : ''}`}
+                    className={`absolute top-full z-50 bg-white border-2 border-sage-300 rounded-xl shadow-[0_14px_34px_rgba(43,56,45,0.14)] max-[900px]:static max-[900px]:block max-[900px]:min-w-0 max-[900px]:shadow-none max-[900px]:border-0 max-[900px]:rounded-none max-[900px]:bg-cream-100 max-[900px]:pt-1 max-[900px]:pb-2 max-[900px]:pl-5 ${
+                      item.alignRight ? 'left-auto right-0' : 'left-0'
+                    } ${
+                      hasNestedColumn
+                        ? 'grid grid-cols-[270px_260px] min-w-[550px] p-3 gap-2'
+                        : 'min-w-[240px] p-2.5'
+                    }`}
                     role="menu"
                   >
-                    <div className="main-nav__dropdown-col">
+                    <div
+                      className={`flex flex-col gap-1 ${
+                        hasNestedColumn
+                          ? 'pr-2.5 border-r border-sage-100 max-[900px]:pr-0 max-[900px]:border-r-0'
+                          : ''
+                      }`}
+                    >
                       {item.subItems.map((sub, idx) => {
                         const isSubActive = hasNestedColumn && idx === activeSubIndex;
                         return (
@@ -89,8 +113,8 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
                             key={sub.label}
                             type="button"
                             role="menuitem"
-                            className={`main-nav__dropdown-item ${
-                              isSubActive ? 'main-nav__dropdown-item--active' : ''
+                            className={`${dropdownItemBase} ${
+                              isSubActive ? 'bg-sage-100 text-sage-800' : ''
                             }`}
                             onMouseEnter={() => setActiveSubIndex(idx)}
                             onClick={() => {
@@ -103,7 +127,7 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
                               <ChevronDown
                                 size={14}
                                 strokeWidth={2}
-                                className="main-nav__sub-chevron"
+                                className="text-sage-700 shrink-0"
                               />
                             )}
                           </button>
@@ -112,13 +136,13 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
                     </div>
 
                     {hasNestedColumn && (
-                      <div className="main-nav__dropdown-subcol">
+                      <div className="flex flex-col gap-1 pl-1.5 max-[900px]:pl-3.5">
                         {nestedChildren.map((childLabel) => (
                           <button
                             key={childLabel}
                             type="button"
                             role="menuitem"
-                            className="main-nav__dropdown-item"
+                            className={dropdownItemBase}
                             onClick={() => {
                               setOpenMenuId(null);
                               onSelectTab(item.id, childLabel);

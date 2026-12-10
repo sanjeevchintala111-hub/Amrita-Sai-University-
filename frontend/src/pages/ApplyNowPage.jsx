@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PageHero from '../components/PageHero';
 import { submitFormToDb } from '../utils/cmsStore';
+import { TW } from '../utils/tw';
 
 export default function ApplyNowPage({ onBackHome }) {
   const [submitted, setSubmitted] = useState(false);
@@ -13,7 +14,7 @@ export default function ApplyNowPage({ onBackHome }) {
   });
 
   return (
-    <div className="inner-page">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="ADMISSIONS 2026–27 • COUNSELLING CODE: ASIP"
         title="Apply Now"
@@ -23,26 +24,26 @@ export default function ApplyNowPage({ onBackHome }) {
         onBackHome={onBackHome}
       />
 
-      <section className="page-band">
-        <div className="container">
-          <div className="bordered-card bordered-card--accent-navy" style={{ maxWidth: '760px' }}>
-            <h2 className="section-title">Online Admissions Application</h2>
+      <section className={TW.pageBand}>
+        <div className={TW.container}>
+          <div className={`${TW.borderedCard} max-w-[760px]`}>
+            <h2 className={TW.sectionTitle}>Online Admissions Application</h2>
             {submitted ? (
-              <div className="success-banner mt-16">
+              <div className={`${TW.successBanner} mt-4`}>
                 Thank you, <strong>{form.fullName}</strong>! Your application for{' '}
                 <strong>{form.program}</strong> ({form.quota}) has been received. Our
                 admissions office will contact you at <strong>{form.phone}</strong>.
               </div>
             ) : (
               <form
-                className="stack-form mt-16"
+                className={`${TW.stackForm} mt-4`}
                 onSubmit={async (e) => {
                   e.preventDefault();
                   await submitFormToDb('apply-now', form);
                   setSubmitted(true);
                 }}
               >
-                <div className="field-group">
+                <div className={TW.fieldGroup}>
                   <label htmlFor="ap-name">Applicant Full Name</label>
                   <input
                     id="ap-name"
@@ -54,8 +55,8 @@ export default function ApplyNowPage({ onBackHome }) {
                   />
                 </div>
 
-                <div className="two-col-grid">
-                  <div className="field-group">
+                <div className={TW.grid2}>
+                  <div className={TW.fieldGroup}>
                     <label htmlFor="ap-email">Email Address</label>
                     <input
                       id="ap-email"
@@ -66,7 +67,7 @@ export default function ApplyNowPage({ onBackHome }) {
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                     />
                   </div>
-                  <div className="field-group">
+                  <div className={TW.fieldGroup}>
                     <label htmlFor="ap-phone">Mobile Number</label>
                     <input
                       id="ap-phone"
@@ -79,8 +80,8 @@ export default function ApplyNowPage({ onBackHome }) {
                   </div>
                 </div>
 
-                <div className="two-col-grid">
-                  <div className="field-group">
+                <div className={TW.grid2}>
+                  <div className={TW.fieldGroup}>
                     <label htmlFor="ap-prog">Program</label>
                     <select
                       id="ap-prog"
@@ -95,7 +96,7 @@ export default function ApplyNowPage({ onBackHome }) {
                       <option>M.Tech / MBA / MCA / Polytechnic Diploma</option>
                     </select>
                   </div>
-                  <div className="field-group">
+                  <div className={TW.fieldGroup}>
                     <label htmlFor="ap-quota">Admission Category</label>
                     <select
                       id="ap-quota"
@@ -109,7 +110,7 @@ export default function ApplyNowPage({ onBackHome }) {
                   </div>
                 </div>
 
-                <button type="submit" className="btn-primary-navy">
+                <button type="submit" className={TW.btnPrimary}>
                   Submit Application
                 </button>
               </form>

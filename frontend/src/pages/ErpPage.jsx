@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import PageHero from '../components/PageHero';
+import { TW } from '../utils/tw';
 
 export default function ErpPage({ onBackHome }) {
   const [role, setRole] = useState('Student');
   const [notice, setNotice] = useState('');
 
   return (
-    <div className="inner-page">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="DIGITAL CAMPUS"
         title="Campus ERP Portal"
@@ -16,15 +17,15 @@ export default function ErpPage({ onBackHome }) {
         onBackHome={onBackHome}
       />
 
-      <section className="page-band">
-        <div className="container">
-          <div className="bordered-card bordered-card--accent-navy" style={{ maxWidth: '520px' }}>
-            <div className="pill-tabs">
+      <section className={TW.pageBand}>
+        <div className={TW.container}>
+          <div className={`${TW.borderedCard} max-w-[520px]`}>
+            <div className={TW.pillTabs}>
               {['Student', 'Parent', 'Faculty'].map((item) => (
                 <button
                   key={item}
                   type="button"
-                  className={`pill-tab ${role === item ? 'pill-tab--active' : ''}`}
+                  className={role === item ? TW.pillTabActive : TW.pillTab}
                   onClick={() => {
                     setRole(item);
                     setNotice('');
@@ -36,26 +37,26 @@ export default function ErpPage({ onBackHome }) {
             </div>
 
             <form
-              className="stack-form mt-16"
+              className={`${TW.stackForm} mt-4`}
               onSubmit={(e) => {
                 e.preventDefault();
                 setNotice(`Connect your live ${role} ERP endpoint to authenticate credentials.`);
               }}
             >
-              <div className="field-group">
+              <div className={TW.fieldGroup}>
                 <label htmlFor="erp-id">{role} ID / Roll Number</label>
                 <input id="erp-id" type="text" required placeholder="e.g. 24AS1A0501" />
               </div>
-              <div className="field-group">
+              <div className={TW.fieldGroup}>
                 <label htmlFor="erp-pass">Password</label>
                 <input id="erp-pass" type="password" required placeholder="Enter password" />
               </div>
-              <button type="submit" className="btn-primary-navy">
+              <button type="submit" className={TW.btnPrimary}>
                 Sign In to {role} ERP
               </button>
             </form>
 
-            {notice && <div className="success-banner mt-16">{notice}</div>}
+            {notice && <div className={`${TW.successBanner} mt-4`}>{notice}</div>}
           </div>
         </div>
       </section>

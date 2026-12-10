@@ -1,5 +1,6 @@
 import { ExternalLink, MapPin } from 'lucide-react';
 import PageHero from '../components/PageHero';
+import { TW } from '../utils/tw';
 
 const CAMPUS_MAP_EMBED_URL =
   'https://maps.google.com/maps?q=Amrita+Sai+Institute+of+Science+and+Technology,+Paritala,+Andhra+Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed';
@@ -8,7 +9,7 @@ const CAMPUS_MAP_DIRECT_URL =
 
 export default function LocationMapPage({ onBackHome }) {
   return (
-    <div className="inner-page">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="CAMPUS LOCATION"
         title="Live Campus Location — Paritala, Andhra Pradesh"
@@ -18,11 +19,11 @@ export default function LocationMapPage({ onBackHome }) {
         onBackHome={onBackHome}
       />
 
-      <section className="page-band">
-        <div className="container">
-          <div className="live-map-wrap">
-            <div className="live-map-actions">
-              <span className="live-map-address">
+      <section className={TW.pageBand}>
+        <div className={TW.container}>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between flex-wrap gap-3">
+              <span className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-700">
                 <MapPin size={16} />
                 <span>
                   Amrita Sai Institute of Science and Technology, Paritala, Andhra Pradesh 521180
@@ -32,18 +33,18 @@ export default function LocationMapPage({ onBackHome }) {
                 href={CAMPUS_MAP_DIRECT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="live-map-external"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[7px] bg-gold-400 text-ink-900 text-[13px] font-semibold transition-colors duration-150 hover:bg-[#e4b657]"
               >
                 <span>Open in Google Maps</span>
                 <ExternalLink size={14} />
               </a>
             </div>
 
-            <div className="live-map-frame-box">
+            <div className="w-full h-[540px] rounded-[10px] overflow-hidden border border-border-soft bg-cream-100">
               <iframe
                 title="Amrita Sai Institute of Science and Technology Live Map"
                 src={CAMPUS_MAP_EMBED_URL}
-                className="live-map-iframe"
+                className="w-full h-full border-0 block"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

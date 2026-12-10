@@ -3,11 +3,16 @@ import { MapPin, Search } from 'lucide-react';
 import { TOP_UTILITY_LINKS, SEARCHABLE_PAGES } from '../data/siteData';
 
 function SocialIcons({ onOpenMap }) {
+  const linkClass =
+    'inline-flex items-center justify-center text-sage-100 transition-colors duration-150 hover:text-white';
   return (
-    <div className="top-bar__socials" aria-label="Social media and location">
+    <div
+      className="inline-flex items-center gap-2.5 max-[560px]:hidden"
+      aria-label="Social media and location"
+    >
       <a
         href="#facebook"
-        className="top-bar__social-link"
+        className={linkClass}
         aria-label="Facebook"
         onClick={(e) => e.preventDefault()}
       >
@@ -17,7 +22,7 @@ function SocialIcons({ onOpenMap }) {
       </a>
       <a
         href="#instagram"
-        className="top-bar__social-link"
+        className={linkClass}
         aria-label="Instagram"
         onClick={(e) => e.preventDefault()}
       >
@@ -29,7 +34,7 @@ function SocialIcons({ onOpenMap }) {
       </a>
       <a
         href="#youtube"
-        className="top-bar__social-link"
+        className={linkClass}
         aria-label="YouTube"
         onClick={(e) => e.preventDefault()}
       >
@@ -40,7 +45,7 @@ function SocialIcons({ onOpenMap }) {
       </a>
       <a
         href="#linkedin"
-        className="top-bar__social-link"
+        className={linkClass}
         aria-label="LinkedIn"
         onClick={(e) => e.preventDefault()}
       >
@@ -51,7 +56,7 @@ function SocialIcons({ onOpenMap }) {
       </a>
       <button
         type="button"
-        className="top-bar__social-link top-bar__map-btn"
+        className={`${linkClass} bg-transparent border-0 p-0`}
         aria-label="Open live Google Map location"
         title="View live campus location on Google Maps"
         onClick={onOpenMap}
@@ -87,28 +92,34 @@ export default function TopBar({ onSelectSection }) {
   }, []);
 
   return (
-    <div className="top-bar">
-      <div className="top-bar__inner">
-        <div className="top-bar__left">
+    <div className="top-bar bg-sage-700 text-sage-50 text-[12px] h-10 flex items-center relative z-40">
+      <div className="w-full px-7 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
           <button
             type="button"
-            className="top-bar__location top-bar__location-btn"
+            className="inline-flex items-center gap-1.5 text-sage-50 font-normal whitespace-nowrap bg-transparent border-0 p-0 text-[inherit] transition-colors duration-150 hover:text-gold-400"
             onClick={() => onSelectSection('location-map')}
           >
             <MapPin size={12} strokeWidth={2} />
             <span>Paritala, Andhra Pradesh</span>
           </button>
-          <span className="top-bar__divider" aria-hidden="true" />
+          <span
+            className="w-px h-3.5 bg-white/18 max-[560px]:hidden"
+            aria-hidden="true"
+          />
           <SocialIcons onOpenMap={() => onSelectSection('location-map')} />
         </div>
 
-        <div className="top-bar__right">
-          <nav className="top-bar__links" aria-label="Institutional quick links">
+        <div className="flex items-center gap-5">
+          <nav
+            className="flex items-center gap-[18px] max-[900px]:hidden"
+            aria-label="Institutional quick links"
+          >
             {TOP_UTILITY_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="top-bar__link"
+                className="text-sage-50 font-medium text-[11.5px] tracking-[0.01em] transition-colors duration-150 whitespace-nowrap hover:text-sage-100"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectSection(link.href.replace('#', ''));
@@ -119,12 +130,15 @@ export default function TopBar({ onSelectSection }) {
             ))}
           </nav>
 
-          <div className="top-bar__search-wrap" ref={searchWrapRef}>
-            <label className="top-bar__search" aria-label="Search the website">
-              <Search size={12} className="top-bar__search-icon" />
+          <div className="relative" ref={searchWrapRef}>
+            <label
+              className="flex items-center gap-[7px] bg-sage-800 border border-sage-100/35 rounded-md px-[11px] py-[5px] w-[196px] max-[560px]:w-[150px] transition-colors duration-150 focus-within:bg-ink-700 focus-within:border-sage-100"
+              aria-label="Search the website"
+            >
+              <Search size={12} className="text-sage-100 shrink-0" />
               <input
                 type="search"
-                className="top-bar__search-input"
+                className="bg-transparent border-none outline-none text-white text-[11.5px] w-full placeholder:text-sage-100"
                 placeholder="Search the website"
                 value={query}
                 onFocus={() => setIsOpen(true)}
@@ -136,25 +150,30 @@ export default function TopBar({ onSelectSection }) {
             </label>
 
             {isOpen && trimmed && (
-              <div className="search-dropdown" role="listbox">
+              <div
+                className="absolute top-[calc(100%+6px)] right-0 w-[280px] bg-white border border-border-soft rounded-lg shadow-[0_14px_32px_rgba(12,35,59,0.18)] p-1.5 z-[60]"
+                role="listbox"
+              >
                 {matches.length > 0 ? (
                   matches.map((item) => (
                     <button
                       key={item.title}
                       type="button"
-                      className="search-dropdown__item"
+                      className="w-full text-left bg-transparent border-none rounded-md px-2.5 py-2 flex flex-col gap-0.5 transition-colors duration-120 hover:bg-cream-100"
                       onClick={() => {
                         onSelectSection(item.target);
                         setIsOpen(false);
                         setQuery('');
                       }}
                     >
-                      <span className="search-dropdown__title">{item.title}</span>
-                      <span className="search-dropdown__meta">{item.category}</span>
+                      <span className="text-[12.5px] font-semibold text-ink-900">
+                        {item.title}
+                      </span>
+                      <span className="text-[11px] text-ink-500">{item.category}</span>
                     </button>
                   ))
                 ) : (
-                  <div className="search-dropdown__empty">
+                  <div className="px-3 py-2.5 text-[12px] text-ink-500">
                     No matching sections found for &ldquo;{query}&rdquo;.
                   </div>
                 )}

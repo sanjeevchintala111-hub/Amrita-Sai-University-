@@ -424,9 +424,9 @@ export default function App() {
       {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
       <div
         ref={shellRef}
-        className={`site-shell ${cmsMode === 'admin-edit' ? 'site-shell--admin-edit' : ''} ${
-          cmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''
-        } ${cmsMode === 'admin-view' ? 'site-shell--admin-view' : ''}`}
+        className={`site-shell min-h-screen flex flex-col ${
+          cmsMode === 'admin-edit' ? 'site-shell--admin-edit' : ''
+        } ${cmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''}`}
       >
       {cmsMode !== 'user' && (
         <AdminStudio
@@ -445,7 +445,10 @@ export default function App() {
       )}
 
       {saveToast && (
-        <div className="admin-toast" role="status">
+        <div
+          className="admin-toast fixed bottom-[22px] right-[22px] z-[1300] px-[18px] py-3 rounded-[10px] bg-sage-900 border border-sage-300 text-white text-[13.5px] font-bold shadow-[0_12px_28px_rgba(0,0,0,0.24)]"
+          role="status"
+        >
           {saveToast}
         </div>
       )}
@@ -454,7 +457,7 @@ export default function App() {
         ref={adminFileInputRef}
         type="file"
         accept="image/*"
-        className="image-slot__input"
+        className="hidden"
         aria-label="Replace image from Admin Studio"
         onChange={handleAdminImgFileChange}
       />
@@ -473,7 +476,7 @@ export default function App() {
         mobileMenuOpen={mobileMenuOpen}
       />
 
-      <main className="site-main site-main-shell">
+      <main className="site-main-shell flex-1 flex flex-col">
         {activePage.id === 'home' ? (
           <>
             <HeroSection

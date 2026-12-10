@@ -6,6 +6,7 @@ import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
 import { submitFormToDb } from '../utils/cmsStore';
 import { CELLS_DATA, CELLS_TABS } from '../data/pagesPart2';
+import { TW } from '../utils/tw';
 
 const CELLS_HERO_IMAGES = {
   IQAC: '/images/dept/dept-obe-photo.jpg',
@@ -49,7 +50,7 @@ export default function CellsPage({ page, onBackHome }) {
   const heroImage = CELLS_HERO_IMAGES[activeTab] || '/images/dept/dept-obe-photo.jpg';
 
   return (
-    <div className="inner-page acad-page adm-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="INSTITUTIONAL COMMITTEES & STATUTORY CELLS"
         title={activeTab}
@@ -60,10 +61,10 @@ export default function CellsPage({ page, onBackHome }) {
       />
 
       {activeTab === 'IQAC' && (
-        <section className="acad-band acad-band--white" key="cell-iqac">
-          <div className="container">
+        <section className={TW.bandWhite} key="cell-iqac">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="cell-iqac-banner"
                   label="IQAC Committee & Quality Audit Photo"
@@ -74,20 +75,20 @@ export default function CellsPage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="band-header mt-24">
-                <p className="band-eyebrow">INTERNAL QUALITY ASSURANCE CELL</p>
-                <h2 className="band-title">IQAC - Internal Quality Assurance Cell</h2>
+              <div className={`${TW.bandHeader} mt-6`}>
+                <p className={TW.bandEyebrow}>INTERNAL QUALITY ASSURANCE CELL</p>
+                <h2 className={TW.bandTitle}>IQAC - Internal Quality Assurance Cell</h2>
               </div>
             </Reveal>
 
-            <div className="pill-tabs" role="tablist">
+            <div className={TW.pillTabs} role="tablist">
               {CELLS_DATA.iqacYears.map((yr) => (
                 <button
                   key={yr}
                   type="button"
                   role="tab"
                   aria-selected={iqacYear === yr}
-                  className={`pill-tab ${iqacYear === yr ? 'pill-tab--active' : ''}`}
+                  className={iqacYear === yr ? TW.pillTabActive : TW.pillTab}
                   onClick={() => setIqacYear(yr)}
                 >
                   {yr}
@@ -95,7 +96,7 @@ export default function CellsPage({ page, onBackHome }) {
               ))}
             </div>
 
-            <div className="two-col-grid mt-20">
+            <div className={`${TW.grid2} mt-5`}>
               <Reveal variant="left">
                 <DocumentSlot
                   large
@@ -118,10 +119,10 @@ export default function CellsPage({ page, onBackHome }) {
       )}
 
       {activeTab === 'ICC Cell' && (
-        <section className="acad-band acad-band--white" key="cell-icc">
-          <div className="container">
+        <section className={TW.bandWhite} key="cell-icc">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="cell-icc-banner"
                   label="Internal Complaint Committee Photo"
@@ -132,28 +133,25 @@ export default function CellsPage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="band-header mt-24">
-                <p className="band-eyebrow">SAFE &amp; RESPECTFUL CAMPUS</p>
-                <h2 className="band-title">
+              <div className={`${TW.bandHeader} mt-6`}>
+                <p className={TW.bandEyebrow}>SAFE &amp; RESPECTFUL CAMPUS</p>
+                <h2 className={TW.bandTitle}>
                   Internal Complaint Committee / Sexual Harassment Committee
                 </h2>
-                <p
-                  className="band-subtitle"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-                >
+                <p className={`${TW.bandSubtitle} inline-flex items-center gap-2`}>
                   <Phone size={15} /> Helpline: +91-9247150014
                 </p>
               </div>
             </Reveal>
 
-            <div className="pill-tabs" role="tablist">
+            <div className={TW.pillTabs} role="tablist">
               {CELLS_DATA.committeeYears.map((yr) => (
                 <button
                   key={yr}
                   type="button"
                   role="tab"
                   aria-selected={iccYear === yr}
-                  className={`pill-tab ${iccYear === yr ? 'pill-tab--active' : ''}`}
+                  className={iccYear === yr ? TW.pillTabActive : TW.pillTab}
                   onClick={() => setIccYear(yr)}
                 >
                   {yr}
@@ -162,7 +160,7 @@ export default function CellsPage({ page, onBackHome }) {
             </div>
 
             <Reveal variant="zoom" delay={100}>
-              <div className="mt-20">
+              <div className="mt-5">
                 <DocumentSlot
                   large
                   title={`ICC Committee Minutes & Annual Report (${iccYear}).pdf`}
@@ -176,10 +174,10 @@ export default function CellsPage({ page, onBackHome }) {
       )}
 
       {activeTab === 'Grievance Committee' && (
-        <section className="acad-band acad-band--white" key="cell-grievance">
-          <div className="container">
+        <section className={TW.bandWhite} key="cell-grievance">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="cell-grievance-banner"
                   label="Grievance Redressal Committee Photo"
@@ -190,20 +188,20 @@ export default function CellsPage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="band-header mt-24">
-                <p className="band-eyebrow">STUDENT SUPPORT</p>
-                <h2 className="band-title">Grievance Redressal Committee</h2>
+              <div className={`${TW.bandHeader} mt-6`}>
+                <p className={TW.bandEyebrow}>STUDENT SUPPORT</p>
+                <h2 className={TW.bandTitle}>Grievance Redressal Committee</h2>
               </div>
             </Reveal>
 
-            <div className="pill-tabs" role="tablist">
+            <div className={TW.pillTabs} role="tablist">
               {CELLS_DATA.committeeYears.map((yr) => (
                 <button
                   key={yr}
                   type="button"
                   role="tab"
                   aria-selected={grievanceYear === yr}
-                  className={`pill-tab ${grievanceYear === yr ? 'pill-tab--active' : ''}`}
+                  className={grievanceYear === yr ? TW.pillTabActive : TW.pillTab}
                   onClick={() => setGrievanceYear(yr)}
                 >
                   {yr}
@@ -211,7 +209,7 @@ export default function CellsPage({ page, onBackHome }) {
               ))}
             </div>
 
-            <div className="split-grid mt-20">
+            <div className={`${TW.grid2Uneven} mt-5`}>
               <Reveal variant="left">
                 <DocumentSlot
                   large
@@ -222,17 +220,17 @@ export default function CellsPage({ page, onBackHome }) {
               </Reveal>
 
               <Reveal variant="right" delay={90}>
-                <div className="bordered-card bordered-card--accent-navy">
-                  <h3 className="card-heading">Grievance Submission Form</h3>
+                <div className={TW.borderedCard}>
+                  <h3 className={`${TW.cardTitle} mb-3`}>Grievance Submission Form</h3>
                   {grievanceSubmitted ? (
-                    <div className="success-banner">
+                    <div className={TW.successBanner}>
                       Thank you, <strong>{grievanceForm.name}</strong>. Your{' '}
                       <strong>{grievanceForm.category}</strong> grievance has been logged with the
                       ASIST Grievance Redressal Committee.
                     </div>
                   ) : (
-                    <form className="stack-form" onSubmit={handleGrievanceSubmit}>
-                      <div className="field-group">
+                    <form className={TW.stackForm} onSubmit={handleGrievanceSubmit}>
+                      <div className={TW.fieldGroup}>
                         <label htmlFor="gr-name">Student / Staff Name</label>
                         <input
                           id="gr-name"
@@ -245,7 +243,7 @@ export default function CellsPage({ page, onBackHome }) {
                           }
                         />
                       </div>
-                      <div className="field-group">
+                      <div className={TW.fieldGroup}>
                         <label htmlFor="gr-roll">Roll Number / ID</label>
                         <input
                           id="gr-roll"
@@ -258,7 +256,7 @@ export default function CellsPage({ page, onBackHome }) {
                           }
                         />
                       </div>
-                      <div className="field-group">
+                      <div className={TW.fieldGroup}>
                         <label htmlFor="gr-cat">Category</label>
                         <select
                           id="gr-cat"
@@ -273,7 +271,7 @@ export default function CellsPage({ page, onBackHome }) {
                           <option>Campus Facilities</option>
                         </select>
                       </div>
-                      <div className="field-group">
+                      <div className={TW.fieldGroup}>
                         <label htmlFor="gr-details">Grievance Details</label>
                         <textarea
                           id="gr-details"
@@ -286,7 +284,7 @@ export default function CellsPage({ page, onBackHome }) {
                           }
                         />
                       </div>
-                      <button type="submit" className="btn-primary-navy">
+                      <button type="submit" className={TW.btnPrimary}>
                         Submit Grievance
                       </button>
                     </form>
@@ -299,10 +297,10 @@ export default function CellsPage({ page, onBackHome }) {
       )}
 
       {activeTab === 'Anti-Ragging Cell' && (
-        <section className="acad-band acad-band--white" key="cell-antiragging">
-          <div className="container">
+        <section className={TW.bandWhite} key="cell-antiragging">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="cell-antiragging-banner"
                   label="Anti-Ragging Cell Awareness & Campus Safety Photo"
@@ -313,25 +311,25 @@ export default function CellsPage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="band-header mt-24">
-                <p className="band-eyebrow">ZERO-TOLERANCE CAMPUS</p>
-                <h2 className="band-title">Anti-Ragging Portal</h2>
+              <div className={`${TW.bandHeader} mt-6`}>
+                <p className={TW.bandEyebrow}>ZERO-TOLERANCE CAMPUS</p>
+                <h2 className={TW.bandTitle}>Anti-Ragging Portal</h2>
               </div>
             </Reveal>
 
-            <div className="three-col-grid">
+            <div className={TW.grid3}>
               {CELLS_DATA.antiRaggingHelplines.map((line, idx) => (
                 <Reveal key={line.label} variant="up" delay={idx * 65}>
-                  <div className="bordered-card bordered-card--accent-crimson">
-                    <h3 className="card-heading">{line.value}</h3>
-                    <p className="card-text">{line.label}</p>
+                  <div className={TW.borderedCard}>
+                    <h3 className={TW.cardTitle}>{line.value}</h3>
+                    <p className={TW.cardText}>{line.label}</p>
                   </div>
                 </Reveal>
               ))}
             </div>
 
             <Reveal variant="zoom" delay={120}>
-              <div className="mt-20">
+              <div className="mt-5">
                 <DocumentSlot
                   large
                   title="Anti-Ragging Squads & Yearly Affidavit Guidelines.pdf"
@@ -345,10 +343,10 @@ export default function CellsPage({ page, onBackHome }) {
       )}
 
       {activeTab === 'Mandatory Disclosure' && (
-        <section className="acad-band acad-band--white" key="cell-disclosure">
-          <div className="container">
+        <section className={TW.bandWhite} key="cell-disclosure">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="cell-disclosure-banner"
                   label="Mandatory Disclosure & Campus Accreditation Photo"
@@ -359,17 +357,17 @@ export default function CellsPage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="band-header mt-24">
-                <p className="band-eyebrow">INSTITUTIONAL PROFILE</p>
-                <h2 className="band-title">Mandatory Disclosure</h2>
-                <p className="band-copy">
+              <div className={`${TW.bandHeader} mt-6`}>
+                <p className={TW.bandEyebrow}>INSTITUTIONAL PROFILE</p>
+                <h2 className={TW.bandTitle}>Mandatory Disclosure</h2>
+                <p className={TW.bandCopy}>
                   Established in 2007 &bull; Permanently Affiliated to JNTUK, Kakinada &bull; NAAC
                   Accredited &amp; NBA Tier-1 Accredited (CSE, ECE, EEE).
                 </p>
               </div>
             </Reveal>
 
-            <div className="two-col-grid">
+            <div className={TW.grid2}>
               {CELLS_DATA.mandatoryDisclosureDocs.map((doc, idx) => (
                 <Reveal key={doc} variant={idx % 2 === 0 ? 'left' : 'right'} delay={Math.min(idx * 45, 200)}>
                   <DocumentSlot title={doc} subtitle="Statutory Disclosure PDF" accept=".pdf" />
@@ -383,10 +381,10 @@ export default function CellsPage({ page, onBackHome }) {
       {(activeTab === 'SC/ST Cell' ||
         activeTab === 'IIC' ||
         activeTab === 'Entrepreneurship And Start-up support') && (
-        <section className="acad-band acad-band--white" key={`cell-${activeTab}`}>
-          <div className="container">
+        <section className={TW.bandWhite} key={`cell-${activeTab}`}>
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId={`cell-banner-${activeTab.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                   label={`${activeTab} Photo`}
@@ -397,9 +395,9 @@ export default function CellsPage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="band-header mt-24">
-                <p className="band-eyebrow">STATUTORY &amp; INNOVATION CELL</p>
-                <h2 className="band-title">{activeTab}</h2>
+              <div className={`${TW.bandHeader} mt-6`}>
+                <p className={TW.bandEyebrow}>STATUTORY &amp; INNOVATION CELL</p>
+                <h2 className={TW.bandTitle}>{activeTab}</h2>
               </div>
             </Reveal>
 

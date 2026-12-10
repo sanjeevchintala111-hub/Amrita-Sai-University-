@@ -88,8 +88,8 @@ export default function ImageSlot({
 
   return (
     <div
-      className={`image-slot ${compact ? 'image-slot--compact' : ''} ${
-        displaySrc ? 'image-slot--filled' : ''
+      className={`image-slot relative w-full border-2 rounded-[10px] bg-sage-50 overflow-hidden flex items-stretch justify-stretch transition-colors duration-150 hover:border-sage-700 hover:bg-sage-100 ${
+        displaySrc ? 'border-solid border-sage-300' : 'border-dashed border-sage-300'
       }`}
       style={{ aspectRatio, minHeight: `${minHeight}px` }}
       onDragOver={isAdminEdit ? (e) => e.preventDefault() : undefined}
@@ -108,22 +108,24 @@ export default function ImageSlot({
           ref={inputRef}
           type="file"
           accept="image/*"
-          className="image-slot__input"
+          className="hidden"
           aria-label={`Upload photo for ${label}`}
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
       )}
 
       {displaySrc ? (
-        <div className="image-slot__preview-wrap">
-          <img src={displaySrc} alt={label} className="image-slot__preview" />
+        <div className="relative w-full h-full">
+          <img src={displaySrc} alt={label} className="w-full h-full object-cover block" />
           {isAdminEdit && (
-            <div className="image-slot__overlay-bar">
-              <span className="image-slot__caption">{label}</span>
-              <div className="image-slot__btn-group">
+            <div className="absolute left-0 right-0 bottom-0 bg-slate-900/78 text-white px-2.5 py-[7px] flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium whitespace-nowrap overflow-hidden text-ellipsis">
+                {label}
+              </span>
+              <div className="inline-flex items-center gap-1.5">
                 <button
                   type="button"
-                  className="image-slot__action-btn"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-[5px] border border-white/25 bg-white/14 text-white text-[11px] font-semibold"
                   onClick={() => inputRef.current?.click()}
                 >
                   <Upload size={13} />
@@ -132,7 +134,7 @@ export default function ImageSlot({
                 {previewSrc && (
                   <button
                     type="button"
-                    className="image-slot__action-btn image-slot__action-btn--danger"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-[5px] border border-white/25 bg-red-700/85 text-white text-[11px] font-semibold"
                     onClick={handleRemove}
                     aria-label={`Remove ${label}`}
                   >
@@ -146,18 +148,32 @@ export default function ImageSlot({
       ) : isAdminEdit ? (
         <button
           type="button"
-          className="image-slot__trigger"
+          className="w-full border-0 bg-transparent p-4 flex flex-col items-center justify-center text-center gap-[7px] text-slate-600"
           onClick={() => inputRef.current?.click()}
         >
-          <ImagePlus size={compact ? 20 : 26} strokeWidth={1.75} className="image-slot__icon" />
-          <span className="image-slot__label">[IMAGE SLOT: {label}]</span>
-          <span className="image-slot__hint">Click or drop image to upload (Admin)</span>
-          {errorMsg && <span className="image-slot__error">{errorMsg}</span>}
+          <ImagePlus size={compact ? 20 : 26} strokeWidth={1.75} className="text-slate-500" />
+          <span
+            className={`font-semibold text-slate-800 ${
+              compact ? 'text-[11px]' : 'text-[12.5px]'
+            }`}
+          >
+            [IMAGE SLOT: {label}]
+          </span>
+          <span className="text-[11.5px] text-slate-500">
+            Click or drop image to upload (Admin)
+          </span>
+          {errorMsg && <span className="text-[11.5px] text-red-700">{errorMsg}</span>}
         </button>
       ) : (
-        <div className="image-slot__trigger image-slot__trigger--readonly">
-          <ImagePlus size={compact ? 20 : 26} strokeWidth={1.5} className="image-slot__icon" />
-          <span className="image-slot__label">{label}</span>
+        <div className="w-full border-0 bg-transparent p-4 flex flex-col items-center justify-center text-center gap-[7px] text-slate-600 cursor-default">
+          <ImagePlus size={compact ? 20 : 26} strokeWidth={1.5} className="text-slate-500" />
+          <span
+            className={`font-semibold text-slate-800 ${
+              compact ? 'text-[11px]' : 'text-[12.5px]'
+            }`}
+          >
+            {label}
+          </span>
         </div>
       )}
     </div>

@@ -20,6 +20,7 @@ import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
 import { PLACEMENTS_DATA } from '../data/pagesPart1';
+import { TW } from '../utils/tw';
 
 const PLACEMENT_TABS = [
   'Placements Overview',
@@ -66,7 +67,7 @@ export default function PlacementsPage({ page, onBackHome }) {
   };
 
   return (
-    <div className="inner-page acad-page adm-page place-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="CAREERS & INDUSTRY ENGAGEMENT"
         title={
@@ -99,23 +100,23 @@ export default function PlacementsPage({ page, onBackHome }) {
       {/* ==================== 1. PLACEMENTS OVERVIEW ==================== */}
       {activeTab === 'Placements Overview' && (
         <div key="place-overview">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <Award size={13} />
                     <span>AY 2025–26 Outcomes</span>
                   </span>
-                  <h2 className="acad-heading">Placement Highlights &amp; Career Momentum</h2>
-                  <p className="acad-lead">{PLACEMENTS_DATA.trainingIntro}</p>
+                  <h2 className={TW.heading}>Placement Highlights &amp; Career Momentum</h2>
+                  <p className={TW.lead}>{PLACEMENTS_DATA.trainingIntro}</p>
                 </div>
               </Reveal>
 
-              <div className="place-stats-5">
+              <div className="grid grid-cols-5 gap-4 mt-6 max-[900px]:grid-cols-1">
                 {PLACEMENTS_DATA.stats.map((st, idx) => (
                   <Reveal key={st.label} variant="up" delay={idx * 70}>
-                    <div className="acad-stat-pill place-stat-card">
+                    <div className={`${TW.statPill} h-full text-center px-3.5 py-5`}>
                       <strong>{st.value}</strong>
                       <span>{st.label}</span>
                     </div>
@@ -125,11 +126,11 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
-              <div className="acad-split-asymmetric">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
+              <div className={TW.splitAsymmetric}>
                 <Reveal variant="left">
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="placements-overview-banner"
                       label="Campus Placements & Recruiter Drive Banner Photo"
@@ -140,22 +141,22 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="adm-summary-card">
-                    <div className="adm-summary-card__row">
+                  <div className={TW.summaryCard}>
+                    <div className={TW.summaryRow}>
                       <span>Placement Cell Lead</span>
                       <strong>(Dr.). B. Rama Rao</strong>
                     </div>
-                    <div className="adm-summary-card__row">
+                    <div className={TW.summaryRow}>
                       <span>TPO Direct Line</span>
                       <strong>9490794017</strong>
                     </div>
-                    <div className="adm-summary-card__row">
+                    <div className={TW.summaryRow}>
                       <span>Placement Office</span>
                       <strong>6303320092</strong>
                     </div>
                     <a
                       href="#placements/training-placement-cell"
-                      className="acad-next-btn"
+                      className={TW.nextBtn}
                       onClick={(e) => navigateHash(e, 'placements/training-placement-cell')}
                     >
                       <Users size={14} />
@@ -167,11 +168,11 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="adm-next-grid">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.nextGrid}>
                 <Reveal variant="left">
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Internship Opportunities</h3>
                       <p>
@@ -181,7 +182,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     </div>
                     <a
                       href="#placements/internship-placements"
-                      className="adm-action-btn"
+                      className={TW.actionBtn}
                       onClick={(e) => navigateHash(e, 'placements/internship-placements')}
                     >
                       <span>View Internships</span>
@@ -191,7 +192,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="up" delay={70}>
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Recruiters &amp; Industry Tie-Ups</h3>
                       <p>
@@ -201,7 +202,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     </div>
                     <a
                       href="#placements/recruiters-industry-tie-ups"
-                      className="adm-action-btn"
+                      className={TW.actionBtn}
                       onClick={(e) => navigateHash(e, 'placements/recruiters-industry-tie-ups')}
                     >
                       <span>View Recruiters</span>
@@ -211,7 +212,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={130}>
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Skill Development Initiatives</h3>
                       <p>
@@ -221,7 +222,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     </div>
                     <a
                       href="#placements/skill-development-initiatives"
-                      className="adm-action-btn adm-action-btn--outline"
+                      className={TW.actionBtnOutline}
                       onClick={(e) => navigateHash(e, 'placements/skill-development-initiatives')}
                     >
                       <span>Open Skill Development</span>
@@ -238,22 +239,22 @@ export default function PlacementsPage({ page, onBackHome }) {
       {/* ==================== 2. TRAINING & PLACEMENT CELL ==================== */}
       {activeTab === 'Training & Placement Cell' && (
         <div key="place-tp">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="place-intro-center">
-                  <span className="acad-pill">
+                <div className={TW.introCenter}>
+                  <span className={TW.pill}>
                     <Briefcase size={13} />
                     <span>Career Readiness &amp; Industry Alignment</span>
                   </span>
-                  <h2 className="acad-heading">Placement &amp; Training Overview</h2>
-                  <p className="acad-lead">{PLACEMENTS_DATA.trainingIntro}</p>
-                  <div className="place-contact-pills">
+                  <h2 className={TW.heading}>Placement &amp; Training Overview</h2>
+                  <p className={TW.lead}>{PLACEMENTS_DATA.trainingIntro}</p>
+                  <div className="flex items-center justify-center flex-wrap gap-3.5 mt-5">
                     {PLACEMENTS_DATA.contacts.map((person) => (
                       <a
                         key={person.phone}
                         href={`tel:${person.phone}`}
-                        className="place-contact-pill"
+                        className="inline-flex items-center gap-2 px-[18px] py-2.5 rounded-[10px] bg-sage-700 border border-sage-700 text-white text-[13.5px] font-bold transition-all duration-150 hover:bg-sage-800 hover:-translate-y-px"
                       >
                         <Phone size={14} />
                         <span>
@@ -267,19 +268,21 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
-              <div className="place-split-row">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
+              <div className={TW.placeSplitRow}>
                 <Reveal variant="left">
                   <div>
-                    <span className="acad-pill">
+                    <span className={TW.pill}>
                       <Handshake size={13} />
                       <span>Corporate Relations</span>
                     </span>
-                    <h2 className="acad-heading">Our Recruiters &amp; Responsibilities</h2>
-                    <p className="acad-lead">{PLACEMENTS_DATA.recruitersCellIntro}</p>
-                    <p className="place-sub-label">Key responsibilities include:</p>
-                    <ul className="place-resp-list">
+                    <h2 className={TW.heading}>Our Recruiters &amp; Responsibilities</h2>
+                    <p className={TW.lead}>{PLACEMENTS_DATA.recruitersCellIntro}</p>
+                    <p className="mt-[18px] mb-2.5 text-[13.5px] font-bold text-ink-900">
+                      Key responsibilities include:
+                    </p>
+                    <ul className={TW.respList}>
                       {PLACEMENTS_DATA.responsibilities.map((item) => (
                         <li key={item}>
                           <CheckCircle2 size={16} />
@@ -291,7 +294,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="tp-group-photo"
                       label="Placement & Training Cell Group Photo"
@@ -304,28 +307,28 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="place-intro-center">
-                  <span className="acad-pill">
+                <div className={TW.introCenter}>
+                  <span className={TW.pill}>
                     <Compass size={13} />
                     <span>Multi-Year Framework</span>
                   </span>
-                  <h2 className="acad-heading">Training Philosophy</h2>
-                  <p className="acad-lead">{PLACEMENTS_DATA.philosophyIntro}</p>
+                  <h2 className={TW.heading}>Training Philosophy</h2>
+                  <p className={TW.lead}>{PLACEMENTS_DATA.philosophyIntro}</p>
                 </div>
               </Reveal>
 
-              <div className="place-philosophy-grid">
+              <div className={TW.philosophyGrid}>
                 {PLACEMENTS_DATA.philosophySteps.map((step, idx) => (
                   <Reveal
                     key={step.num}
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={idx * 70}
                   >
-                    <article className="place-step-card">
-                      <span className="place-step-num">{step.num}</span>
+                    <article className={TW.placeStepCard}>
+                      <span className={TW.placeStepNum}>{step.num}</span>
                       <p>{step.text}</p>
                     </article>
                   </Reveal>
@@ -333,35 +336,37 @@ export default function PlacementsPage({ page, onBackHome }) {
               </div>
 
               <Reveal variant="up" delay={140}>
-                <div className="place-center-doc">
+                <div className="flex justify-center mt-[22px]">
                   <DocumentSlot compact title="Consultancy Members (Upload / View PDF)" />
                 </div>
               </Reveal>
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <Laptop size={13} />
                     <span>Embedded Curriculum Modules</span>
                   </span>
-                  <h2 className="acad-heading">Training Areas Integrated with Academics</h2>
+                  <h2 className={TW.heading}>Training Areas Integrated with Academics</h2>
                 </div>
               </Reveal>
 
-              <div className="place-areas-grid">
+              <div className="grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-1">
                 {PLACEMENTS_DATA.trainingAreas.map((area, idx) => {
                   const Icon = TRAINING_AREA_ICONS[idx % TRAINING_AREA_ICONS.length];
                   return (
                     <Reveal key={area} variant="up" delay={idx * 55}>
-                      <div className="place-area-card">
-                        <span className="adm-incentive-icon" aria-hidden="true">
+                      <div className="h-full flex items-center gap-3.5 bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-[14px] p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                        <span className={TW.incentiveIcon} aria-hidden="true">
                           <Icon size={20} />
                         </span>
-                        <h3>{area}</h3>
+                        <h3 className="m-0 text-[15px] font-bold leading-[1.4] text-ink-900">
+                          {area}
+                        </h3>
                       </div>
                     </Reveal>
                   );
@@ -370,32 +375,34 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="place-intro-center">
-                  <span className="acad-pill">
+                <div className={TW.introCenter}>
+                  <span className={TW.pill}>
                     <Users size={13} />
                     <span>Mentors &amp; Trainers</span>
                   </span>
-                  <h2 className="acad-heading">Our Placement &amp; Training Team</h2>
-                  <p className="acad-lead">
+                  <h2 className={TW.heading}>Our Placement &amp; Training Team</h2>
+                  <p className={TW.lead}>
                     A dedicated team of academic leaders, trainers, and coordinators work together
                     to support student progression and recruiter engagement.
                   </p>
                 </div>
               </Reveal>
 
-              <div className="place-team-grid">
+              <div className="grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-1">
                 {PLACEMENTS_DATA.teamMembers.map((member, idx) => (
                   <Reveal
                     key={member.name}
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={idx * 55}
                   >
-                    <article className="place-team-card">
-                      <h3>{member.name}</h3>
-                      <p>{member.role}</p>
+                    <article className="h-full bg-sage-50 border border-sage-300 rounded-[14px] p-5 text-center shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                      <h3 className="m-0 mb-1.5 text-[16px] font-bold text-ink-900">
+                        {member.name}
+                      </h3>
+                      <p className="m-0 text-[13px] font-semibold text-sage-700">{member.role}</p>
                     </article>
                   </Reveal>
                 ))}
@@ -403,21 +410,21 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
-                <div className="place-engagement-banner">
+                <div className={TW.engagementBanner}>
                   <h3>Industry Engagement</h3>
                   <p>{PLACEMENTS_DATA.industryEngagementText}</p>
-                  <div className="place-center-doc">
+                  <div className="flex justify-center mt-[22px]">
                     <DocumentSlot compact title="Industry Engagement Team (Upload / View PDF)" />
                   </div>
                 </div>
               </Reveal>
 
-              <div className="place-split-row mt-24">
+              <div className={`${TW.placeSplitRow} mt-6`}>
                 <Reveal variant="left">
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="tp-partner-photo"
                       label="Campus Graduation & Placement Partner Photo"
@@ -428,7 +435,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Interested in Partnering With Us?</h3>
                       <p>
@@ -438,7 +445,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     </div>
                     <a
                       href="#contact"
-                      className="adm-action-btn"
+                      className={TW.actionBtn}
                       onClick={(e) => navigateHash(e, 'contact')}
                     >
                       <span>Contact Us</span>
@@ -455,36 +462,34 @@ export default function PlacementsPage({ page, onBackHome }) {
       {/* ==================== 3. INTERNSHIP / PLACEMENTS ==================== */}
       {activeTab === 'Internship / Placements' && (
         <div key="place-internships">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-intro-banner">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <Briefcase size={13} />
                     <span>Experiential Learning</span>
                   </span>
-                  <h2 className="acad-heading">Bridging Campus Learning &amp; Workplace Exposure</h2>
-                  <p className="acad-lead">{PLACEMENTS_DATA.internshipIntro}</p>
+                  <h2 className={TW.heading}>Bridging Campus Learning &amp; Workplace Exposure</h2>
+                  <p className={TW.lead}>{PLACEMENTS_DATA.internshipIntro}</p>
                 </div>
               </Reveal>
 
-              <div className="place-split-row mt-20">
+              <div className={`${TW.placeSplitRow} mt-5`}>
                 <Reveal variant="left">
-                  <div className="exam-officer-card">
-                    <span className="acad-pill">
+                  <div className={TW.officerCard}>
+                    <span className={TW.pill}>
                       <FileCheck2 size={13} />
                       <span>Support &amp; Coordination</span>
                     </span>
-                    <h3 className="exam-officer-card__name">Structured Internship Support</h3>
-                    <p className="exam-officer-card__summary">
-                      {PLACEMENTS_DATA.internshipSupportText}
-                    </p>
+                    <h3 className={TW.officerName}>Structured Internship Support</h3>
+                    <p className={TW.officerSummary}>{PLACEMENTS_DATA.internshipSupportText}</p>
                     <DocumentSlot compact title="Internship Guidelines (Upload / Open PDF)" />
                   </div>
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="tp-internship-photo"
                       label="Student Internship Certification & Award Photo"
@@ -497,26 +502,26 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="place-intro-center">
-                  <span className="acad-pill">
+                <div className={TW.introCenter}>
+                  <span className={TW.pill}>
                     <Compass size={13} />
                     <span>Internship Framework</span>
                   </span>
-                  <h2 className="acad-heading">How Internships Work at Amrita Sai</h2>
+                  <h2 className={TW.heading}>How Internships Work at Amrita Sai</h2>
                 </div>
               </Reveal>
 
-              <div className="adm-elig-grid">
+              <div className={`${TW.grid2} gap-[22px]`}>
                 {PLACEMENTS_DATA.internshipPillars.map((item, idx) => (
                   <Reveal
                     key={item.title}
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={idx * 70}
                   >
-                    <article className="adm-step-card">
+                    <article className={TW.stepCard}>
                       <h3>{item.title}</h3>
                       <p>{item.detail}</p>
                     </article>
@@ -526,17 +531,17 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="place-intro-center">
-                  <h2 className="acad-heading">Explore Internship Pathways</h2>
+                <div className={TW.introCenter}>
+                  <h2 className={TW.heading}>Explore Internship Pathways</h2>
                 </div>
               </Reveal>
 
-              <div className="adm-two-action-grid">
+              <div className={TW.twoActionGrid}>
                 <Reveal variant="left">
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>List of Internship Opportunities &amp; Guidelines</h3>
                       <p>
@@ -549,7 +554,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={90}>
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Connect with Internship Coordinator</h3>
                       <p>
@@ -557,7 +562,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                         NOC letters, or mentor coordination.
                       </p>
                     </div>
-                    <a href="tel:9490797539" className="adm-action-btn">
+                    <a href="tel:9490797539" className={TW.actionBtn}>
                       <Phone size={14} />
                       <span>Call Us at: 9490797539</span>
                     </a>
@@ -572,46 +577,50 @@ export default function PlacementsPage({ page, onBackHome }) {
       {/* ==================== 4. RECRUITERS / INDUSTRY TIE-UPS ==================== */}
       {activeTab === 'Recruiters / Industry Tie-Ups' && (
         <div key="place-recruiters">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-intro-banner">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <Handshake size={13} />
                     <span>Corporate Alliances</span>
                   </span>
-                  <h2 className="acad-heading">Long-Term Partnerships Across Industry Sectors</h2>
-                  <p className="acad-lead">{PLACEMENTS_DATA.recruitersIntro}</p>
+                  <h2 className={TW.heading}>Long-Term Partnerships Across Industry Sectors</h2>
+                  <p className={TW.lead}>{PLACEMENTS_DATA.recruitersIntro}</p>
                 </div>
               </Reveal>
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="place-intro-center">
-                  <span className="acad-pill">
+                <div className={TW.introCenter}>
+                  <span className={TW.pill}>
                     <Building2 size={13} />
                     <span>Hiring Organizations</span>
                   </span>
-                  <h2 className="acad-heading">Our Recruiting &amp; Industry Partners</h2>
+                  <h2 className={TW.heading}>Our Recruiting &amp; Industry Partners</h2>
                 </div>
               </Reveal>
 
-              <div className="place-partners-grid">
+              <div className="grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-1">
                 {PLACEMENTS_DATA.recruiterPartners.map((partner, idx) => (
                   <Reveal key={partner.name} variant="up" delay={Math.min(idx * 25, 220)}>
-                    <div className="place-partner-tile">
-                      <strong>{partner.name}</strong>
-                      <span>{partner.sector}</span>
+                    <div className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-xl px-3.5 py-[18px] text-center flex flex-col justify-center gap-[5px] shadow-[0_6px_16px_rgba(43,56,45,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(43,56,45,0.08)]">
+                      <strong className="text-[15px] font-extrabold text-ink-900">
+                        {partner.name}
+                      </strong>
+                      <span className="text-[11.5px] font-semibold text-sage-700">
+                        {partner.sector}
+                      </span>
                     </div>
                   </Reveal>
                 ))}
               </div>
 
               <Reveal variant="zoom" delay={120}>
-                <div className="acad-frame-card mt-24">
+                <div className={`${TW.frameCard} mt-6`}>
                   <ImageSlot
                     slotId="placements-recruiters-logos"
                     label="Additional Partner Logos / Corporate MoU Collage (Optional Upload)"
@@ -623,12 +632,12 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
-                <div className="place-engagement-banner">
+                <div className={TW.engagementBanner}>
                   <h3>Interested in Partnering With Us?</h3>
-                  <p className="place-sub-headline">
+                  <p className="!font-bold !text-sage-100 !mb-2">
                     Want to Join as a Recruiter or Industry Partner?
                   </p>
                   <p>
@@ -637,10 +646,10 @@ export default function PlacementsPage({ page, onBackHome }) {
                     Technology. Our placement and training team ensures a structured, responsive, and
                     efficient recruitment experience.
                   </p>
-                  <div className="place-banner-actions">
+                  <div className="flex items-center justify-center flex-wrap gap-3 mt-[18px]">
                     <a
                       href="#contact"
-                      className="adm-action-btn"
+                      className={TW.engagementBannerBtn}
                       onClick={(e) => navigateHash(e, 'contact')}
                     >
                       <span>Connect with the Placement Team</span>
@@ -658,17 +667,17 @@ export default function PlacementsPage({ page, onBackHome }) {
       {/* ==================== 5. SKILL DEVELOPMENT INITIATIVES ==================== */}
       {activeTab === 'Skill Development Initiatives' && (
         <div key="place-skills">
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="place-split-row">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.placeSplitRow}>
                 <Reveal variant="left">
                   <div>
-                    <span className="acad-pill">
+                    <span className={TW.pill}>
                       <FileCheck2 size={13} />
                       <span>Career &amp; Technical Readiness</span>
                     </span>
-                    <h2 className="acad-heading">Skill Development Initiatives</h2>
-                    <p className="acad-lead">
+                    <h2 className={TW.heading}>Skill Development Initiatives</h2>
+                    <p className={TW.lead}>
                       Continuous Campus Recruitment Training (CRT), coding tracks, aptitude modules,
                       soft-skills coaching, and domain certifications designed to prepare students for
                       leading technical and corporate careers.
@@ -677,7 +686,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="place-skill-dev-photo"
                       label="Skill Development & Coding Training Session Photo"
@@ -691,8 +700,8 @@ export default function PlacementsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
                 <DocumentSlot
                   large

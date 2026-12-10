@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { NAV_ITEMS } from '../data/siteData';
 import { fetchSubmissionsFromDb } from '../utils/cmsStore';
+import { TW } from '../utils/tw';
 
 const EXTRA_ROUTES = [
   { id: 'apply', label: 'Apply Now (Admissions Form)', subTitle: null },
@@ -99,31 +100,42 @@ export default function AdminStudio({
     setLoadingSubs(false);
   };
 
+  const adminBtnBase =
+    'inline-flex items-center justify-center gap-1.5 h-[33px] px-3 rounded-[7px] border text-[12px] font-bold transition-all duration-150';
+  const adminBtnGhost = `${adminBtnBase} border-sage-300/45 bg-white/8 text-white hover:bg-white/18`;
+  const adminBtnSave = `${adminBtnBase} bg-[#2f7d4d] border-emerald-200 text-white hover:bg-[#25643d]`;
+
   if (cmsMode === 'admin-view') {
     return (
-      <div className="admin-bar admin-bar--view" role="region" aria-label="Admin Preview Mode">
-        <div className="container admin-bar__inner">
-          <div className="admin-bar__left">
-            <span className="admin-badge admin-badge--view">
+      <div
+        className="admin-bar sticky top-0 z-[1200] bg-sage-800 text-white border-b-2 border-sage-300 shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
+        role="region"
+        aria-label="Admin Preview Mode"
+      >
+        <div
+          className={`${TW.container} flex items-center justify-between flex-wrap gap-2.5 px-5 py-2.5 max-[900px]:px-3.5`}
+        >
+          <div className="flex items-center flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-[7px] bg-sage-100 text-ink-900 border border-sage-300 text-[11px] font-extrabold tracking-[0.06em]">
               <Eye size={13} />
               <span>VIEW MODE (PREVIEW)</span>
             </span>
-            <span className="admin-hint">
+            <span className="text-[12.5px] text-sage-50">
               Showing exactly how visitors will see your website. Click <strong>Save</strong> to
               publish to {dbStatus?.connected ? 'NeonDB' : 'browser'} and open the normal URL.
             </span>
           </div>
 
-          <div className="admin-bar__actions">
+          <div className="flex items-center flex-wrap gap-2">
             <button
               type="button"
-              className="admin-btn admin-btn--ghost"
+              className={adminBtnGhost}
               onClick={() => onSwitchMode('admin-edit')}
             >
               <Edit3 size={14} />
               <span>Back to Edit</span>
             </button>
-            <button type="button" className="admin-btn admin-btn--save" onClick={onSaveAndExit}>
+            <button type="button" className={adminBtnSave} onClick={onSaveAndExit}>
               <Save size={14} />
               <span>Save</span>
             </button>
@@ -135,17 +147,25 @@ export default function AdminStudio({
 
   return (
     <>
-      <div className="admin-bar" role="region" aria-label="Website Admin Editor">
-        <div className="container admin-bar__inner">
-          <div className="admin-bar__left">
-            <span className="admin-badge">
+      <div
+        className="admin-bar sticky top-0 z-[1200] bg-sage-900 text-white border-b-2 border-sage-300 shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
+        role="region"
+        aria-label="Website Admin Editor"
+      >
+        <div
+          className={`${TW.container} flex items-center justify-between flex-wrap gap-2.5 px-5 py-2.5 max-[900px]:px-3.5`}
+        >
+          <div className="flex items-center flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-[7px] bg-sage-700 border border-sage-300 text-white text-[11px] font-extrabold tracking-[0.06em]">
               <Lock size={12} />
               <span>ADMIN PANEL</span>
             </span>
 
             <span
-              className={`admin-db-pill ${
-                dbStatus?.connected ? 'admin-db-pill--ok' : 'admin-db-pill--warn'
+              className={`inline-flex items-center gap-[5px] px-2.5 py-[5px] rounded-full text-[11px] font-extrabold border ${
+                dbStatus?.connected
+                  ? 'bg-green-800 border-green-300 text-emerald-50'
+                  : 'bg-amber-900 border-amber-300 text-amber-100'
               }`}
               title={
                 dbStatus?.connected
@@ -157,13 +177,13 @@ export default function AdminStudio({
               <span>{dbStatus?.connected ? 'NeonDB Connected' : 'NeonDB: Set .env'}</span>
             </span>
 
-            <div className="admin-page-picker">
+            <div>
               <label htmlFor="admin-page-select" className="sr-only">
                 Select Page to Edit
               </label>
               <select
                 id="admin-page-select"
-                className="admin-select"
+                className="h-[33px] px-2.5 rounded-[7px] border border-sage-300 bg-sage-50 text-ink-900 font-inherit text-[12.5px] font-semibold max-w-[280px] max-[900px]:max-w-full cursor-pointer"
                 value={currentSelectValue}
                 onChange={handleSelectChange}
               >
@@ -181,9 +201,11 @@ export default function AdminStudio({
 
             <button
               type="button"
-              className={`admin-btn admin-btn--toggle ${
-                editNavLinks ? 'admin-btn--toggle-on' : ''
-              }`}
+              className={
+                editNavLinks
+                  ? `${adminBtnBase} bg-sage-100 text-ink-900 border-sage-100 hover:bg-white`
+                  : adminBtnGhost
+              }
               onClick={onToggleEditNavLinks}
               title="Toggle between using the top navbar to switch pages vs clicking navbar labels to rename them"
             >
@@ -192,8 +214,8 @@ export default function AdminStudio({
             </button>
           </div>
 
-          <div className="admin-bar__actions">
-            <span className="admin-count-pill">
+          <div className="flex items-center flex-wrap gap-2">
+            <span className="inline-flex items-center gap-[5px] px-2.5 py-[5px] rounded-full bg-sage-50/12 border border-sage-300/40 text-[11.5px] font-bold text-sage-100">
               <CheckCircle2 size={13} />
               <span>
                 {changeCount} {changeCount === 1 ? 'edit' : 'edits'}
@@ -202,7 +224,7 @@ export default function AdminStudio({
 
             <button
               type="button"
-              className="admin-btn admin-btn--ghost"
+              className={adminBtnGhost}
               onClick={handleOpenSubmissions}
               title="View Apply Now & Grievance submissions stored in NeonDB"
             >
@@ -212,23 +234,23 @@ export default function AdminStudio({
 
             <button
               type="button"
-              className="admin-btn admin-btn--view"
+              className={`${adminBtnBase} bg-sage-100 border-sage-300 text-ink-900 hover:bg-white`}
               onClick={() => onSwitchMode('admin-view')}
             >
               <Eye size={14} />
               <span>View</span>
             </button>
 
-            <button type="button" className="admin-btn admin-btn--save" onClick={onSaveAndExit}>
+            <button type="button" className={adminBtnSave} onClick={onSaveAndExit}>
               <Save size={14} />
               <span>Save</span>
             </button>
 
             {confirmReset ? (
-              <div className="admin-reset-confirm">
+              <div className="inline-flex items-center gap-1">
                 <button
                   type="button"
-                  className="admin-btn admin-btn--danger"
+                  className={`${adminBtnBase} bg-red-700 border-red-200 text-white`}
                   onClick={() => {
                     setConfirmReset(false);
                     onResetAll();
@@ -238,7 +260,7 @@ export default function AdminStudio({
                 </button>
                 <button
                   type="button"
-                  className="admin-btn admin-btn--ghost"
+                  className={adminBtnGhost}
                   onClick={() => setConfirmReset(false)}
                 >
                   <X size={13} />
@@ -247,7 +269,7 @@ export default function AdminStudio({
             ) : (
               <button
                 type="button"
-                className="admin-btn admin-btn--ghost"
+                className={adminBtnGhost}
                 onClick={() => setConfirmReset(true)}
                 title="Reset all text, photo, and PDF overrides back to defaults"
               >
@@ -258,7 +280,7 @@ export default function AdminStudio({
 
             <button
               type="button"
-              className="admin-btn admin-btn--ghost"
+              className={adminBtnGhost}
               onClick={onExitWithoutSave}
               title="Exit Admin mode without publishing staged edits"
             >
@@ -268,8 +290,8 @@ export default function AdminStudio({
           </div>
         </div>
 
-        <div className="admin-bar__tip-strip">
-          <div className="container admin-bar__tip-inner">
+        <div className="bg-black/22 border-t border-sage-300/20">
+          <div className={`${TW.container} px-5 py-[5px] text-[11.5px] text-sage-100`}>
             <span>
               Click any text or photo on any page to edit/upload, upload PDFs on any document card,
               then click <strong>View</strong> and <strong>Save</strong> to publish{' '}
@@ -281,48 +303,55 @@ export default function AdminStudio({
 
       {showSubmissions && (
         <div
-          className="admin-modal-backdrop"
+          className="admin-modal-backdrop fixed inset-0 z-[1400] bg-slate-900/65 backdrop-blur-[3px] flex items-center justify-center p-5"
           role="dialog"
           aria-modal="true"
           aria-label="Form Submissions"
         >
-          <div className="admin-modal">
-            <div className="admin-modal__header">
-              <h3>
+          <div className="w-full max-w-[720px] max-h-[82vh] bg-white border border-sage-300 rounded-2xl overflow-hidden flex flex-col shadow-[0_24px_48px_rgba(0,0,0,0.28)]">
+            <div className="flex items-center justify-between px-5 py-4 bg-sage-700 text-white">
+              <h3 className="m-0 flex items-center gap-2 text-[15px] font-bold">
                 <Inbox size={16} />
                 <span>Database Form Submissions (Apply Now &amp; Grievance Cell)</span>
               </h3>
               <button
                 type="button"
-                className="admin-modal__close"
+                className="inline-flex items-center justify-center w-[30px] h-[30px] rounded-md bg-white/14 text-white"
                 onClick={() => setShowSubmissions(false)}
                 aria-label="Close"
               >
                 <X size={16} />
               </button>
             </div>
-            <div className="admin-modal__body">
+            <div className="p-5 overflow-y-auto">
               {!dbStatus?.connected ? (
-                <p className="admin-modal__empty">
+                <p className="m-0 text-[14px] text-ink-700 leading-[1.6]">
                   NeonDB is not connected yet. Paste your Neon connection string into{' '}
                   <code>DATABASE_URL</code> inside <code>backend/.env</code> and restart the backend
                   server.
                 </p>
               ) : loadingSubs ? (
-                <p className="admin-modal__empty">Loading records from NeonDB...</p>
+                <p className="m-0 text-[14px] text-ink-700 leading-[1.6]">
+                  Loading records from NeonDB...
+                </p>
               ) : submissions.length === 0 ? (
-                <p className="admin-modal__empty">No form submissions recorded in NeonDB yet.</p>
+                <p className="m-0 text-[14px] text-ink-700 leading-[1.6]">
+                  No form submissions recorded in NeonDB yet.
+                </p>
               ) : (
-                <div className="admin-sub-list">
+                <div className="flex flex-col gap-3">
                   {submissions.map((item) => (
-                    <div key={item.id} className="admin-sub-item">
-                      <div className="admin-sub-item__top">
-                        <span className="adm-step-badge">{item.form_type}</span>
-                        <span className="admin-sub-date">
+                    <div
+                      key={item.id}
+                      className="border border-sage-300 border-l-4 border-l-sage-700 rounded-[10px] px-3.5 py-3 bg-sage-50"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className={TW.stepBadge}>{item.form_type}</span>
+                        <span className="text-[11.5px] text-sage-700 font-semibold">
                           {new Date(item.created_at).toLocaleString()}
                         </span>
                       </div>
-                      <pre className="admin-sub-json">
+                      <pre className="m-0 text-[12px] leading-[1.5] text-ink-900 whitespace-pre-wrap break-words">
                         {JSON.stringify(item.payload, null, 2)}
                       </pre>
                     </div>

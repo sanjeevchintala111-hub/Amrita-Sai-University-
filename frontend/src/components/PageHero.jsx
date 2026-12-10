@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, RotateCcw, Upload } from 'lucide-react';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
+import { TW } from '../utils/tw';
 
 const HERO_IMG_PREFIX = 'asist_page_hero_v1_';
 
@@ -59,7 +60,11 @@ export default function PageHero({
   return (
     <>
       <section
-        className={`page-hero ${displayHeroImage ? 'page-hero--photo' : ''}`}
+        className={`relative text-white overflow-hidden border-b border-sage-300 ${
+          displayHeroImage
+            ? 'bg-sage-900 pt-[26px] pb-[44px]'
+            : 'bg-sage-700 pt-[28px] pb-[46px]'
+        }`}
         aria-label={title}
       >
         {isAdminEdit && (
@@ -67,7 +72,7 @@ export default function PageHero({
             ref={inputRef}
             type="file"
             accept="image/*"
-            className="image-slot__input"
+            className="hidden"
             aria-label={`Upload hero photo for ${title}`}
             onChange={(e) => handleHeroFile(e.target.files?.[0])}
           />
@@ -78,27 +83,37 @@ export default function PageHero({
             <img
               src={displayHeroImage}
               alt={title}
-              className="page-hero__bg-img"
+              className="absolute inset-0 w-full h-full object-cover block"
               style={{ objectPosition: heroPosition }}
             />
-            <div className="page-hero__photo-scrim" aria-hidden="true" />
+            <div
+              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(35,48,37,0.74)_0%,rgba(60,76,62,0.64)_50%,rgba(35,48,37,0.84)_100%)]"
+              aria-hidden="true"
+            />
           </>
         ) : (
-          <div className="page-hero__grid-bg" aria-hidden="true" />
+          <div
+            className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[length:36px_36px]"
+            aria-hidden="true"
+          />
         )}
 
-        <div className="container page-hero__inner">
-          <div className="page-hero__top-row">
-            <button type="button" className="page-hero__back" onClick={onBackHome}>
+        <div className={`${TW.container} relative z-[2]`}>
+          <div className="mb-[18px] flex items-center justify-between flex-wrap gap-2.5">
+            <button
+              type="button"
+              className="inline-flex items-center gap-[7px] px-[13px] py-1.5 rounded-md border border-white/24 bg-white/8 text-slate-100 text-[12.5px] font-medium transition-colors duration-150 hover:bg-white/16"
+              onClick={onBackHome}
+            >
               <ArrowLeft size={14} strokeWidth={2} />
               <span>Back to Home</span>
             </button>
 
             {isAdminEdit && (
-              <div className="page-hero__admin-actions">
+              <div className="page-hero__admin-actions inline-flex items-center gap-1.5">
                 <button
                   type="button"
-                  className="page-hero__admin-btn"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
                   onClick={() => inputRef.current?.click()}
                 >
                   <Upload size={13} />
@@ -107,7 +122,7 @@ export default function PageHero({
                 {customHeroSrc && (
                   <button
                     type="button"
-                    className="page-hero__admin-btn page-hero__admin-btn--reset"
+                    className="inline-flex items-center gap-1.5 px-[9px] py-1.5 rounded-md border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
                     onClick={handleResetHero}
                     title="Restore default hero photo"
                   >
@@ -118,17 +133,27 @@ export default function PageHero({
             )}
           </div>
 
-          <div className="page-hero__center">
-            {eyebrow && <p className="page-hero__eyebrow">{eyebrow}</p>}
-            <h1 className="page-hero__title">{title}</h1>
-            {subtitle && <p className="page-hero__subtitle">{subtitle}</p>}
+          <div className="text-center max-w-[820px] mx-auto">
+            {eyebrow && (
+              <p className="m-0 mb-2.5 text-[11px] font-bold tracking-[0.16em] uppercase text-sage-100">
+                {eyebrow}
+              </p>
+            )}
+            <h1 className="m-0 font-lato text-[clamp(26px,3vw,38px)] font-bold leading-[1.2] text-white">
+              {title}
+            </h1>
+            {subtitle && (
+              <p className="mt-3 mx-auto mb-0 text-[15px] leading-[1.55] text-sage-50 max-w-[660px]">
+                {subtitle}
+              </p>
+            )}
           </div>
         </div>
       </section>
 
       {subTabs.length > 0 && (
-        <div className="subpage-tabs-bar">
-          <div className="container subpage-tabs-bar__inner" role="tablist">
+        <div className="bg-sage-50 border-b border-sage-300 py-3">
+          <div className={`${TW.container} flex flex-wrap gap-2`} role="tablist">
             {subTabs.map((tab) => {
               const isActive = activeSubTab === tab;
               return (
@@ -137,7 +162,11 @@ export default function PageHero({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  className={`subpage-tab ${isActive ? 'subpage-tab--active' : ''}`}
+                  className={`px-3.5 py-[7px] rounded-full border text-[12.5px] font-semibold transition-all duration-150 ${
+                    isActive
+                      ? 'bg-sage-700 border-sage-700 text-white'
+                      : 'border-sage-300 bg-white text-ink-900 hover:border-sage-700 hover:bg-sage-100'
+                  }`}
                   onClick={() => onSelectSubTab(tab)}
                 >
                   {tab}

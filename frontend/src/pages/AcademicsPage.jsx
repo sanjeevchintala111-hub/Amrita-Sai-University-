@@ -21,6 +21,7 @@ import {
   CSE_SPECIALIZATIONS,
   DEPARTMENT_PROFILES,
 } from '../data/pagesPart1';
+import { TW } from '../utils/tw';
 
 function normalizeAcademicsTab(subTitle) {
   if (!subTitle) return 'CSE Department';
@@ -37,33 +38,44 @@ function AcademicOutcomesSection({
   imageAlt,
 }) {
   return (
-    <section className="acad-band acad-outcomes-band">
-      <div className="container">
+    <section className="py-[72px] pb-20 border-b-0 bg-gradient-to-b from-sage-50 to-sage-100">
+      <div className={TW.container}>
         <Reveal variant="up">
-          <div className="acad-outcomes-head">
-            <span className="acad-pill">
+          <div className="max-w-[780px] mb-9">
+            <span className={TW.pill}>
               <Sparkles size={13} />
               <span>Academic Outcomes &amp; Where This Leads</span>
             </span>
-            <h2 className="acad-outcomes-title">{title}</h2>
-            {subheading && <p className="acad-outcomes-sub">{subheading}</p>}
-            {intro && <p className="acad-outcomes-intro">{intro}</p>}
+            <h2 className="mt-3.5 mb-2.5 font-lato text-[clamp(28px,3vw,38px)] font-black text-slate-900 leading-[1.18]">
+              {title}
+            </h2>
+            {subheading && (
+              <p className="m-0 mb-2.5 text-[17px] font-semibold text-sage-700">{subheading}</p>
+            )}
+            {intro && (
+              <p className="m-0 text-[15px] leading-[1.68] text-slate-600">{intro}</p>
+            )}
           </div>
         </Reveal>
 
-        <div className="acad-outcomes-layout">
-          <Reveal variant="left" className="acad-outcomes-visual">
-            <div className="acad-outcomes-media-card">
-              <div className="acad-outcomes-media-frame">
-                <img src={image} alt={imageAlt} />
+        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-7 items-stretch max-[900px]:grid-cols-1">
+          <Reveal variant="left">
+            <div className="h-full flex flex-col justify-between gap-5 bg-white border border-[#dce5f2] rounded-[18px] p-[18px] shadow-[0_16px_38px_rgba(15,23,42,0.06)]">
+              <div className="w-full aspect-[16/10] min-h-[240px] rounded-xl overflow-hidden">
+                <img src={image} alt={imageAlt} className="w-full h-full object-cover block" />
               </div>
 
               {careers.length > 0 && (
-                <div className="acad-outcomes-careers">
-                  <span className="acad-outcomes-careers__label">Career Pathways</span>
-                  <div className="acad-chip-row">
+                <div>
+                  <span className="block text-[11px] font-extrabold tracking-[0.1em] uppercase text-slate-500">
+                    Career Pathways
+                  </span>
+                  <div className="flex flex-wrap gap-2 mt-4">
                     {careers.map((role) => (
-                      <span key={role} className="acad-role-chip">
+                      <span
+                        key={role}
+                        className="px-3 py-1.5 rounded-lg bg-sage-50 border border-sage-300 text-sage-700 text-[12.5px] font-semibold"
+                      >
                         {role}
                       </span>
                     ))}
@@ -73,7 +85,7 @@ function AcademicOutcomesSection({
 
               <a
                 href="#admissions"
-                className="acad-next-btn"
+                className={TW.nextBtn}
                 onClick={(e) => {
                   e.preventDefault();
                   window.location.hash = 'admissions';
@@ -85,16 +97,20 @@ function AcademicOutcomesSection({
             </div>
           </Reveal>
 
-          <div className="acad-outcomes-grid">
+          <div className={TW.grid2}>
             {outcomes.map((item, idx) => (
               <Reveal key={item.title} variant="right" delay={idx * 90}>
-                <article className="acad-outcome-card">
-                  <div className="acad-outcome-card__top">
-                    <span className="acad-outcome-code">{item.code}</span>
-                    <CheckCircle2 size={18} className="acad-outcome-icon" />
+                <article className="h-full bg-white border border-[#dce5f2] border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(15,23,42,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(15,23,42,0.09)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-block px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase">
+                      {item.code}
+                    </span>
+                    <CheckCircle2 size={18} className="text-sage-700" />
                   </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
+                  <h3 className="mt-1 mb-0 text-[17px] font-bold leading-[1.3] text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="m-0 text-[13.8px] leading-[1.62] text-slate-600">{item.detail}</p>
                 </article>
               </Reveal>
             ))}
@@ -205,8 +221,19 @@ export default function AcademicsPage({ page, onBackHome }) {
   const dept = DEPARTMENT_PROFILES[activeTab];
   const heroImage = ACADEMICS_HERO_IMAGES[activeTab] || '/images/dept/dept-cse.jpg';
 
+  const pathwayCardClass =
+    'flex items-center gap-4 bg-white border border-slate-200 rounded-[14px] px-5 py-[18px] shadow-[0_6px_20px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-300 hover:shadow-[0_12px_26px_rgba(15,23,42,0.08)] [&_h3]:m-0 [&_h3]:text-[15.5px] [&_h3]:font-bold [&_h3]:text-slate-900 [&_p]:mt-1 [&_p]:mb-0 [&_p]:text-[12.5px] [&_p]:text-slate-500';
+  const pathwayNumClass =
+    'w-10 h-10 rounded-[10px] bg-sage-50 text-sage-700 text-[14px] font-extrabold flex items-center justify-center shrink-0';
+  const featureTileClass =
+    'flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl p-3.5 shadow-[0_4px_12px_rgba(15,23,42,0.03)] [&_p]:m-0 [&_p]:text-[13px] [&_p]:font-semibold [&_p]:leading-[1.45] [&_p]:text-slate-800';
+  const featureIdxClass =
+    'w-6 h-6 rounded-full bg-sage-700 text-white text-[11.5px] font-bold inline-flex items-center justify-center shrink-0';
+  const infoStripClass =
+    'mt-[18px] bg-white border border-slate-200 border-l-4 border-l-sage-700 rounded-xl px-[18px] py-4 [&_h4]:m-0 [&_h4]:mb-2 [&_h4]:text-[14px] [&_h4]:font-bold [&_h4]:text-slate-900 [&_ul]:m-0 [&_ul]:pl-[18px] [&_ul]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-[5px] [&_ul]:text-[13.5px] [&_ul]:text-slate-600 [&_ul]:leading-[1.5]';
+
   return (
-    <div className="inner-page acad-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="ACADEMICS & DEPARTMENTS"
         title={cseSpec ? cseSpec.title : dept ? dept.heading : activeTab}
@@ -227,11 +254,11 @@ export default function AcademicsPage({ page, onBackHome }) {
       {/* ==================== CSE UG SPECIALIZATIONS ==================== */}
       {cseSpec && (
         <div key={`spec-${activeTab}`}>
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="acad-bento">
-                <Reveal variant="left" className="acad-bento__visual">
-                  <div className="acad-frame-card">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.bento}>
+                <Reveal variant="left">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId={`spec-hero-${activeTab}`}
                       label={cseSpec.heroSlot}
@@ -241,20 +268,24 @@ export default function AcademicsPage({ page, onBackHome }) {
                   </div>
                 </Reveal>
 
-                <Reveal variant="right" delay={100} className="acad-bento__content">
-                  <span className="acad-pill">
+                <Reveal variant="right" delay={100}>
+                  <span className={TW.pill}>
                     <Cpu size={13} />
                     <span>B.Tech CSE Specialization</span>
                   </span>
-                  <h2 className="acad-heading">{cseSpec.title}</h2>
-                  <p className="acad-lead">{cseSpec.tabs.Overview}</p>
-                  <div className="acad-vm-stack">
-                    <div className="acad-vm-card acad-vm-card--primary">
-                      <span className="acad-vm-label">Vision</span>
+                  <h2 className={TW.heading}>{cseSpec.title}</h2>
+                  <p className={TW.lead}>{cseSpec.tabs.Overview}</p>
+                  <div className={`${TW.grid2} mt-[18px] gap-3`}>
+                    <div className="rounded-xl px-4 py-3.5 border border-sage-300 bg-sage-50 [&_p]:m-0 [&_p]:text-[13px] [&_p]:leading-[1.55] [&_p]:text-slate-700">
+                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.08em] text-sage-700 mb-1.5">
+                        Vision
+                      </span>
                       <p>{cseSpec.vision}</p>
                     </div>
-                    <div className="acad-vm-card acad-vm-card--warm">
-                      <span className="acad-vm-label">Mission</span>
+                    <div className="rounded-xl px-4 py-3.5 border border-sage-300 bg-sage-100 [&_p]:m-0 [&_p]:text-[13px] [&_p]:leading-[1.55] [&_p]:text-slate-700">
+                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.08em] text-ink-700 mb-1.5">
+                        Mission
+                      </span>
                       <p>{cseSpec.mission}</p>
                     </div>
                   </div>
@@ -263,23 +294,30 @@ export default function AcademicsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
-              <div className="acad-split-reverse">
-                <Reveal variant="left" className="acad-workspace">
-                  <div className="acad-workspace__head">
-                    <span className="acad-pill">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
+              <div className={TW.splitReverse}>
+                <Reveal
+                  variant="left"
+                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-[0_10px_28px_rgba(15,23,42,0.05)]"
+                >
+                  <div className="flex flex-col gap-3.5 pb-4 border-b border-slate-200">
+                    <span className={TW.pill}>
                       <Layers size={13} />
                       <span>Program Curriculum &amp; Labs</span>
                     </span>
-                    <div className="acad-tab-strip" role="tablist">
+                    <div className="flex flex-wrap gap-2" role="tablist">
                       {Object.keys(cseSpec.tabs).map((tabKey) => (
                         <button
                           key={tabKey}
                           type="button"
                           role="tab"
                           aria-selected={specSubTab === tabKey}
-                          className={`acad-tab-btn ${specSubTab === tabKey ? 'acad-tab-btn--active' : ''}`}
+                          className={`px-[13px] py-[7px] rounded-full border text-[12.5px] font-semibold transition-all duration-150 ${
+                            specSubTab === tabKey
+                              ? 'bg-sage-700 border-sage-700 text-white'
+                              : 'border-[#dbe4f0] bg-slate-50 text-slate-700 hover:border-sage-700 hover:text-sage-700'
+                          }`}
                           onClick={() => setSpecSubTab(tabKey)}
                         >
                           {tabKey}
@@ -288,14 +326,18 @@ export default function AcademicsPage({ page, onBackHome }) {
                     </div>
                   </div>
 
-                  <div className="acad-workspace__panel">
-                    <h3>{specSubTab}</h3>
-                    <p>{cseSpec.tabs[specSubTab]}</p>
+                  <div className="pt-[18px]">
+                    <h3 className="m-0 mb-2 text-[18px] font-bold text-slate-900">
+                      {specSubTab}
+                    </h3>
+                    <p className="m-0 text-[14.5px] leading-[1.65] text-slate-600">
+                      {cseSpec.tabs[specSubTab]}
+                    </p>
                   </div>
                 </Reveal>
 
                 <Reveal variant="right" delay={120}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId={`spec-overview-${activeTab}`}
                       label={cseSpec.overviewSlot}
@@ -323,48 +365,52 @@ export default function AcademicsPage({ page, onBackHome }) {
       {/* ==================== MAIN DEPARTMENT PROFILES ==================== */}
       {dept && (
         <div key={`dept-${activeTab}`}>
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="acad-split-asymmetric">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.splitAsymmetric}>
                 <Reveal variant="left">
-                  <span className="acad-pill">
+                  <span className={TW.pill}>
                     <GraduationCap size={13} />
                     <span>Academic Pathways</span>
                   </span>
-                  <h2 className="acad-heading">{dept.heading}</h2>
-                  <p className="acad-lead">{dept.intro}</p>
+                  <h2 className={TW.heading}>{dept.heading}</h2>
+                  <p className={TW.lead}>{dept.intro}</p>
 
-                  {dept.note && <p className="acad-note">{dept.note}</p>}
+                  {dept.note && (
+                    <p className="mt-3.5 mb-0 px-[15px] py-3 rounded-[10px] bg-sage-50 border-l-[3px] border-l-sage-700 text-[13.5px] leading-[1.55] text-slate-800">
+                      {dept.note}
+                    </p>
+                  )}
 
                   {(activeTab === 'Artificial Intelligence & Machine Learning' ||
                     activeTab === 'Artificial Intelligence & Data Science') && (
-                      <div className="acad-pdf-stack">
-                        {activeTab === 'Artificial Intelligence & Machine Learning' ? (
-                          <>
-                            <PdfCard
-                              title="B.Tech AI & ML Syllabus.pdf"
-                              subtitle="4-Year Undergraduate Curriculum & Lab Structure"
-                            />
-                            <PdfCard
-                              title="Diploma AI & ML Syllabus.pdf"
-                              subtitle="3-Year Polytechnic Curriculum"
-                            />
-                          </>
-                        ) : (
+                    <div className="flex flex-col gap-3 mt-[18px]">
+                      {activeTab === 'Artificial Intelligence & Machine Learning' ? (
+                        <>
                           <PdfCard
-                            title="R-23 AI & Data Science Syllabus.pdf"
-                            subtitle="Official Autonomous Curriculum & Course Outcomes"
+                            title="B.Tech AI & ML Syllabus.pdf"
+                            subtitle="4-Year Undergraduate Curriculum & Lab Structure"
                           />
-                        )}
-                      </div>
-                    )}
+                          <PdfCard
+                            title="Diploma AI & ML Syllabus.pdf"
+                            subtitle="3-Year Polytechnic Curriculum"
+                          />
+                        </>
+                      ) : (
+                        <PdfCard
+                          title="R-23 AI & Data Science Syllabus.pdf"
+                          subtitle="Official Autonomous Curriculum & Course Outcomes"
+                        />
+                      )}
+                    </div>
+                  )}
                 </Reveal>
 
                 <Reveal variant="right" delay={120}>
-                  <div className="acad-pathway-stack">
+                  <div className="flex flex-col gap-3.5">
                     {dept.programs.map((prog, idx) => (
-                      <div key={prog} className="acad-pathway-card">
-                        <span className="acad-pathway-num">0{idx + 1}</span>
+                      <div key={prog} className={pathwayCardClass}>
+                        <span className={pathwayNumClass}>0{idx + 1}</span>
                         <div>
                           <h3>{prog}</h3>
                           <p>Autonomous R-23 / Approved Curriculum</p>
@@ -378,11 +424,11 @@ export default function AcademicsPage({ page, onBackHome }) {
           </section>
 
           {(dept.labs || dept.structure) && (
-            <section className="acad-band acad-band--pearl">
-              <div className="container">
-                <div className="acad-bento">
-                  <Reveal variant="left" className="acad-bento__visual">
-                    <div className="acad-frame-card">
+            <section className={TW.bandPearl}>
+              <div className={TW.container}>
+                <div className={TW.bento}>
+                  <Reveal variant="left">
+                    <div className={TW.frameCard}>
                       <ImageSlot
                         slotId={`dept-lab-${activeTab}`}
                         label={dept.labSlot || `${activeTab} lab photo`}
@@ -392,30 +438,30 @@ export default function AcademicsPage({ page, onBackHome }) {
                     </div>
                   </Reveal>
 
-                  <Reveal variant="right" delay={100} className="acad-bento__content">
-                    <span className="acad-pill">
+                  <Reveal variant="right" delay={100}>
+                    <span className={TW.pill}>
                       <BookOpen size={13} />
                       <span>
                         {dept.labs ? 'Labs & Infrastructure' : 'How Learning Is Structured'}
                       </span>
                     </span>
-                    <h2 className="acad-heading">
+                    <h2 className={TW.heading}>
                       {dept.labs
                         ? 'Hands-On Computing & Specialized Labs'
                         : 'Structured Progression & Applied Depth'}
                     </h2>
 
-                    <div className="acad-feature-grid">
+                    <div className={`${TW.grid2} mt-4 gap-3`}>
                       {(dept.labs || dept.structure).map((item, idx) => (
-                        <div key={item} className="acad-feature-tile">
-                          <span className="acad-feature-index">{idx + 1}</span>
+                        <div key={item} className={featureTileClass}>
+                          <span className={featureIdxClass}>{idx + 1}</span>
                           <p>{item}</p>
                         </div>
                       ))}
                     </div>
 
                     {dept.strengths && (
-                      <div className="acad-strength-strip">
+                      <div className={infoStripClass}>
                         <h4>Department Strengths</h4>
                         <ul>
                           {dept.strengths.map((st) => (
@@ -426,7 +472,7 @@ export default function AcademicsPage({ page, onBackHome }) {
                     )}
 
                     {dept.beyondClassroom && (
-                      <div className="acad-beyond-box">
+                      <div className={infoStripClass}>
                         <h4>Beyond the Classroom</h4>
                         <ul>
                           {dept.beyondClassroom.map((item) => (
@@ -441,14 +487,11 @@ export default function AcademicsPage({ page, onBackHome }) {
             </section>
           )}
 
-          <section
-            className={`acad-band ${dept.labs || dept.structure ? 'acad-band--white' : 'acad-band--pearl'
-              }`}
-          >
-            <div className="container">
+          <section className={dept.labs || dept.structure ? TW.bandWhite : TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="acad-hod-card">
-                  <div className="acad-hod-card__portrait">
+                <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-7 items-center bg-white border border-slate-200 rounded-[18px] p-6 shadow-[0_14px_36px_rgba(15,23,42,0.06)] max-[900px]:grid-cols-1">
+                  <div>
                     <ImageSlot
                       slotId={`hod-${activeTab}`}
                       label={dept.hodSlot}
@@ -457,27 +500,33 @@ export default function AcademicsPage({ page, onBackHome }) {
                     />
                   </div>
 
-                  <div className="acad-hod-card__info">
-                    <span className="acad-pill">
+                  <div>
+                    <span className={TW.pill}>
                       <Award size={13} />
                       <span>Head of Department</span>
                     </span>
-                    <h3 className="acad-hod-name">{dept.hodName}</h3>
-                    {dept.hodTitle && <p className="acad-hod-role">{dept.hodTitle}</p>}
+                    <h3 className="mt-3 mb-1 font-lato text-[22px] font-bold text-slate-900">
+                      {dept.hodName}
+                    </h3>
+                    {dept.hodTitle && (
+                      <p className="m-0 text-[13.5px] font-semibold text-slate-500">
+                        {dept.hodTitle}
+                      </p>
+                    )}
 
-                    <div className="acad-contact-pills">
-                      <span className="acad-contact-pill">
+                    <div className="flex flex-wrap gap-2.5 mt-4">
+                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-full bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
                         <Phone size={14} /> {dept.hodPhone}
                       </span>
-                      <span className="acad-contact-pill">
+                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-full bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
                         <Mail size={14} /> {dept.hodEmail}
                       </span>
                     </div>
 
                     {dept.stats && (
-                      <div className="acad-stat-row">
+                      <div className="grid grid-cols-4 gap-2.5 mt-[18px] max-[900px]:grid-cols-1">
                         {dept.stats.map((st) => (
-                          <div key={st.label} className="acad-stat-pill">
+                          <div key={st.label} className={TW.statPill}>
                             <strong>{st.value}</strong>
                             <span>{st.label}</span>
                           </div>
@@ -505,27 +554,27 @@ export default function AcademicsPage({ page, onBackHome }) {
       {/* ==================== MANAGEMENT & MCA ==================== */}
       {(activeTab === 'Management' || activeTab === 'MCA') && (
         <div key={`pg-${activeTab}`}>
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="acad-bento">
-                <Reveal variant="left" className="acad-bento__content">
-                  <span className="acad-pill">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.bento}>
+                <Reveal variant="left">
+                  <span className={TW.pill}>
                     <GraduationCap size={13} />
                     <span>Postgraduate Program</span>
                   </span>
-                  <h2 className="acad-heading">
+                  <h2 className={TW.heading}>
                     {activeTab === 'Management'
                       ? 'Department of Management (MBA)'
                       : 'Master of Computer Applications (MCA)'}
                   </h2>
-                  <p className="acad-lead">
+                  <p className={TW.lead}>
                     Program Overview — Two-year postgraduate degree affiliated to JNTUK &amp; AICTE
                     approved, focused on analytical leadership, enterprise computing, and industry
                     projects.
                   </p>
-                  <div className="acad-pathway-stack" style={{ marginTop: '18px' }}>
-                    <div className="acad-pathway-card">
-                      <span className="acad-pathway-num">01</span>
+                  <div className="flex flex-col gap-3.5 mt-[18px]">
+                    <div className={pathwayCardClass}>
+                      <span className={pathwayNumClass}>01</span>
                       <div>
                         <h3>
                           {activeTab === 'Management'
@@ -538,8 +587,8 @@ export default function AcademicsPage({ page, onBackHome }) {
                   </div>
                 </Reveal>
 
-                <Reveal variant="right" delay={120} className="acad-bento__visual">
-                  <div className="acad-frame-card">
+                <Reveal variant="right" delay={120}>
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId={`dept-${activeTab}`}
                       label={`${activeTab} department photo`}
@@ -567,38 +616,38 @@ export default function AcademicsPage({ page, onBackHome }) {
       {/* ==================== OUTCOME-BASED EDUCATION ==================== */}
       {activeTab === 'Outcome-Based Education' && (
         <div key="obe">
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="acad-bento">
-                <Reveal variant="left" className="acad-bento__content">
-                  <span className="acad-pill">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.bento}>
+                <Reveal variant="left">
+                  <span className={TW.pill}>
                     <Layers size={13} />
                     <span>Pedagogical Framework</span>
                   </span>
-                  <h2 className="acad-heading">Outcome Based Education</h2>
-                  <p className="acad-lead">
+                  <h2 className={TW.heading}>Outcome Based Education</h2>
+                  <p className={TW.lead}>
                     Learning Designed Around Outcomes — Every course at ASIST maps clearly defined
                     Course Outcomes (COs) to Program Outcomes (POs) and Program Specific Outcomes
                     (PSOs), ensuring measurable mastery of engineering principles, design thinking,
                     and lifelong learning.
                   </p>
-                  <div className="acad-feature-grid" style={{ marginTop: '18px' }}>
+                  <div className={`${TW.grid2} mt-[18px] gap-3`}>
                     {[
                       'CO–PO Mapping & Continuous Attainment Audits',
                       'Rubric-Based Lab & Capstone Evaluations',
                       'Bloom’s Taxonomy Aligned Question Banks',
                       'Alumni & Industry Advisory Feedback Loops',
                     ].map((item, idx) => (
-                      <div key={item} className="acad-feature-tile">
-                        <span className="acad-feature-index">{idx + 1}</span>
+                      <div key={item} className={featureTileClass}>
+                        <span className={featureIdxClass}>{idx + 1}</span>
                         <p>{item}</p>
                       </div>
                     ))}
                   </div>
                 </Reveal>
 
-                <Reveal variant="right" delay={120} className="acad-bento__visual">
-                  <div className="acad-frame-card">
+                <Reveal variant="right" delay={120}>
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="obe-faculty-students"
                       label="Faculty and students photo"

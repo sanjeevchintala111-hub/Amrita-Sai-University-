@@ -15,6 +15,7 @@ import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
 import { EXAMINATIONS_DATA } from '../data/pagesPart1';
+import { TW } from '../utils/tw';
 
 const EXAM_TABS = ['COE', 'Academic Calendar', 'Examination Rules'];
 const CALENDAR_FILTERS = ['All', 'B.Tech', 'M.Tech', 'MBA', 'MCA'];
@@ -50,7 +51,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
   };
 
   return (
-    <div className="inner-page acad-page adm-page exam-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="AUTONOMOUS EXAMINATION CELL"
         title={
@@ -75,16 +76,16 @@ export default function ExaminationsPage({ page, onBackHome }) {
       {/* ==================== 1. CONTROLLER OF EXAMINATIONS ==================== */}
       {activeTab === 'COE' && (
         <div key="exam-coe">
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="acad-split-asymmetric">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.splitAsymmetric}>
                 <Reveal variant="left">
-                  <span className="acad-pill">
+                  <span className={TW.pill}>
                     <ShieldCheck size={13} />
                     <span>Autonomous Examination Cell</span>
                   </span>
-                  <h2 className="acad-heading">Examination Cell Leadership</h2>
-                  <p className="acad-lead">
+                  <h2 className={TW.heading}>Examination Cell Leadership</h2>
+                  <p className={TW.lead}>
                     The Autonomous Examination Cell ensures fair, confidential, and timely conduct
                     of internal assessments, end-semester examinations, valuation, and degree
                     certification in alignment with JNTUK and UGC Autonomous norms.
@@ -92,22 +93,22 @@ export default function ExaminationsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="adm-summary-card">
-                    <div className="adm-summary-card__row">
+                  <div className={TW.summaryCard}>
+                    <div className={TW.summaryRow}>
                       <span>Office Hours</span>
                       <strong>Mon–Sat, 9:00 AM – 4:30 PM</strong>
                     </div>
-                    <div className="adm-summary-card__row">
+                    <div className={TW.summaryRow}>
                       <span>Primary Helpline</span>
                       <strong>+91-9490797537</strong>
                     </div>
-                    <div className="adm-summary-card__row">
+                    <div className={TW.summaryRow}>
                       <span>Official Desk</span>
                       <strong>examcell@amritasai.org.in</strong>
                     </div>
                     <a
                       href="#examinations/academic-calendar"
-                      className="acad-next-btn"
+                      className={TW.nextBtn}
                       onClick={(e) => navigateHash(e, 'examinations/academic-calendar')}
                     >
                       <Calendar size={14} />
@@ -124,27 +125,22 @@ export default function ExaminationsPage({ page, onBackHome }) {
             return (
               <section
                 key={officer.id}
-                className={`acad-band ${isFlipped ? 'acad-band--white' : 'acad-band--pearl'}`}
+                className={isFlipped ? TW.bandWhite : TW.bandPearl}
               >
-                <div className="container">
-                  <div
-                    className={`exam-officer-row ${isFlipped ? 'exam-officer-row--flip' : ''}`}
-                  >
-                    <Reveal
-                      variant={isFlipped ? 'right' : 'left'}
-                      className="exam-officer-details"
-                    >
-                      <article className="exam-officer-card">
-                        <span className="acad-pill">
+                <div className={TW.container}>
+                  <div className={isFlipped ? TW.officerRowFlip : TW.officerRow}>
+                    <Reveal variant={isFlipped ? 'right' : 'left'}>
+                      <article className={TW.officerCard}>
+                        <span className={TW.pill}>
                           <Award size={13} />
                           <span>{officer.badge}</span>
                         </span>
-                        <h3 className="exam-officer-card__name">{officer.name}</h3>
-                        <p className="exam-officer-card__role">{officer.designation}</p>
-                        <p className="exam-officer-card__summary">{officer.summary}</p>
+                        <h3 className={TW.officerName}>{officer.name}</h3>
+                        <p className={TW.officerRole}>{officer.designation}</p>
+                        <p className={TW.officerSummary}>{officer.summary}</p>
 
-                        <div className="exam-officer-meta">
-                          <div className="exam-meta-item">
+                        <div className={TW.officerMeta}>
+                          <div className={TW.metaItem}>
                             <MapPin size={15} />
                             <div>
                               <strong>Address</strong>
@@ -152,13 +148,13 @@ export default function ExaminationsPage({ page, onBackHome }) {
                             </div>
                           </div>
 
-                          <div className="exam-meta-item">
+                          <div className={TW.metaItem}>
                             <Phone size={15} />
                             <div>
                               <strong>Phone No</strong>
-                              <div className="exam-chip-list">
+                              <div className="flex flex-wrap gap-2 mt-0.5">
                                 {officer.phones.map((ph) => (
-                                  <a key={ph} href={`tel:${ph}`} className="exam-meta-chip">
+                                  <a key={ph} href={`tel:${ph}`} className={TW.metaChip}>
                                     {ph}
                                   </a>
                                 ))}
@@ -166,17 +162,13 @@ export default function ExaminationsPage({ page, onBackHome }) {
                             </div>
                           </div>
 
-                          <div className="exam-meta-item">
+                          <div className={TW.metaItem}>
                             <Mail size={15} />
                             <div>
                               <strong>Email Id</strong>
-                              <div className="exam-chip-list">
+                              <div className="flex flex-wrap gap-2 mt-0.5">
                                 {officer.emails.map((email) => (
-                                  <a
-                                    key={email}
-                                    href={`mailto:${email}`}
-                                    className="exam-meta-chip"
-                                  >
+                                  <a key={email} href={`mailto:${email}`} className={TW.metaChip}>
                                     {email}
                                   </a>
                                 ))}
@@ -190,16 +182,16 @@ export default function ExaminationsPage({ page, onBackHome }) {
                     <Reveal
                       variant={isFlipped ? 'left' : 'right'}
                       delay={110}
-                      className="exam-officer-photo"
+                      className={isFlipped ? '-order-1 max-[900px]:order-none' : ''}
                     >
-                      <div className="acad-frame-card exam-portrait-box">
+                      <div className={TW.portraitBox}>
                         <ImageSlot
                           slotId={officer.slotId}
                           label={officer.slotLabel}
                           aspectRatio="4 / 5"
                           minHeight={280}
                         />
-                        <div className="exam-portrait-caption">
+                        <div className={TW.portraitCaption}>
                           <strong>{officer.name}</strong>
                           <span>{officer.badge}</span>
                         </div>
@@ -211,21 +203,21 @@ export default function ExaminationsPage({ page, onBackHome }) {
             );
           })}
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <BookOpen size={13} />
                     <span>Quick Examination Resources</span>
                   </span>
-                  <h2 className="acad-heading">Academic Schedules &amp; Regulations</h2>
+                  <h2 className={TW.heading}>Academic Schedules &amp; Regulations</h2>
                 </div>
               </Reveal>
 
-              <div className="adm-two-action-grid">
+              <div className={TW.twoActionGrid}>
                 <Reveal variant="left">
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Academic Calendar (2025–2026)</h3>
                       <p>
@@ -235,7 +227,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                     </div>
                     <a
                       href="#examinations/academic-calendar"
-                      className="adm-action-btn"
+                      className={TW.actionBtn}
                       onClick={(e) => navigateHash(e, 'examinations/academic-calendar')}
                     >
                       <span>Open Academic Calendar</span>
@@ -245,7 +237,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={90}>
-                  <div className="adm-action-card">
+                  <div className={TW.actionCard}>
                     <div>
                       <h3>Autonomous Examination Rules</h3>
                       <p>
@@ -255,7 +247,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                     </div>
                     <a
                       href="#examinations/examination-rules"
-                      className="adm-action-btn adm-action-btn--outline"
+                      className={TW.actionBtnOutline}
                       onClick={(e) => navigateHash(e, 'examinations/examination-rules')}
                     >
                       <span>View Rules &amp; Regulations</span>
@@ -272,33 +264,33 @@ export default function ExaminationsPage({ page, onBackHome }) {
       {/* ==================== 2. ACADEMIC CALENDAR ==================== */}
       {activeTab === 'Academic Calendar' && (
         <div key="exam-calendar">
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="acad-split-asymmetric">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.splitAsymmetric}>
                 <Reveal variant="left">
-                  <span className="acad-pill">
+                  <span className={TW.pill}>
                     <Calendar size={13} />
                     <span>Academic Planning 2025–2026</span>
                   </span>
-                  <h2 className="acad-heading">Structured Semester &amp; Assessment Timelines</h2>
-                  <p className="acad-lead">{EXAMINATIONS_DATA.calendarIntro}</p>
+                  <h2 className={TW.heading}>Structured Semester &amp; Assessment Timelines</h2>
+                  <p className={TW.lead}>{EXAMINATIONS_DATA.calendarIntro}</p>
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="adm-summary-card">
-                    <div className="adm-summary-card__row">
+                  <div className={TW.summaryCard}>
+                    <div className={TW.summaryRow}>
                       <span>Academic Cycle</span>
                       <strong>2025–2026</strong>
                     </div>
-                    <div className="adm-summary-card__row">
+                    <div className={TW.summaryRow}>
                       <span>Programmes Covered</span>
                       <strong>B.Tech, M.Tech, MBA, MCA</strong>
                     </div>
-                    <div className="adm-summary-card__row">
+                    <div className={TW.summaryRow}>
                       <span>Published Schedules</span>
                       <strong>10 Year-Wise Calendars</strong>
                     </div>
-                    <a href="#contact" className="acad-next-btn" onClick={(e) => navigateHash(e, 'contact')}>
+                    <a href="#contact" className={TW.nextBtn} onClick={(e) => navigateHash(e, 'contact')}>
                       <Phone size={14} />
                       <span>Contact Examination Cell</span>
                     </a>
@@ -308,26 +300,26 @@ export default function ExaminationsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <FileCheck2 size={13} />
                     <span>Programme-Wise Schedules</span>
                   </span>
-                  <h2 className="acad-heading">2025–2026 Academic Calendars</h2>
+                  <h2 className={TW.heading}>2025–2026 Academic Calendars</h2>
                 </div>
               </Reveal>
 
-              <div className="pill-row exam-filter-bar" role="tablist" aria-label="Filter calendars">
+              <div className={`${TW.pillTabs} mb-[22px]`} role="tablist" aria-label="Filter calendars">
                 {CALENDAR_FILTERS.map((filter) => (
                   <button
                     key={filter}
                     type="button"
                     role="tab"
                     aria-selected={calendarFilter === filter}
-                    className={`pill-tab ${calendarFilter === filter ? 'pill-tab--active' : ''}`}
+                    className={calendarFilter === filter ? TW.pillTabActive : TW.pillTab}
                     onClick={() => setCalendarFilter(filter)}
                   >
                     {filter === 'All' ? 'All Programmes (10)' : filter}
@@ -335,20 +327,22 @@ export default function ExaminationsPage({ page, onBackHome }) {
                 ))}
               </div>
 
-              <div className="exam-cal-grid">
+              <div className={`${TW.grid2} gap-[18px]`}>
                 {visibleCalendars.map((cal, idx) => (
                   <Reveal
                     key={cal.id}
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={Math.min(idx * 45, 220)}
                   >
-                    <article className="exam-cal-card">
-                      <div className="exam-cal-card__top">
-                        <span className="adm-step-badge">{cal.programme}</span>
-                        <span className="exam-cal-year">{cal.year}</span>
+                    <article className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-[14px] p-5 flex flex-col justify-between gap-3.5 shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                      <div className="flex items-center justify-between gap-2.5">
+                        <span className={TW.stepBadge}>{cal.programme}</span>
+                        <span className="text-[12px] font-bold text-sage-700">{cal.year}</span>
                       </div>
-                      <h3 className="exam-cal-card__title">{cal.title}</h3>
-                      <div className="exam-cal-card__doc">
+                      <h3 className="m-0 text-[16px] font-bold leading-[1.45] text-ink-900">
+                        {cal.title}
+                      </h3>
+                      <div className="pt-2.5 border-t border-sage-100">
                         <DocumentSlot compact title="Upload / Attach Calendar PDF" />
                       </div>
                     </article>
@@ -359,16 +353,16 @@ export default function ExaminationsPage({ page, onBackHome }) {
           </section>
 
           {/* Photo space right below Academic Calendar cards as requested */}
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <Calendar size={13} />
                     <span>Visual Schedule &amp; Notice Board</span>
                   </span>
-                  <h2 className="acad-heading">Academic Calendar Circular / Photo</h2>
-                  <p className="acad-lead">
+                  <h2 className={TW.heading}>Academic Calendar Circular / Photo</h2>
+                  <p className={TW.lead}>
                     Upload the official signed academic calendar notification sheet, examination
                     timetable visual, or departmental schedule notice below.
                   </p>
@@ -376,7 +370,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
               </Reveal>
 
               <Reveal variant="zoom" delay={90}>
-                <div className="acad-frame-card exam-calendar-photo-wrap">
+                <div className="max-w-[880px] bg-sage-50 border border-sage-300 rounded-2xl p-[18px] shadow-[0_10px_26px_rgba(43,56,45,0.05)]">
                   <ImageSlot
                     slotId="exam-calendar-photo"
                     label="Academic Calendar Photo / Signed Notification Image"
@@ -393,17 +387,17 @@ export default function ExaminationsPage({ page, onBackHome }) {
       {/* ==================== 3. EXAMINATION RULES ==================== */}
       {activeTab === 'Examination Rules' && (
         <div key="exam-rules">
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="place-split-row">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.placeSplitRow}>
                 <Reveal variant="left">
                   <div>
-                    <span className="acad-pill">
+                    <span className={TW.pill}>
                       <BookOpen size={13} />
                       <span>Autonomous Regulations</span>
                     </span>
-                    <h2 className="acad-heading">Autonomous Examination Rules &amp; Regulations</h2>
-                    <p className="acad-lead">
+                    <h2 className={TW.heading}>Autonomous Examination Rules &amp; Regulations</h2>
+                    <p className={TW.lead}>
                       Guidelines governing attendance eligibility, credit promotion, continuous
                       internal assessment, malpractice prevention, script revaluation, and degree award
                       criteria across UG and PG programmes.
@@ -412,7 +406,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="exam-rules-photo"
                       label="Autonomous Examination Cell & Regulations Photo"
@@ -426,8 +420,8 @@ export default function ExaminationsPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
                 <DocumentSlot
                   large

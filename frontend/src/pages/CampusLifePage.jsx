@@ -4,6 +4,7 @@ import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
 import { CAMPUS_LIFE_DATA, CAMPUS_LIFE_TABS } from '../data/pagesPart2';
+import { TW } from '../utils/tw';
 
 const CAMPUS_HERO_IMAGES = {
   'Student Activities': '/images/campus-hero-3.jpg',
@@ -29,7 +30,7 @@ export default function CampusLifePage({ page, onBackHome }) {
   const heroImage = CAMPUS_HERO_IMAGES[activeTab] || '/images/campus-hero-3.jpg';
 
   return (
-    <div className="inner-page acad-page adm-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="STUDENT CAMPUS LIFE"
         title={activeTab}
@@ -40,10 +41,10 @@ export default function CampusLifePage({ page, onBackHome }) {
       />
 
       {activeTab === 'Student Activities' && (
-        <section className="acad-band acad-band--white" key="cl-activities">
-          <div className="container">
+        <section className={TW.bandWhite} key="cl-activities">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="campus-activities-top-photo"
                   label="Student Campus Activities Banner Photo"
@@ -54,13 +55,13 @@ export default function CampusLifePage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="section-head mt-24">
-                <h2 className="section-title">Student Campus Life</h2>
-                <p className="section-subtitle">Learning Extends Beyond Classrooms</p>
+              <div className={`${TW.sectionHead} mt-6`}>
+                <h2 className={TW.sectionTitle}>Student Campus Life</h2>
+                <p className={TW.sectionSubtitle}>Learning Extends Beyond Classrooms</p>
               </div>
             </Reveal>
 
-            <div className="grid-2 mt-20">
+            <div className={`${TW.grid2} mt-5`}>
               {CAMPUS_LIFE_DATA.studentReports.map((doc, idx) => (
                 <Reveal key={doc.title} variant={idx % 2 === 0 ? 'left' : 'right'} delay={Math.min(idx * 45, 200)}>
                   <DocumentSlot title={doc.title} subtitle={doc.meta} />
@@ -72,10 +73,10 @@ export default function CampusLifePage({ page, onBackHome }) {
       )}
 
       {activeTab === 'Project Expo' && (
-        <section className="acad-band acad-band--white" key="cl-expo">
-          <div className="container">
+        <section className={TW.bandWhite} key="cl-expo">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="campus-expo-top-photo"
                   label="AAHWAN 2K26 Project Expo Banner Photo"
@@ -86,16 +87,16 @@ export default function CampusLifePage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="mt-24">
-                <h2 className="section-title">Project Expo — AAHWAN 2K26 Event Gallery</h2>
-                <p className="section-desc">
+              <div className="mt-6">
+                <h2 className={TW.sectionTitle}>Project Expo — AAHWAN 2K26 Event Gallery</h2>
+                <p className={TW.sectionDesc}>
                   Annual showcase of working engineering prototypes, software products, and student
                   innovations.
                 </p>
               </div>
             </Reveal>
 
-            <div className="grid-3 mt-20">
+            <div className={`${TW.grid3} mt-5`}>
               {[1, 2, 3, 4, 5, 6].map((n, idx) => (
                 <Reveal key={n} variant="up" delay={idx * 45}>
                   <ImageSlot
@@ -112,10 +113,10 @@ export default function CampusLifePage({ page, onBackHome }) {
       )}
 
       {activeTab === 'Clubs & Societies' && (
-        <section className="acad-band acad-band--white" key="cl-clubs">
-          <div className="container">
+        <section className={TW.bandWhite} key="cl-clubs">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="campus-clubs-top-photo"
                   label="Clubs & Societies Feature Photo"
@@ -125,14 +126,14 @@ export default function CampusLifePage({ page, onBackHome }) {
               </div>
             </Reveal>
 
-            <div className="grid-2-uneven mt-24">
+            <div className={`${TW.grid2Uneven} mt-6`}>
               <Reveal variant="left">
-                <div className="info-card accent-left-navy">
-                  <h2 className="section-title">Student Clubs</h2>
-                  <p className="section-subtitle">
+                <div className={TW.infoCard}>
+                  <h2 className={TW.sectionTitle}>Student Clubs</h2>
+                  <p className={TW.sectionSubtitle}>
                     Spaces to Explore Interests. Platforms to Build Identity.
                   </p>
-                  <ul className="bullet-list mt-16">
+                  <ul className={`${TW.bulletList} mt-4`}>
                     <li>Coding, AI &amp; Competitive Programming Club</li>
                     <li>Robotics, IoT &amp; IDEA Lab Maker Community</li>
                     <li>Literary, Photography &amp; Cultural Societies</li>
@@ -154,10 +155,10 @@ export default function CampusLifePage({ page, onBackHome }) {
       )}
 
       {activeTab === 'NCC / NSS' && (
-        <section className="acad-band acad-band--white" key="cl-nss">
-          <div className="container">
+        <section className={TW.bandWhite} key="cl-nss">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="campus-nss-top-photo"
                   label="NCC / NSS Service Banner Photo"
@@ -167,22 +168,22 @@ export default function CampusLifePage({ page, onBackHome }) {
               </div>
             </Reveal>
 
-            <div className="grid-2-uneven mt-24">
+            <div className={`${TW.grid2Uneven} mt-6`}>
               <Reveal variant="left">
                 <div>
-                  <h2 className="section-title">National Service Scheme (NSS)</h2>
-                  <p className="section-subtitle">
+                  <h2 className={TW.sectionTitle}>National Service Scheme (NSS)</h2>
+                  <p className={TW.sectionSubtitle}>
                     Building Responsible Citizens Through Service and Participation
                   </p>
 
-                  <div className="pill-tabs mt-16" role="tablist">
+                  <div className={`${TW.pillTabs} mt-4`} role="tablist">
                     {CAMPUS_LIFE_DATA.nssYears.map((yr) => (
                       <button
                         key={yr}
                         type="button"
                         role="tab"
                         aria-selected={nssYear === yr}
-                        className={`pill-tab ${nssYear === yr ? 'pill-tab--active' : ''}`}
+                        className={nssYear === yr ? TW.pillTabActive : TW.pillTab}
                         onClick={() => setNssYear(yr)}
                       >
                         {yr}
@@ -190,7 +191,7 @@ export default function CampusLifePage({ page, onBackHome }) {
                     ))}
                   </div>
 
-                  <div className="mt-16">
+                  <div className="mt-4">
                     <DocumentSlot
                       large
                       title={`ASIST-NSS-Activities-Report-${nssYear}.pdf`}
@@ -215,10 +216,10 @@ export default function CampusLifePage({ page, onBackHome }) {
       )}
 
       {activeTab === 'Sports & Events' && (
-        <section className="acad-band acad-band--white" key="cl-sports">
-          <div className="container">
+        <section className={TW.bandWhite} key="cl-sports">
+          <div className={TW.container}>
             <Reveal variant="zoom">
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="campus-sports-top-photo"
                   label="Campus Sports & Annual Events Banner Photo"
@@ -229,13 +230,13 @@ export default function CampusLifePage({ page, onBackHome }) {
             </Reveal>
 
             <Reveal variant="up" delay={80}>
-              <div className="section-head mt-24">
-                <h2 className="section-title">Sports &amp; Events</h2>
-                <p className="section-subtitle">Student engagement beyond academics</p>
+              <div className={`${TW.sectionHead} mt-6`}>
+                <h2 className={TW.sectionTitle}>Sports &amp; Events</h2>
+                <p className={TW.sectionSubtitle}>Student engagement beyond academics</p>
               </div>
             </Reveal>
 
-            <div className="grid-3 mt-20">
+            <div className={`${TW.grid3} mt-5`}>
               {[1, 2, 3].map((n, idx) => (
                 <Reveal key={n} variant="up" delay={idx * 65}>
                   <ImageSlot

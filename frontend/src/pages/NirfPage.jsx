@@ -2,10 +2,11 @@ import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import PdfCard from '../components/PdfCard';
 import Reveal from '../components/Reveal';
+import { TW } from '../utils/tw';
 
 export default function NirfPage({ onBackHome }) {
   return (
-    <div className="inner-page acad-page adm-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="INSTITUTIONAL RANKINGS"
         title="NIRF Institutional Data"
@@ -15,10 +16,10 @@ export default function NirfPage({ onBackHome }) {
         onBackHome={onBackHome}
       />
 
-      <section className="acad-band acad-band--white">
-        <div className="container">
+      <section className={TW.bandWhite}>
+        <div className={TW.container}>
           <Reveal variant="zoom">
-            <div className="acad-frame-card mb-24">
+            <div className={`${TW.frameCard} mb-6`}>
               <ImageSlot
                 slotId="nirf-top-banner"
                 label="NIRF Institutional Ranking & Campus Photo"
@@ -28,7 +29,7 @@ export default function NirfPage({ onBackHome }) {
             </div>
           </Reveal>
 
-          <div className="grid-2">
+          <div className={TW.grid2}>
             <PdfCard
               title="NIRF-Engineering-2026-Submission.pdf"
               subtitle="Full Engineering Institution Data Submission"

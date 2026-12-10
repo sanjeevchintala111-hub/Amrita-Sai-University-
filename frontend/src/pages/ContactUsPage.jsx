@@ -2,10 +2,11 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import Reveal from '../components/Reveal';
+import { TW } from '../utils/tw';
 
 export default function ContactUsPage({ onBackHome }) {
   return (
-    <div className="inner-page acad-page adm-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="REACH AMRITA SAI"
         title="Contact Amrita Sai"
@@ -15,19 +16,19 @@ export default function ContactUsPage({ onBackHome }) {
         onBackHome={onBackHome}
       />
 
-      <section className="acad-band acad-band--white">
-        <div className="container">
-          <div className="split-grid">
+      <section className={TW.bandWhite}>
+        <div className={TW.container}>
+          <div className={TW.grid2Uneven}>
             <Reveal variant="left">
               <div>
-                <div className="band-header">
-                  <p className="band-eyebrow">CAMPUS DESK</p>
-                  <h2 className="band-title">Contact Amrita Sai</h2>
-                  <p className="band-subtitle">Start your admission conversation here</p>
+                <div className={TW.bandHeader}>
+                  <p className={TW.bandEyebrow}>CAMPUS DESK</p>
+                  <h2 className={TW.bandTitle}>Contact Amrita Sai</h2>
+                  <p className={TW.bandSubtitle}>Start your admission conversation here</p>
                 </div>
 
-                <div className="bordered-card bordered-card--accent-navy">
-                  <ul className="contact-detail-list">
+                <div className={TW.borderedCard}>
+                  <ul className="list-none m-0 p-0 flex flex-col gap-3 [&_li]:flex [&_li]:items-start [&_li]:gap-2.5 [&_li]:text-[14px] [&_li]:text-slate-800 [&_li]:leading-[1.5]">
                     <li>
                       <MapPin size={16} />
                       <span>Gani Atkuru Rd, Bathinapadu, Andhra Pradesh 521180</span>
@@ -50,7 +51,7 @@ export default function ContactUsPage({ onBackHome }) {
             </Reveal>
 
             <Reveal variant="right" delay={100}>
-              <div className="acad-frame-card">
+              <div className={TW.frameCard}>
                 <ImageSlot
                   slotId="contact-campus-photo"
                   label="Campus contact photo"

@@ -57,26 +57,34 @@ export default function CampusVideoShowcase() {
 
   const currentScene = SAMPLE_SCENES[sceneIdx];
 
+  const actionBtnClass =
+    'inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-lg border border-sage-300/35 bg-sage-50/12 text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-sage-50/22';
+
   return (
-    <div className="video-showcase">
+    <div className="rounded-[18px] overflow-hidden border border-sage-300 bg-sage-900 shadow-[0_20px_46px_rgba(43,56,45,0.14)]">
       <input
         ref={fileInputRef}
         type="file"
         accept="video/*"
-        className="image-slot__input"
+        className="hidden"
         aria-label="Upload campus overview video"
         onChange={(e) => handleVideoUpload(e.target.files?.[0])}
       />
 
       {uploadedVideoUrl ? (
-        <div className="video-showcase__custom">
-          <video src={uploadedVideoUrl} controls autoPlay className="video-showcase__video" />
-          <div className="video-showcase__toolbar">
-            <span className="video-showcase__status">Custom Campus Video</span>
-            <div className="video-showcase__controls">
+        <div>
+          <video
+            src={uploadedVideoUrl}
+            controls
+            autoPlay
+            className="w-full max-h-[540px] block bg-black"
+          />
+          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#3b4b3d] border-t border-sage-300/24">
+            <span className="text-sage-100 text-[12.5px] font-bold">Custom Campus Video</span>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="video-showcase__btn"
+                className={actionBtnClass}
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Upload size={14} />
@@ -84,7 +92,7 @@ export default function CampusVideoShowcase() {
               </button>
               <button
                 type="button"
-                className="video-showcase__btn"
+                className={actionBtnClass}
                 onClick={() => {
                   URL.revokeObjectURL(uploadedVideoUrl);
                   setUploadedVideoUrl('');
@@ -97,32 +105,41 @@ export default function CampusVideoShowcase() {
           </div>
         </div>
       ) : (
-        <div className="video-showcase__player">
-          <div className="video-showcase__stage">
+        <div>
+          <div className="relative w-full aspect-video min-h-[400px] max-h-[560px] max-[900px]:min-h-[250px] overflow-hidden bg-sage-900">
             {SAMPLE_SCENES.map((scene, idx) => (
               <img
                 key={scene.image}
                 src={scene.image}
                 alt={scene.caption}
-                className={`video-showcase__frame ${
-                  idx === sceneIdx ? 'video-showcase__frame--active' : ''
-                } ${isPlaying ? 'video-showcase__frame--playing' : ''}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-[900ms,4500ms] ease-out ${
+                  idx === sceneIdx
+                    ? `opacity-100 ${isPlaying ? 'scale-[1.06]' : 'scale-100'}`
+                    : 'opacity-0 scale-100'
+                }`}
               />
             ))}
-            <div className="video-showcase__scrim" aria-hidden="true" />
+            <div
+              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(11,25,48,0.08)_0%,rgba(11,25,48,0.25)_55%,rgba(11,25,48,0.84)_100%)]"
+              aria-hidden="true"
+            />
 
-            <div className="video-showcase__caption-box">
-              <span className="video-showcase__badge">CAMPUS FILM PREVIEW</span>
-              <h3>{currentScene.caption}</h3>
-              <p>{currentScene.sub}</p>
+            <div className="absolute left-7 right-7 bottom-6 z-[4] text-white">
+              <span className="inline-block px-2.5 py-1 rounded-full bg-sage-100/22 border border-sage-300/55 text-sage-50 text-[10.5px] font-extrabold tracking-[0.1em] mb-2">
+                CAMPUS FILM PREVIEW
+              </span>
+              <h3 className="m-0 mb-1 text-[20px] max-[900px]:text-[16px] font-bold text-white">
+                {currentScene.caption}
+              </h3>
+              <p className="m-0 text-[13.5px] text-slate-200">{currentScene.sub}</p>
             </div>
           </div>
 
-          <div className="video-showcase__toolbar">
-            <div className="video-showcase__controls">
+          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#3b4b3d] border-t border-sage-300/24">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="video-showcase__play-btn"
+                className="inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-lg border border-sage-300 bg-sage-700 text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-sage-800"
                 onClick={() => setIsPlaying((prev) => !prev)}
                 aria-label={isPlaying ? 'Pause video preview' : 'Play video preview'}
               >
@@ -130,7 +147,7 @@ export default function CampusVideoShowcase() {
                 <span>{isPlaying ? 'Pause' : 'Play'}</span>
               </button>
 
-              <div className="video-showcase__chapters" role="tablist" aria-label="Video chapters">
+              <div className="inline-flex items-center gap-1.5" role="tablist" aria-label="Video chapters">
                 {SAMPLE_SCENES.map((scene, idx) => (
                   <button
                     key={scene.caption}
@@ -138,8 +155,8 @@ export default function CampusVideoShowcase() {
                     role="tab"
                     aria-selected={idx === sceneIdx}
                     aria-label={`Chapter ${idx + 1}`}
-                    className={`video-showcase__chapter ${
-                      idx === sceneIdx ? 'video-showcase__chapter--active' : ''
+                    className={`h-[5px] rounded-full border-0 p-0 transition-[width,background-color] duration-200 ${
+                      idx === sceneIdx ? 'w-9 bg-sage-100' : 'w-6 bg-sage-50/32'
                     }`}
                     onClick={() => setSceneIdx(idx)}
                   />
@@ -149,7 +166,7 @@ export default function CampusVideoShowcase() {
 
             <button
               type="button"
-              className="video-showcase__btn"
+              className={actionBtnClass}
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload size={14} />

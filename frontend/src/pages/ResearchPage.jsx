@@ -16,6 +16,7 @@ import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
 import { RESEARCH_DATA, RESEARCH_TABS } from '../data/pagesPart2';
+import { TW } from '../utils/tw';
 
 const RESEARCH_HERO_IMAGES = {
   'Research Policy': '/images/dept/dept-aiml-photo.jpg',
@@ -54,7 +55,7 @@ export default function ResearchPage({ page, onBackHome }) {
   const TabIcon = RESEARCH_TAB_ICONS[activeTab] || FlaskConical;
 
   return (
-    <div className="inner-page acad-page adm-page rnd-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="RESEARCH & DEVELOPMENT (R&D)"
         title={activeTab}
@@ -67,63 +68,60 @@ export default function ResearchPage({ page, onBackHome }) {
       {/* ==================== 1. RESEARCH POLICY ==================== */}
       {activeTab === 'Research Policy' && docConfig && (
         <div key="rnd-policy">
-          <section className="acad-band acad-band--white">
-            <div className="container">
-              <div className="exam-officer-row exam-officer-row--flip">
-                <Reveal variant="left" className="exam-officer-photo">
-                  <div className="acad-frame-card exam-portrait-box">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
+              <div className={TW.officerRowFlip}>
+                <Reveal variant="left" className="-order-1 max-[900px]:order-none">
+                  <div className={TW.portraitBox}>
                     <ImageSlot
                       slotId="research-head-portrait"
                       label="Research Head Portrait — Dr G. Vijay Kumar"
                       aspectRatio="4 / 5"
                       minHeight={280}
                     />
-                    <div className="exam-portrait-caption">
+                    <div className={TW.portraitCaption}>
                       <strong>{RESEARCH_DATA.head.name}</strong>
                       <span>{RESEARCH_DATA.head.role}</span>
                     </div>
                   </div>
                 </Reveal>
 
-                <Reveal variant="right" delay={100} className="exam-officer-details">
-                  <article className="exam-officer-card">
-                    <span className="acad-pill">
+                <Reveal variant="right" delay={100}>
+                  <article className={TW.officerCard}>
+                    <span className={TW.pill}>
                       <FlaskConical size={13} />
                       <span>Research &amp; Development Cell</span>
                     </span>
-                    <h2 className="exam-officer-card__name">{RESEARCH_DATA.head.name}</h2>
-                    <p className="exam-officer-card__role">{RESEARCH_DATA.head.role}</p>
-                    <p className="exam-officer-card__summary">{RESEARCH_DATA.head.bio}</p>
+                    <h2 className={TW.officerName}>{RESEARCH_DATA.head.name}</h2>
+                    <p className={TW.officerRole}>{RESEARCH_DATA.head.role}</p>
+                    <p className={TW.officerSummary}>{RESEARCH_DATA.head.bio}</p>
 
-                    <div className="rnd-metrics-row">
-                      <span className="exam-meta-chip">{RESEARCH_DATA.head.publications}</span>
-                      <span className="exam-meta-chip">{RESEARCH_DATA.head.patentsCount}</span>
-                      <span className="exam-meta-chip">{RESEARCH_DATA.head.projectsCount}</span>
-                      <span className="exam-meta-chip">{RESEARCH_DATA.head.hIndex}</span>
+                    <div className="flex flex-wrap gap-2 mb-[18px]">
+                      <span className={TW.metaChip}>{RESEARCH_DATA.head.publications}</span>
+                      <span className={TW.metaChip}>{RESEARCH_DATA.head.patentsCount}</span>
+                      <span className={TW.metaChip}>{RESEARCH_DATA.head.projectsCount}</span>
+                      <span className={TW.metaChip}>{RESEARCH_DATA.head.hIndex}</span>
                     </div>
 
-                    <div className="exam-officer-meta">
-                      <div className="exam-meta-item">
+                    <div className={TW.officerMeta}>
+                      <div className={TW.metaItem}>
                         <Phone size={15} />
                         <div>
                           <strong>Phone</strong>
-                          <div className="exam-chip-list">
-                            <a href={`tel:${RESEARCH_DATA.head.phone}`} className="exam-meta-chip">
+                          <div className="flex flex-wrap gap-2 mt-0.5">
+                            <a href={`tel:${RESEARCH_DATA.head.phone}`} className={TW.metaChip}>
                               {RESEARCH_DATA.head.phone}
                             </a>
                           </div>
                         </div>
                       </div>
 
-                      <div className="exam-meta-item">
+                      <div className={TW.metaItem}>
                         <Mail size={15} />
                         <div>
                           <strong>Email</strong>
-                          <div className="exam-chip-list">
-                            <a
-                              href={`mailto:${RESEARCH_DATA.head.email}`}
-                              className="exam-meta-chip"
-                            >
+                          <div className="flex flex-wrap gap-2 mt-0.5">
+                            <a href={`mailto:${RESEARCH_DATA.head.email}`} className={TW.metaChip}>
                               {RESEARCH_DATA.head.email}
                             </a>
                           </div>
@@ -137,22 +135,22 @@ export default function ResearchPage({ page, onBackHome }) {
           </section>
 
           {/* Image + Text directly above the Upload Section */}
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
-              <div className="place-split-row">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
+              <div className={TW.placeSplitRow}>
                 <Reveal variant="left">
                   <div>
-                    <span className="acad-pill">
+                    <span className={TW.pill}>
                       <ScrollText size={13} />
                       <span>{docConfig.pill}</span>
                     </span>
-                    <h2 className="acad-heading">{docConfig.heading}</h2>
-                    <p className="acad-lead">{docConfig.lead}</p>
+                    <h2 className={TW.heading}>{docConfig.heading}</h2>
+                    <p className={TW.lead}>{docConfig.lead}</p>
                   </div>
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId={docConfig.slotId}
                       label={docConfig.slotLabel}
@@ -167,15 +165,15 @@ export default function ResearchPage({ page, onBackHome }) {
           </section>
 
           {/* Upload Section below Image + Text */}
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <FileCheck2 size={13} />
                     <span>Policy Document Upload</span>
                   </span>
-                  <h2 className="acad-heading">Research Policy PDF</h2>
+                  <h2 className={TW.heading}>Research Policy PDF</h2>
                 </div>
               </Reveal>
 
@@ -201,20 +199,20 @@ export default function ResearchPage({ page, onBackHome }) {
         docConfig && (
           <div key={`rnd-${activeTab}`}>
             {/* Image + Text section above upload section */}
-            <section className="acad-band acad-band--white">
-              <div className="container">
-                <div className="place-split-row">
+            <section className={TW.bandWhite}>
+              <div className={TW.container}>
+                <div className={TW.placeSplitRow}>
                   <Reveal variant="left">
                     <div>
-                      <span className="acad-pill">
+                      <span className={TW.pill}>
                         <TabIcon size={13} />
                         <span>{docConfig.pill}</span>
                       </span>
-                      <h2 className="acad-heading">{docConfig.heading}</h2>
-                      <p className="acad-lead">{docConfig.lead}</p>
+                      <h2 className={TW.heading}>{docConfig.heading}</h2>
+                      <p className={TW.lead}>{docConfig.lead}</p>
 
                       {docConfig.highlights && (
-                        <ul className="place-resp-list mt-16">
+                        <ul className={`${TW.respList} mt-4`}>
                           {docConfig.highlights.map((item) => (
                             <li key={item}>
                               <CheckCircle2 size={16} />
@@ -227,7 +225,7 @@ export default function ResearchPage({ page, onBackHome }) {
                   </Reveal>
 
                   <Reveal variant="right" delay={100}>
-                    <div className="acad-frame-card">
+                    <div className={TW.frameCard}>
                       <ImageSlot
                         slotId={docConfig.slotId}
                         label={docConfig.slotLabel}
@@ -241,8 +239,8 @@ export default function ResearchPage({ page, onBackHome }) {
 
                 {activeTab === 'Domains' && docConfig.domainGroups && (
                   <Reveal variant="up" delay={120}>
-                    <div className="table-wrap mt-24">
-                      <table className="data-table">
+                    <div className={`${TW.tableWrap} mt-6`}>
+                      <table className={TW.dataTable}>
                         <thead>
                           <tr>
                             <th>Department</th>
@@ -271,15 +269,15 @@ export default function ResearchPage({ page, onBackHome }) {
             </section>
 
             {/* Upload Access below Image + Text */}
-            <section className="acad-band acad-band--pearl">
-              <div className="container">
+            <section className={TW.bandPearl}>
+              <div className={TW.container}>
                 <Reveal variant="up">
-                  <div className="adm-section-head">
-                    <span className="acad-pill">
+                  <div className={TW.sectionHeadBlock}>
+                    <span className={TW.pill}>
                       <FileCheck2 size={13} />
                       <span>Upload &amp; Preview Document</span>
                     </span>
-                    <h2 className="acad-heading">{activeTab} Registry PDF</h2>
+                    <h2 className={TW.heading}>{activeTab} Registry PDF</h2>
                   </div>
                 </Reveal>
 
@@ -299,21 +297,21 @@ export default function ResearchPage({ page, onBackHome }) {
       {/* ==================== 6. SPONSORED PROJECTS ==================== */}
       {activeTab === 'Sponsored Projects' && (
         <div key="rnd-sponsored">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <FlaskConical size={13} />
                     <span>Funded Institutional Grants</span>
                   </span>
-                  <h2 className="acad-heading">Sponsored Project Details</h2>
+                  <h2 className={TW.heading}>Sponsored Project Details</h2>
                 </div>
               </Reveal>
 
               <Reveal variant="zoom" delay={80}>
-                <div className="table-wrap">
-                  <table className="data-table">
+                <div className={TW.tableWrap}>
+                  <table className={TW.dataTable}>
                     <thead>
                       <tr>
                         <th>Sl. No</th>
@@ -334,7 +332,7 @@ export default function ResearchPage({ page, onBackHome }) {
                             <strong>{proj.title}</strong>
                           </td>
                           <td>
-                            <span className="adm-exam-tag">{proj.agency}</span>
+                            <span className={TW.examTag}>{proj.agency}</span>
                           </td>
                           <td>
                             <strong>{proj.amount}</strong>
@@ -353,17 +351,17 @@ export default function ResearchPage({ page, onBackHome }) {
           </section>
 
           {/* Image + Text above Utilization Certificate upload section */}
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
-              <div className="place-split-row">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
+              <div className={TW.placeSplitRow}>
                 <Reveal variant="left">
                   <div>
-                    <span className="acad-pill">
+                    <span className={TW.pill}>
                       <FileCheck2 size={13} />
                       <span>Audited Grant Utilization</span>
                     </span>
-                    <h2 className="acad-heading">Utilization Certificate &amp; Audit Summary</h2>
-                    <p className="acad-lead">
+                    <h2 className={TW.heading}>Utilization Certificate &amp; Audit Summary</h2>
+                    <p className={TW.lead}>
                       All AICTE-sanctioned grants — including the AICTE ATAL FDP (₹3,50,000/-) and
                       the AICTE IDEA LAB Scheme (₹90,00,000/-) — undergo transparent statutory checks
                       covering audited annual accounts, receipt and payment accounts, and periodical
@@ -373,7 +371,7 @@ export default function ResearchPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="acad-frame-card">
+                  <div className={TW.frameCard}>
                     <ImageSlot
                       slotId="research-sponsored-photo"
                       label="AICTE IDEA Lab & Funded Research Facility Photo"
@@ -388,15 +386,15 @@ export default function ResearchPage({ page, onBackHome }) {
           </section>
 
           {/* Utilization Certificate Upload Section below */}
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="adm-section-head">
-                  <span className="acad-pill">
+                <div className={TW.sectionHeadBlock}>
+                  <span className={TW.pill}>
                     <FileCheck2 size={13} />
                     <span>Utilization Certificate</span>
                   </span>
-                  <h2 className="acad-heading">Utilization Certificate PDF</h2>
+                  <h2 className={TW.heading}>Utilization Certificate PDF</h2>
                 </div>
               </Reveal>
 

@@ -1,9 +1,10 @@
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
+import { TW } from '../utils/tw';
 
 export default function CampusTourPage({ onBackHome }) {
   return (
-    <div className="inner-page">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="PARITALA CAMPUS TOUR"
         title="Campus Tour"
@@ -13,9 +14,9 @@ export default function CampusTourPage({ onBackHome }) {
         onBackHome={onBackHome}
       />
 
-      <section className="page-band">
-        <div className="container">
-          <div className="grid-2">
+      <section className={TW.pageBand}>
+        <div className={TW.container}>
+          <div className={TW.grid2}>
             <ImageSlot
               slotId="campus-tour-main-1"
               label="Main Campus Aerial & Courtyard photo"

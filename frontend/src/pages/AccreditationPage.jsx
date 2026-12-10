@@ -4,6 +4,7 @@ import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
 import { ACCREDITATION_DATA, ACCREDITATION_TABS } from '../data/pagesPart2';
+import { TW } from '../utils/tw';
 
 const ACCREDITATION_HERO_IMAGES = {
   NAAC: '/images/campus-hero-1.jpg',
@@ -27,7 +28,7 @@ export default function AccreditationPage({ page, onBackHome }) {
   const heroImage = ACCREDITATION_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
 
   return (
-    <div className="inner-page acad-page adm-page" data-accent="sage">
+    <div className={TW.innerPage}>
       <PageHero
         eyebrow="QUALITY & RECOGNITION"
         title={`Accreditation — ${activeTab}`}
@@ -40,10 +41,10 @@ export default function AccreditationPage({ page, onBackHome }) {
       {activeTab === 'NAAC' && (
         <div key="acc-naac">
           {/* Photo space above present context */}
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
-                <div className="acad-frame-card">
+                <div className={TW.frameCard}>
                   <ImageSlot
                     slotId="accreditation-naac-banner"
                     label="NAAC Accreditation & Peer Team Visit Photo"
@@ -54,13 +55,13 @@ export default function AccreditationPage({ page, onBackHome }) {
               </Reveal>
 
               <Reveal variant="up" delay={80}>
-                <div className="band-header mt-24">
-                  <p className="band-eyebrow">NAAC SSR &amp; DVV</p>
-                  <h2 className="band-title">NAAC Self-Study &amp; Criterion Reports</h2>
+                <div className={`${TW.bandHeader} mt-6`}>
+                  <p className={TW.bandEyebrow}>NAAC SSR &amp; DVV</p>
+                  <h2 className={TW.bandTitle}>NAAC Self-Study &amp; Criterion Reports</h2>
                 </div>
               </Reveal>
 
-              <div className="two-col-grid">
+              <div className={TW.grid2}>
                 {ACCREDITATION_DATA.naacDocs.map((doc, idx) => (
                   <Reveal key={doc} variant={idx % 2 === 0 ? 'left' : 'right'} delay={Math.min(idx * 40, 200)}>
                     <DocumentSlot title={doc} subtitle="NAAC Criterion PDF" accept=".pdf" />
@@ -70,16 +71,16 @@ export default function AccreditationPage({ page, onBackHome }) {
             </div>
           </section>
 
-          <section className="acad-band acad-band--pearl">
-            <div className="container">
+          <section className={TW.bandPearl}>
+            <div className={TW.container}>
               <Reveal variant="up">
-                <div className="band-header">
-                  <p className="band-eyebrow">ANNUAL QUALITY ASSURANCE</p>
-                  <h2 className="band-title">AQAR Reports (2016–2022)</h2>
+                <div className={TW.bandHeader}>
+                  <p className={TW.bandEyebrow}>ANNUAL QUALITY ASSURANCE</p>
+                  <h2 className={TW.bandTitle}>AQAR Reports (2016–2022)</h2>
                 </div>
               </Reveal>
 
-              <div className="two-col-grid">
+              <div className={TW.grid2}>
                 {ACCREDITATION_DATA.aqarYears.map((aqar, idx) => (
                   <Reveal key={aqar} variant={idx % 2 === 0 ? 'left' : 'right'} delay={Math.min(idx * 40, 200)}>
                     <DocumentSlot title={`${aqar}.pdf`} subtitle="AQAR Report PDF" accept=".pdf" />
@@ -87,7 +88,7 @@ export default function AccreditationPage({ page, onBackHome }) {
                 ))}
               </div>
 
-              <div className="two-col-grid mt-24">
+              <div className={`${TW.grid2} mt-6`}>
                 {ACCREDITATION_DATA.directPdfs.slice(0, 4).map((pdf, idx) => (
                   <Reveal key={pdf} variant={idx % 2 === 0 ? 'left' : 'right'} delay={Math.min(idx * 40, 160)}>
                     <DocumentSlot title={pdf} subtitle="Institutional Document PDF" accept=".pdf" />
@@ -101,10 +102,10 @@ export default function AccreditationPage({ page, onBackHome }) {
 
       {activeTab === 'NBA' && (
         <div key="acc-nba">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
-                <div className="acad-frame-card">
+                <div className={TW.frameCard}>
                   <ImageSlot
                     slotId="accreditation-nba-banner"
                     label="NBA Tier-1 Accreditation Photo"
@@ -115,10 +116,10 @@ export default function AccreditationPage({ page, onBackHome }) {
               </Reveal>
 
               <Reveal variant="up" delay={80}>
-                <div className="band-header mt-24">
-                  <p className="band-eyebrow">NATIONAL BOARD OF ACCREDITATION</p>
-                  <h2 className="band-title">NBA Tier-1 Accreditation</h2>
-                  <p className="band-copy">
+                <div className={`${TW.bandHeader} mt-6`}>
+                  <p className={TW.bandEyebrow}>NATIONAL BOARD OF ACCREDITATION</p>
+                  <h2 className={TW.bandTitle}>NBA Tier-1 Accreditation</h2>
+                  <p className={TW.bandCopy}>
                     Undergraduate B.Tech programmes in Computer Science &amp; Engineering (CSE),
                     Electronics &amp; Communication Engineering (ECE), and Electrical &amp;
                     Electronics Engineering (EEE) accredited under Tier-1.
@@ -141,10 +142,10 @@ export default function AccreditationPage({ page, onBackHome }) {
 
       {activeTab === 'NIRF' && (
         <div key="acc-nirf">
-          <section className="acad-band acad-band--white">
-            <div className="container">
+          <section className={TW.bandWhite}>
+            <div className={TW.container}>
               <Reveal variant="zoom">
-                <div className="acad-frame-card">
+                <div className={TW.frameCard}>
                   <ImageSlot
                     slotId="accreditation-nirf-banner"
                     label="NIRF Institutional Ranking & Campus Photo"
@@ -155,9 +156,9 @@ export default function AccreditationPage({ page, onBackHome }) {
               </Reveal>
 
               <Reveal variant="up" delay={80}>
-                <div className="band-header mt-24">
-                  <p className="band-eyebrow">MINISTRY OF EDUCATION</p>
-                  <h2 className="band-title">NIRF Institutional Ranking Data</h2>
+                <div className={`${TW.bandHeader} mt-6`}>
+                  <p className={TW.bandEyebrow}>MINISTRY OF EDUCATION</p>
+                  <h2 className={TW.bandTitle}>NIRF Institutional Ranking Data</h2>
                 </div>
               </Reveal>
 
