@@ -2,6 +2,29 @@ import { ensureSchema, getSql, isDatabaseConfigured } from './db.js';
 
 const MAX_BODY_BYTES = 25 * 1024 * 1024; // 25MB limit for PDFs and photos
 
+export function handleCorsPreflight(req, res) {
+  const corsOrigin = (process.env.CORS_ORIGIN || '*').trim();
+  const origin = req.headers.origin;
+  if (corsOrigin === '*') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (origin) {
+    const allowed = corsOrigin.split(',').map((item) => item.trim());
+    if (allowed.includes(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+    }
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if ((req.method || '').toUpperCase() === 'OPTIONS') {
+    res.statusCode = 204;
+    res.end();
+    return true;
+  }
+  return false;
+}
+
 function sendJson(res, status, data) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -9,6 +32,18 @@ function sendJson(res, status, data) {
 }
 
 function readJsonBody(req) {
+  // Vercel's Node.js runtime may pre-parse req.body before invoking the handler.
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'string') {
+      return Promise.resolve(req.body ? JSON.parse(req.body) : {});
+    }
+    if (Buffer.isBuffer(req.body)) {
+      const raw = req.body.toString('utf8');
+      return Promise.resolve(raw ? JSON.parse(raw) : {});
+    }
+    return Promise.resolve(req.body);
+  }
+
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
