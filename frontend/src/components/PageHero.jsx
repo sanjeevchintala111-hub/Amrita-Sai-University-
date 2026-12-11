@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, RotateCcw, Upload } from 'lucide-react';
+import { RotateCcw, Upload } from 'lucide-react';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
 import { TW } from '../utils/tw';
@@ -12,7 +12,6 @@ export default function PageHero({
   eyebrow,
   heroImage,
   heroPosition = 'center center',
-  onBackHome,
   subTabs = [],
   activeSubTab,
   onSelectSubTab,
@@ -62,8 +61,8 @@ export default function PageHero({
       <section
         className={`relative text-white overflow-hidden border-b border-sage-300 ${
           displayHeroImage
-            ? 'bg-sage-900 pt-[26px] pb-[44px]'
-            : 'bg-sage-700 pt-[28px] pb-[46px]'
+            ? 'bg-sage-900 py-[46px]'
+            : 'bg-sage-700 py-[46px]'
         }`}
         aria-label={title}
       >
@@ -99,21 +98,12 @@ export default function PageHero({
         )}
 
         <div className={`${TW.container} relative z-[2]`}>
-          <div className="mb-[18px] flex items-center justify-between flex-wrap gap-2.5">
-            <button
-              type="button"
-              className="inline-flex items-center gap-[7px] px-[13px] py-1.5 rounded-md border border-white/24 bg-white/8 text-slate-100 text-[12.5px] font-medium transition-colors duration-150 hover:bg-white/16"
-              onClick={onBackHome}
-            >
-              <ArrowLeft size={14} strokeWidth={2} />
-              <span>Back to Home</span>
-            </button>
-
-            {isAdminEdit && (
+          {isAdminEdit && (
+            <div className="mb-3 flex items-center justify-end flex-wrap gap-2.5">
               <div className="page-hero__admin-actions inline-flex items-center gap-1.5">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
                   onClick={() => inputRef.current?.click()}
                 >
                   <Upload size={13} />
@@ -122,7 +112,7 @@ export default function PageHero({
                 {customHeroSrc && (
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-[9px] py-1.5 rounded-md border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
+                    className="inline-flex items-center gap-1.5 px-[9px] py-1.5 rounded-none border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
                     onClick={handleResetHero}
                     title="Restore default hero photo"
                   >
@@ -130,8 +120,8 @@ export default function PageHero({
                   </button>
                 )}
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="text-center max-w-[820px] mx-auto">
             {eyebrow && (
