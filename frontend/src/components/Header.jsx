@@ -69,7 +69,7 @@ export default function Header({
 
           <button
             type="button"
-            className="inline-flex items-center gap-[7px] bg-sage-700 border border-sage-700 rounded-none px-4 py-2.5 max-[560px]:px-3 max-[560px]:py-2 text-white text-[12.5px] max-[560px]:text-[12px] font-semibold shadow-[0_1px_3px_rgba(43,56,45,0.12)] transition-all duration-150 whitespace-nowrap hover:bg-sage-800 hover:-translate-y-px"
+            className="inline-flex items-center gap-[7px] bg-[#d97706] border border-[#d97706] rounded-none px-4 py-2.5 max-[560px]:px-3 max-[560px]:py-2 text-white text-[12.5px] max-[560px]:text-[12px] font-semibold shadow-[0_1px_3px_rgba(15,23,42,0.12)] transition-all duration-150 whitespace-nowrap hover:bg-[#b45309] hover:border-[#b45309] hover:-translate-y-px"
             onClick={onOpenApply}
           >
             <span>Apply Now</span>

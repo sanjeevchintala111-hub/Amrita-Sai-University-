@@ -79,7 +79,7 @@ export default function CampusVideoShowcase() {
             autoPlay
             className="w-full max-h-[540px] block bg-black"
           />
-          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#3b4b3d] border-t border-sage-300/24">
+          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#0f172a] border-t border-slate-700/60">
             <span className="text-sage-100 text-[12.5px] font-bold">Custom Campus Video</span>
             <div className="flex items-center gap-3">
               <button
@@ -120,7 +120,7 @@ export default function CampusVideoShowcase() {
               />
             ))}
             <div
-              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(11,25,48,0.08)_0%,rgba(11,25,48,0.25)_55%,rgba(11,25,48,0.84)_100%)]"
+              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.12)_60%,rgba(0,0,0,0.68)_100%)]"
               aria-hidden="true"
             />
 
@@ -135,11 +135,11 @@ export default function CampusVideoShowcase() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#3b4b3d] border-t border-sage-300/24">
+          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#0f172a] border-t border-slate-700/60">
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-lg border border-sage-300 bg-sage-700 text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-sage-800"
+                className="inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-none border border-[#d97706] bg-[#d97706] text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-[#b45309] hover:border-[#b45309]"
                 onClick={() => setIsPlaying((prev) => !prev)}
                 aria-label={isPlaying ? 'Pause video preview' : 'Play video preview'}
               >

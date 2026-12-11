@@ -59,13 +59,13 @@ export const TW = {
   dataTable: 'w-full border-collapse text-[13.5px] text-left [&_th]:bg-sage-700 [&_th]:text-white [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold [&_td]:px-4 [&_td]:py-3 [&_td]:border-t [&_td]:border-sage-100 [&_td]:text-ink-900',
 
   // Buttons & tabs
-  btnPrimary: 'self-start px-5 py-2.5 border-none rounded-lg bg-sage-700 text-white text-[13.5px] font-semibold transition-colors duration-150 hover:bg-sage-800',
-  actionBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sage-700 border border-sage-700 text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-sage-800',
-  actionBtnOutline: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-sage-700 text-sage-700 text-[13px] font-bold self-start transition-colors duration-150 hover:bg-sage-100',
-  nextBtn: 'inline-flex items-center justify-center gap-2 w-full px-[18px] py-[13px] rounded-none bg-sage-700 text-white text-[13.5px] font-bold transition-[opacity,transform] duration-150 hover:opacity-92 hover:-translate-y-px',
+  btnPrimary: 'self-start px-5 py-2.5 border-none rounded-none bg-[#d97706] text-white text-[13.5px] font-semibold transition-colors duration-150 hover:bg-[#b45309]',
+  actionBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#d97706] border border-[#d97706] text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#b45309] hover:border-[#b45309]',
+  actionBtnOutline: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-white border border-[#005a9c] text-[#005a9c] text-[13px] font-bold self-start transition-colors duration-150 hover:bg-sage-100',
+  nextBtn: 'inline-flex items-center justify-center gap-2 w-full px-[18px] py-[13px] rounded-none bg-[#d97706] text-white text-[13.5px] font-bold transition-[opacity,transform] duration-150 hover:bg-[#b45309] hover:-translate-y-px',
 
   pillTabs: 'flex flex-wrap gap-2',
-  pillTab: 'px-[15px] py-2 rounded-md border border-[#d8e1ec] bg-white text-slate-800 text-[13px] font-semibold transition-all duration-150 hover:border-sage-700 hover:bg-sage-100 hover:text-ink-900',
+  pillTab: 'px-[15px] py-2 rounded-md border border-sage-300 bg-white text-ink-900 text-[13px] font-semibold transition-all duration-150 hover:border-sage-700 hover:bg-sage-100 hover:text-ink-900',
   pillTabActive: 'px-[15px] py-2 rounded-md border border-sage-700 bg-sage-700 text-white text-[13px] font-semibold transition-all duration-150',
 
   // Admissions / shared cards
@@ -94,8 +94,8 @@ export const TW = {
   portraitCaption: 'pt-3 px-1 pb-0.5 flex flex-col gap-0.5 [&_strong]:text-[15px] [&_strong]:font-bold [&_strong]:text-ink-900 [&_span]:text-[12px] [&_span]:font-semibold [&_span]:text-sage-700',
 
   // Engagement banner
-  engagementBanner: 'bg-gradient-to-br from-sage-700 to-sage-800 border border-sage-900 rounded-none px-7 py-9 text-center text-white shadow-[0_12px_30px_rgba(43,56,45,0.14)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:text-white [&_p]:max-w-[740px] [&_p]:mx-auto [&_p]:mb-3.5 [&_p]:text-[14.5px] [&_p]:leading-[1.65] [&_p]:text-sage-50',
-  engagementBannerBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sage-100 border border-sage-100 text-ink-900 text-[13px] font-bold self-start transition-colors duration-150 hover:bg-white',
+  engagementBanner: 'bg-gradient-to-br from-[#1b365d] to-[#0f172a] border border-sage-900 rounded-none px-7 py-9 text-center text-white shadow-[0_12px_30px_rgba(15,23,42,0.16)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:text-white [&_p]:max-w-[740px] [&_p]:mx-auto [&_p]:mb-3.5 [&_p]:text-[14.5px] [&_p]:leading-[1.65] [&_p]:text-slate-100',
+  engagementBannerBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#d97706] border border-[#d97706] text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#b45309]',
 
   // Shared slot helpers
   hiddenFileInput: 'hidden',

@@ -87,7 +87,7 @@ export default function PageHero({
               style={{ objectPosition: heroPosition }}
             />
             <div
-              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(35,48,37,0.74)_0%,rgba(60,76,62,0.64)_50%,rgba(35,48,37,0.84)_100%)]"
+              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.28)_50%,rgba(0,0,0,0.38)_100%)]"
               aria-hidden="true"
             />
           </>
@@ -139,11 +139,11 @@ export default function PageHero({
                 {eyebrow}
               </p>
             )}
-            <h1 className="m-0 font-lato text-[clamp(26px,3vw,38px)] font-bold leading-[1.2] text-white">
+            <h1 className="m-0 font-lato text-[clamp(26px,3vw,38px)] font-bold leading-[1.2] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-3 mx-auto mb-0 text-[15px] leading-[1.55] text-sage-50 max-w-[660px]">
+              <p className="mt-3 mx-auto mb-0 text-[15px] leading-[1.55] text-white/95 max-w-[660px] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
                 {subtitle}
               </p>
             )}

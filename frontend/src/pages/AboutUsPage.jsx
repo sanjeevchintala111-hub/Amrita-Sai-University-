@@ -58,7 +58,7 @@ export default function AboutUsPage({ page, onBackHome }) {
   const heroImage = ABOUT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
 
   const outcomeCardClass =
-    'h-full bg-white border border-[#dce5f2] border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(15,23,42,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(15,23,42,0.09)] [&_h3]:mt-1 [&_h3]:mb-0 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:leading-[1.3] [&_h3]:text-slate-900 [&_p]:m-0 [&_p]:text-[13.8px] [&_p]:leading-[1.62] [&_p]:text-slate-600';
+    'h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(8,27,41,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(8,27,41,0.09)] [&_h3]:mt-1 [&_h3]:mb-0 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:leading-[1.3] [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.8px] [&_p]:leading-[1.62] [&_p]:text-ink-700';
   const outcomeCodeClass =
     'inline-block px-2.5 py-1 rounded-none bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase';
 

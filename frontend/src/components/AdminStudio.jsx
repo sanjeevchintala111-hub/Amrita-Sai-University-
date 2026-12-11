@@ -25,10 +25,10 @@ import { TW } from '../utils/tw';
 
 const TEXT_COLOR_SWATCHES = [
   { label: 'Default Color', value: '' },
-  { label: 'Dark Ink', value: '#222e24' },
-  { label: 'Sage Green', value: '#5c715e' },
-  { label: 'Slate Gray', value: '#475569' },
-  { label: 'Royal Blue', value: '#1e40af' },
+  { label: 'Heading Navy', value: '#1b365d' },
+  { label: 'Body Slate', value: '#0f172a' },
+  { label: 'Accent Blue', value: '#005a9c' },
+  { label: 'CTA Amber', value: '#d97706' },
   { label: 'Crimson', value: '#991b1b' },
   { label: 'White', value: '#ffffff' },
 ];
@@ -126,23 +126,23 @@ export default function AdminStudio({
 
   const adminBtnBase =
     'inline-flex items-center justify-center gap-1.5 h-[30px] px-2.5 rounded-none border text-[12px] font-semibold transition-colors duration-150';
-  const adminBtnGhost = `${adminBtnBase} border-[#455648] bg-[#303e33] text-white hover:bg-[#3b4c3f]`;
-  const adminBtnSave = `${adminBtnBase} bg-[#2f7d4d] border-[#2f7d4d] text-white hover:bg-[#25643d]`;
+  const adminBtnGhost = `${adminBtnBase} border-[#2d4d7a] bg-[#142947] text-white hover:bg-[#1f3d68]`;
+  const adminBtnSave = `${adminBtnBase} bg-[#d97706] border-[#d97706] text-white hover:bg-[#b45309]`;
 
   if (cmsMode === 'admin-view') {
     return (
       <div
-        className="admin-bar sticky top-0 z-[1200] bg-[#222e24] text-white border-b border-[#3a4a3d] shadow-sm"
+        className="admin-bar sticky top-0 z-[1200] bg-[#1b365d] text-white border-b border-[#2d4d7a] shadow-sm"
         role="region"
         aria-label="Admin Preview Mode"
       >
         <div className="w-full max-w-[1360px] mx-auto flex items-center justify-between flex-wrap gap-2.5 px-5 py-2 max-[900px]:px-3.5">
           <div className="flex items-center flex-wrap gap-3">
-            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-emerald-200 uppercase">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-[#e8f1f8] uppercase">
               <Eye size={14} />
               <span>Preview Mode</span>
             </span>
-            <span className="h-3.5 w-px bg-[#455648]" aria-hidden="true" />
+            <span className="h-3.5 w-px bg-[#2d4d7a]" aria-hidden="true" />
             <span className="text-[12.5px] text-slate-200">
               Showing exactly how visitors will see your website. Click <strong>Save</strong> to
               publish to {dbStatus?.connected ? 'NeonDB' : 'browser'} and open the normal URL.
@@ -171,18 +171,18 @@ export default function AdminStudio({
   return (
     <>
       <div
-        className="admin-bar sticky top-0 z-[1200] bg-[#222e24] text-white border-b border-slate-300 shadow-sm"
+        className="admin-bar sticky top-0 z-[1200] bg-[#1b365d] text-white border-b border-[#e2e8f0] shadow-sm"
         role="region"
         aria-label="Website Admin Editor"
       >
         <div className="w-full max-w-[1360px] mx-auto flex items-center justify-between flex-wrap gap-2 px-5 py-2 max-[900px]:px-3.5">
           <div className="flex items-center flex-wrap gap-2.5">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-white uppercase">
-              <Lock size={13} className="text-emerald-300" />
+              <Lock size={13} className="text-[#fbbf24]" />
               <span>Admin Panel</span>
             </span>
 
-            <span className="h-4 w-px bg-[#455648]" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#2d4d7a]" aria-hidden="true" />
 
             <span
               className={`inline-flex items-center gap-1.5 text-[12px] font-medium ${
@@ -308,7 +308,7 @@ export default function AdminStudio({
           </div>
         </div>
 
-        <div className="bg-[#f5f6f5] text-slate-800 border-t border-slate-300">
+        <div className="bg-[#f8fafc] text-[#0f172a] border-t border-[#e2e8f0]">
           <div
             className="w-full max-w-[1360px] mx-auto flex items-center flex-wrap gap-1.5 px-5 py-1.5 max-[900px]:px-3.5"
             role="toolbar"
@@ -321,20 +321,20 @@ export default function AdminStudio({
               title="Click anywhere on the page to place a custom text box"
               className={`inline-flex items-center gap-1 h-[26px] px-2.5 rounded-none border text-[11.5px] font-semibold transition-colors ${
                 placingTextBox
-                  ? 'bg-[#2f7d4d] border-[#2f7d4d] text-white'
-                  : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100'
+                  ? 'bg-[#d97706] border-[#d97706] text-white'
+                  : 'bg-white border-[#e2e8f0] text-[#1b365d] hover:bg-slate-100'
               }`}
             >
               <Plus size={13} />
               <span>{placingTextBox ? 'Click Page to Place (Esc)' : 'Add Text Box'}</span>
             </button>
 
-            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#e2e8f0] mx-0.5" aria-hidden="true" />
 
             <span
               className={`text-[12px] mr-1 ${
                 activeFormatState?.active
-                  ? 'font-semibold text-[#2b382d]'
+                  ? 'font-semibold text-[#1b365d]'
                   : 'font-normal text-slate-500'
               }`}
             >
@@ -367,7 +367,7 @@ export default function AdminStudio({
                   aria-pressed={Boolean(active)}
                   className={`inline-flex items-center justify-center w-7 h-7 rounded-none transition-colors ${
                     active
-                      ? 'bg-[#ddeedf] text-[#222e24]'
+                      ? 'bg-[#e8f1f8] text-[#1b365d]'
                       : 'text-slate-700 hover:bg-slate-200/80'
                   } disabled:opacity-35 disabled:cursor-not-allowed`}
                 >
@@ -395,7 +395,7 @@ export default function AdminStudio({
                     title={`Apply ${preset.label} style`}
                     className={`h-[26px] px-2.5 text-[11.5px] font-medium whitespace-nowrap transition-colors ${
                       isActivePreset
-                        ? 'bg-[#2b382d] text-white'
+                        ? 'bg-[#1b365d] text-white'
                         : 'text-slate-700 hover:bg-slate-100'
                     } disabled:opacity-45 disabled:cursor-not-allowed`}
                   >
@@ -460,7 +460,7 @@ export default function AdminStudio({
                     aria-pressed={isAligned}
                     className={`inline-flex items-center justify-center w-7 h-7 rounded-none transition-colors ${
                       isAligned
-                        ? 'bg-[#ddeedf] text-[#222e24]'
+                        ? 'bg-[#e8f1f8] text-[#1b365d]'
                         : 'text-slate-700 hover:bg-slate-200/80'
                     } disabled:opacity-35 disabled:cursor-not-allowed`}
                   >
@@ -486,7 +486,7 @@ export default function AdminStudio({
                     aria-label={swatch.label}
                     className={`w-[18px] h-[18px] rounded-none border transition-colors flex items-center justify-center text-[10px] font-bold ${
                       isSelected
-                        ? 'ring-2 ring-[#2b382d] border-white'
+                        ? 'ring-2 ring-[#1b365d] border-white'
                         : 'border-slate-400/80 hover:border-slate-700'
                     } disabled:opacity-40 disabled:cursor-not-allowed`}
                     style={{
@@ -516,7 +516,7 @@ export default function AdminStudio({
           </div>
         </div>
 
-        <div className="bg-[#1b241d] border-t border-[#324034]">
+        <div className="bg-[#0f172a] border-t border-slate-700">
           <div className="w-full max-w-[1360px] mx-auto px-5 py-1 text-[11.5px] text-slate-300 max-[900px]:px-3.5">
             <span>
               Click any text or photo on any page to edit/format/upload, upload PDFs on any document

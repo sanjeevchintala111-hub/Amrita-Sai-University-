@@ -8,7 +8,7 @@ export default function PageShell({ title, subTitle, onBackHome, children }) {
         <div className="mb-6">
           <button
             type="button"
-            className="inline-flex items-center gap-2 px-3.5 py-[7px] bg-cream-100 border border-border-soft rounded-none text-ink-900 text-[13px] font-semibold transition-colors duration-150 hover:bg-cream-200 hover:border-[#d6c5a3]"
+            className="inline-flex items-center gap-2 px-3.5 py-[7px] bg-cream-100 border border-border-soft rounded-none text-ink-900 text-[13px] font-semibold transition-colors duration-150 hover:bg-cream-200 hover:border-sage-700"
             onClick={onBackHome}
           >
             <ArrowLeft size={15} strokeWidth={2} />

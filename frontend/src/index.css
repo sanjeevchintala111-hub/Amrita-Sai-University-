@@ -1,25 +1,37 @@
 @import "tailwindcss";
 
-@theme {
-  --color-sage-50: #f2f9f1;
-  --color-sage-100: #ddeedf;
-  --color-sage-300: #b6cdbd;
-  --color-sage-700: #5c715e;
-  --color-sage-800: #485a4a;
-  --color-sage-900: #2b382d;
+:root {
+  --bg-page: #ffffff;
+  --bg-card: #f8fafc;
+  --border-card: #e2e8f0;
+  --text-heading: #1b365d;
+  --text-body: #0f172a;
+  --link-accent: #005a9c;
+  --cta-bg: #d97706;
+  --cta-hover: #b45309;
+  --cta-text: #ffffff;
+}
 
-  --color-navy-950: #2b382d;
-  --color-ink-900: #222e24;
-  --color-ink-700: #3d4d3f;
-  --color-ink-500: #5c715e;
+@theme {
+  --color-sage-50: #f8fafc;
+  --color-sage-100: #e8f1f8;
+  --color-sage-300: #e2e8f0;
+  --color-sage-700: #1b365d;
+  --color-sage-800: #142947;
+  --color-sage-900: #0f172a;
+
+  --color-navy-950: #1b365d;
+  --color-ink-900: #1b365d;
+  --color-ink-700: #0f172a;
+  --color-ink-500: #005a9c;
 
   --color-cream-50: #ffffff;
-  --color-cream-100: #f2f9f1;
-  --color-cream-200: #ddeedf;
-  --color-border-soft: #b6cdbd;
-  --color-gold-400: #ddeedf;
-  --color-gold-500: #5c715e;
-  --color-bronze-600: #5c715e;
+  --color-cream-100: #f8fafc;
+  --color-cream-200: #e2e8f0;
+  --color-border-soft: #e2e8f0;
+  --color-gold-400: #d97706;
+  --color-gold-500: #b45309;
+  --color-bronze-600: #005a9c;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
@@ -40,8 +52,8 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
-    color: var(--color-ink-900);
-    background-color: var(--color-cream-100);
+    color: var(--text-body);
+    background-color: var(--bg-page);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -140,28 +152,28 @@
 .site-shell--admin-edit.site-shell--edit-nav
   .main-nav
   :is(span, a, button):hover {
-  outline: 2px dashed rgba(92, 113, 94, 0.72);
+  outline: 2px dashed rgba(0, 90, 156, 0.78);
   outline-offset: 2px;
   cursor: text;
 }
 
 .site-shell--admin-edit [data-cms-active='true'] {
-  outline: 2px solid #5c715e !important;
+  outline: 2px solid #005a9c !important;
   outline-offset: 3px;
-  background-color: rgba(242, 249, 241, 0.96) !important;
+  background-color: rgba(248, 250, 252, 0.96) !important;
   border-radius: 0px;
 }
 
 .site-shell--admin-edit [data-cms-active='true']:not([style*='color']) {
-  color: #222e24 !important;
+  color: #1b365d !important;
 }
 
 .site-shell--admin-edit [data-cms-active='true'][data-cms-light-text='true'] {
-  background-color: rgba(15, 23, 42, 0.72) !important;
+  background-color: rgba(15, 23, 42, 0.8) !important;
 }
 
 .site-shell--admin-edit img:not(.admin-bar *, .image-slot *):hover {
-  outline: 3px dashed #2f7d4d;
+  outline: 3px dashed #005a9c;
   outline-offset: 2px;
   cursor: pointer;
 }

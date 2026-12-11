@@ -62,7 +62,7 @@ function AcademicOutcomesSection({
 
         <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-7 items-stretch max-[900px]:grid-cols-1">
           <Reveal variant="left">
-            <div className="h-full flex flex-col justify-between gap-5 bg-white border border-[#dce5f2] rounded-none p-[18px] shadow-[0_16px_38px_rgba(15,23,42,0.06)]">
+            <div className="h-full flex flex-col justify-between gap-5 bg-white border border-sage-300 rounded-none p-[18px] shadow-[0_16px_38px_rgba(8,27,41,0.06)]">
               <div className="w-full aspect-[16/10] min-h-[240px] rounded-xl overflow-hidden">
                 <img src={image} alt={imageAlt} className="w-full h-full object-cover block" />
               </div>
@@ -102,7 +102,7 @@ function AcademicOutcomesSection({
           <div className={TW.grid2}>
             {outcomes.map((item, idx) => (
               <Reveal key={item.title} variant="right" delay={idx * 90}>
-                <article className="h-full bg-white border border-[#dce5f2] border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(15,23,42,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(15,23,42,0.09)]">
+                <article className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(8,27,41,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(8,27,41,0.09)]">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-block px-2.5 py-1 rounded-none bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase">
                       {item.code}
@@ -328,7 +328,7 @@ export default function AcademicsPage({ page, onBackHome }) {
                           className={`px-[13px] py-[7px] rounded-none border text-[12.5px] font-semibold transition-all duration-150 ${
                             specSubTab === tabKey
                               ? 'bg-sage-700 border-sage-700 text-white'
-                              : 'border-[#dbe4f0] bg-slate-50 text-slate-700 hover:border-sage-700 hover:text-sage-700'
+                              : 'border-sage-300 bg-slate-50 text-ink-900 hover:border-sage-700 hover:text-sage-700'
                           }`}
                           onClick={() => setSpecSubTab(tabKey)}
                         >

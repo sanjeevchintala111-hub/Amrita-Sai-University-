@@ -167,7 +167,7 @@ export default function HeroSection({
                 style={{ objectPosition: slide.imagePosition }}
               />
               <div
-                className="absolute inset-0 pointer-events-none bg-[linear-gradient(90deg,rgba(35,48,37,0.84)_0%,rgba(48,63,50,0.58)_24%,rgba(92,113,94,0.16)_50%,rgba(92,113,94,0)_75%),linear-gradient(180deg,rgba(35,48,37,0.14)_0%,rgba(35,48,37,0)_28%,rgba(35,48,37,0.28)_100%)]"
+                className="absolute inset-0 pointer-events-none bg-[linear-gradient(90deg,rgba(0,0,0,0.46)_0%,rgba(0,0,0,0.18)_26%,rgba(0,0,0,0)_48%)]"
                 aria-hidden="true"
               />
 
@@ -192,7 +192,7 @@ export default function HeroSection({
 
                   <button
                     type="button"
-                    className="inline-flex items-center gap-2 bg-sage-100 text-ink-900 border border-sage-300 rounded-none px-[17px] py-2.5 text-[12.5px] font-bold shadow-[0_6px_16px_rgba(35,48,37,0.28)] transition-all duration-150 hover:bg-sage-50 hover:-translate-y-px"
+                    className="inline-flex items-center gap-2 bg-[#d97706] text-white border border-[#d97706] rounded-none px-[17px] py-2.5 text-[12.5px] font-bold shadow-[0_6px_16px_rgba(15,23,42,0.28)] transition-all duration-150 hover:bg-[#b45309] hover:border-[#b45309] hover:-translate-y-px"
                     onClick={() => onExplorePrograms(slide.ctaTarget)}
                   >
                     <span>{slide.ctaLabel}</span>

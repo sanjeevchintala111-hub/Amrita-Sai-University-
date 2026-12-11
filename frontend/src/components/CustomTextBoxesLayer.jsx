@@ -114,8 +114,8 @@ function EditableCustomBox({
     <div
       className={`custom-text-box group absolute z-[18] border border-dashed transition-colors ${
         isActive
-          ? 'border-[#2f7d4d] ring-1 ring-[#2f7d4d]/40'
-          : 'border-slate-500/75 hover:border-[#2f7d4d]'
+          ? 'border-[#005a9c] ring-1 ring-[#005a9c]/40'
+          : 'border-slate-500/75 hover:border-[#005a9c]'
       }`}
       style={{
         left: `clamp(8px, ${box.xPct}%, calc(100% - 140px))`,
@@ -125,7 +125,7 @@ function EditableCustomBox({
       }}
     >
       <div
-        className={`absolute -top-6 left-0 inline-flex items-center bg-[#222e24] text-white border border-[#3b4c3f] rounded-none shadow-sm transition-opacity ${
+        className={`absolute -top-6 left-0 inline-flex items-center bg-[#1b365d] text-white border border-[#2d4d7a] rounded-none shadow-sm transition-opacity ${
           isActive ? 'opacity-100' : 'opacity-85 group-hover:opacity-100'
         }`}
       >
@@ -134,12 +134,12 @@ function EditableCustomBox({
           onPointerDown={handleStartDrag}
           title="Drag to move box anywhere on page"
           aria-label="Drag to move text box"
-          className="inline-flex items-center gap-0.5 px-1.5 h-5 text-[10.5px] font-medium cursor-move hover:bg-[#324135]"
+          className="inline-flex items-center gap-0.5 px-1.5 h-5 text-[10.5px] font-medium cursor-move hover:bg-[#142947]"
         >
           <GripVertical size={11} />
           <span>Move</span>
         </button>
-        <span className="h-3.5 w-px bg-[#3b4c3f]" aria-hidden="true" />
+        <span className="h-3.5 w-px bg-[#2d4d7a]" aria-hidden="true" />
         <button
           type="button"
           onMouseDown={(e) => e.preventDefault()}
@@ -181,7 +181,7 @@ function EditableCustomBox({
         aria-hidden="true"
         className="absolute top-0 -right-1.5 w-3 h-full cursor-ew-resize flex items-center justify-center opacity-0 group-hover:opacity-100"
       >
-        <span className="w-1 h-4 rounded-xs bg-[#2f7d4d]" />
+        <span className="w-1 h-4 rounded-xs bg-[#005a9c]" />
       </div>
     </div>
   );
