@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import {
-  ArrowRight,
   Award,
   Briefcase,
   Building2,
@@ -14,7 +14,7 @@ import {
   Phone,
   Sparkles,
   Users,
-} from 'lucide-react';
+} from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
@@ -254,7 +254,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                       <a
                         key={person.phone}
                         href={`tel:${person.phone}`}
-                        className="inline-flex items-center gap-2 px-[18px] py-2.5 rounded-[10px] bg-sage-700 border border-sage-700 text-white text-[13.5px] font-bold transition-all duration-150 hover:bg-sage-800 hover:-translate-y-px"
+                        className="inline-flex items-center gap-2 px-[18px] py-2.5 rounded-none bg-sage-700 border border-sage-700 text-white text-[13.5px] font-bold transition-all duration-150 hover:bg-sage-800 hover:-translate-y-px"
                       >
                         <Phone size={14} />
                         <span>
@@ -360,7 +360,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                   const Icon = TRAINING_AREA_ICONS[idx % TRAINING_AREA_ICONS.length];
                   return (
                     <Reveal key={area} variant="up" delay={idx * 55}>
-                      <div className="h-full flex items-center gap-3.5 bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-[14px] p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                      <div className="h-full flex items-center gap-3.5 bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-none p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
                         <span className={TW.incentiveIcon} aria-hidden="true">
                           <Icon size={20} />
                         </span>
@@ -398,7 +398,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={idx * 55}
                   >
-                    <article className="h-full bg-sage-50 border border-sage-300 rounded-[14px] p-5 text-center shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                    <article className="h-full bg-sage-50 border border-sage-300 rounded-none p-5 text-center shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
                       <h3 className="m-0 mb-1.5 text-[16px] font-bold text-ink-900">
                         {member.name}
                       </h3>

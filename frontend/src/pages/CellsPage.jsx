@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Phone } from 'lucide-react';
+import { Phone } from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';

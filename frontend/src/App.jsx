@@ -6,6 +6,7 @@ import HeroSection from './components/HeroSection';
 import SpotlightSection from './components/SpotlightSection';
 import Footer from './components/Footer';
 import AdminStudio from './components/AdminStudio';
+import CustomTextBoxesLayer from './components/CustomTextBoxesLayer';
 import SplashScreen from './components/SplashScreen';
 import { CmsContext } from './utils/CmsContext';
 import { PAGE_COMPONENTS } from './pages';
@@ -14,6 +15,8 @@ import {
   applyCmsOverrides,
   checkDbHealth,
   clearAllPublishedOverrides,
+  CMS_TEXT_PRESETS,
+  extractCmsStyle,
   fetchPublishedFromDb,
   getElementCmsKey,
   getPageScope,
@@ -21,7 +24,9 @@ import {
   isEditableLeafElement,
   loadPublishedImageOverrides,
   loadPublishedTextOverrides,
+  sanitizeRichHtml,
   savePublishedOverrides,
+  writeCmsStyleToElement,
 } from './utils/cmsStore';
 
 const NAV_TAB_IDS = new Set(NAV_ITEMS.map((item) => item.id));
@@ -80,6 +85,64 @@ function findEditableTarget(node) {
   return null;
 }
 
+function getFriendlyTagLabel(el) {
+  if (!el) return '';
+  const preset = extractCmsStyle(el)?.preset;
+  if (preset && CMS_TEXT_PRESETS[preset]) return CMS_TEXT_PRESETS[preset].label;
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'h1' || tag === 'h2') return 'Main Heading';
+  if (tag === 'h3' || tag === 'h4' || tag === 'h5' || tag === 'h6') return 'Side Heading';
+  if (tag === 'p') return 'Paragraph';
+  if (tag === 'li') return 'List Item';
+  if (tag === 'a') return 'Link';
+  if (tag === 'button') return 'Button';
+  if (tag === 'td' || tag === 'th') return 'Table Cell';
+  return 'Text';
+}
+
+function readActiveFormatState(el) {
+  if (!el) return { active: false };
+  const styleObj = extractCmsStyle(el) || {};
+  const computed = window.getComputedStyle(el);
+  const sel = window.getSelection();
+  const hasSelection = Boolean(
+    sel && !sel.isCollapsed && sel.rangeCount > 0 && el.contains(sel.anchorNode)
+  );
+
+  let bold = false;
+  let italic = false;
+  let underline = false;
+  if (hasSelection) {
+    try {
+      bold = document.queryCommandState('bold');
+      italic = document.queryCommandState('italic');
+      underline = document.queryCommandState('underline');
+    } catch {
+      // Ignore queryCommandState errors
+    }
+  } else {
+    const fw = styleObj.fontWeight || computed.fontWeight;
+    bold = fw === 'bold' || Number(fw) >= 600;
+    italic = (styleObj.fontStyle || computed.fontStyle) === 'italic';
+    underline = (styleObj.textDecoration || computed.textDecorationLine || '').includes(
+      'underline'
+    );
+  }
+
+  return {
+    active: true,
+    tagLabel: getFriendlyTagLabel(el),
+    bold,
+    italic,
+    underline,
+    preset: styleObj.preset || '',
+    fontSize: Math.round(parseFloat(styleObj.fontSize || computed.fontSize) || 15),
+    textAlign: styleObj.textAlign || '',
+    color: styleObj.color || '',
+    hasSelection,
+  };
+}
+
 export default function App() {
   const [activePage, setActivePage] = useState(resolvePageFromHash);
   const [showSplash, setShowSplash] = useState(() => !isAdminUrl());
@@ -94,15 +157,30 @@ export default function App() {
   const [draftImages, setDraftImages] = useState({});
   const [dbStatus, setDbStatus] = useState({ checked: false, connected: false, reason: '' });
   const [saveToast, setSaveToast] = useState('');
+  const [activeFormatState, setActiveFormatState] = useState({ active: false });
+  const [placingTextBox, setPlacingTextBox] = useState(false);
+  const [activeCustomBoxId, setActiveCustomBoxId] = useState(null);
+  const [pendingFocusBoxId, setPendingFocusBoxId] = useState(null);
 
   const shellRef = useRef(null);
+  const mainShellRef = useRef(null);
   const adminFileInputRef = useRef(null);
   const pendingImgKeyRef = useRef(null);
   const applyingOverridesRef = useRef(false);
+  const activeEditRef = useRef(null);
+  const draftTextRef = useRef(draftText);
 
   const pageScope = getPageScope(activePage);
+  const boxesKey = `boxes::${pageScope}`;
   const activeTextMap = cmsMode === 'user' ? publishedText : draftText;
   const activeImageMap = cmsMode === 'user' ? publishedImages : draftImages;
+  const activeCustomBoxes = Array.isArray(activeTextMap?.[boxesKey]) ? activeTextMap[boxesKey] : [];
+
+  const updateDraftText = useCallback((updater) => {
+    const next = typeof updater === 'function' ? updater(draftTextRef.current) : updater;
+    draftTextRef.current = next;
+    setDraftText(next);
+  }, []);
 
   // Hydrate published CMS & image overrides from NeonDB first, then IndexedDB fallback
   useEffect(() => {
@@ -127,7 +205,7 @@ export default function App() {
       if (!active || !remote?.connected) return;
       if (remote.textOverrides) {
         setPublishedText(remote.textOverrides);
-        setDraftText(remote.textOverrides);
+        updateDraftText(remote.textOverrides);
       }
       if (remote.imageOverrides) {
         setPublishedImages(remote.imageOverrides);
@@ -216,19 +294,293 @@ export default function App() {
     };
   }, [runApplyOverrides, activePage, activeSlide, cmsMode]);
 
+  const syncElementDraft = useCallback(
+    (el, key) => {
+      if (!el || !key) return;
+      const nextVal = el.innerText;
+      const origVal = el.dataset.cmsOrig ?? '';
+      const origHtml = el.dataset.cmsOrigHtml ?? '';
+      const hasRich = el.dataset.cmsRich === 'true';
+      const cleanHtml = hasRich ? sanitizeRichHtml(el.innerHTML) : '';
+      const styleObj = extractCmsStyle(el);
+
+      const textChanged = nextVal !== origVal;
+      const htmlChanged = hasRich && cleanHtml !== origHtml;
+      const styleChanged = Boolean(styleObj && Object.keys(styleObj).length > 0);
+
+      updateDraftText((prev) => {
+        const next = { ...prev };
+        if (!textChanged && !htmlChanged && !styleChanged) {
+          delete next[key];
+        } else {
+          const entry = { value: nextVal, orig: origVal };
+          if (htmlChanged) entry.html = cleanHtml;
+          if (styleChanged) entry.style = styleObj;
+          next[key] = entry;
+        }
+        return next;
+      });
+    },
+    [updateDraftText]
+  );
+
+  const updateBoxesForScope = useCallback(
+    (targetKey, transform) => {
+      updateDraftText((prev) => {
+        const currentList = Array.isArray(prev?.[targetKey]) ? prev[targetKey] : [];
+        const nextList = transform(currentList);
+        const next = { ...prev };
+        if (!nextList.length) {
+          delete next[targetKey];
+        } else {
+          next[targetKey] = nextList;
+        }
+        return next;
+      });
+    },
+    [updateDraftText]
+  );
+
+  const syncCustomBoxFromDom = useCallback(
+    (boxId, el, targetKey = boxesKey) => {
+      if (!boxId || !el) return;
+      const text = el.innerText;
+      const hasRich =
+        el.dataset.cmsRich === 'true' || Boolean(el.querySelector('b, strong, i, em, u, span, font'));
+      if (hasRich) el.dataset.cmsRich = 'true';
+      const html = hasRich ? sanitizeRichHtml(el.innerHTML) : text;
+      const style = extractCmsStyle(el) || {};
+
+      updateBoxesForScope(targetKey, (list) =>
+        list.map((item) =>
+          item.id === boxId ? { ...item, text, html, hasRich, style } : item
+        )
+      );
+    },
+    [boxesKey, updateBoxesForScope]
+  );
+
+  const handleFocusCustomBox = useCallback(
+    (el, box) => {
+      activeEditRef.current = { el, key: boxesKey, customBoxId: box.id };
+      setActiveCustomBoxId(box.id);
+      setActiveFormatState(readActiveFormatState(el));
+    },
+    [boxesKey]
+  );
+
+  const handleChangeCustomBoxContent = useCallback(
+    (boxId, el) => {
+      syncCustomBoxFromDom(boxId, el, boxesKey);
+      setActiveFormatState(readActiveFormatState(el));
+    },
+    [boxesKey, syncCustomBoxFromDom]
+  );
+
+  const handleBlurCustomBox = useCallback(
+    (el, box) => {
+      syncCustomBoxFromDom(box.id, el, boxesKey);
+      if (activeEditRef.current?.customBoxId === box.id) {
+        activeEditRef.current = null;
+        setActiveCustomBoxId(null);
+        setActiveFormatState({ active: false });
+      }
+    },
+    [boxesKey, syncCustomBoxFromDom]
+  );
+
+  const handleMoveCustomBox = useCallback(
+    (boxId, xPct, yPx) => {
+      updateBoxesForScope(boxesKey, (list) =>
+        list.map((item) => (item.id === boxId ? { ...item, xPct, yPx } : item))
+      );
+    },
+    [boxesKey, updateBoxesForScope]
+  );
+
+  const handleResizeCustomBox = useCallback(
+    (boxId, widthPx) => {
+      updateBoxesForScope(boxesKey, (list) =>
+        list.map((item) => (item.id === boxId ? { ...item, widthPx } : item))
+      );
+    },
+    [boxesKey, updateBoxesForScope]
+  );
+
+  const handleDeleteCustomBox = useCallback(
+    (boxId) => {
+      updateBoxesForScope(boxesKey, (list) => list.filter((item) => item.id !== boxId));
+      if (activeEditRef.current?.customBoxId === boxId) {
+        activeEditRef.current = null;
+        setActiveCustomBoxId(null);
+        setActiveFormatState({ active: false });
+      }
+    },
+    [boxesKey, updateBoxesForScope]
+  );
+
+  const handleApplyTextFormat = useCallback(
+    (action, payload) => {
+      const current = activeEditRef.current;
+      if (!current?.el || !current?.key) return;
+      const { el, key, customBoxId } = current;
+
+      const currentStyle = { ...(extractCmsStyle(el) || {}) };
+
+      if (action === 'bold' || action === 'italic' || action === 'underline') {
+        const sel = window.getSelection();
+        const hasSelection = Boolean(
+          sel && !sel.isCollapsed && sel.rangeCount > 0 && el.contains(sel.anchorNode)
+        );
+        if (hasSelection) {
+          document.execCommand(action, false, null);
+          el.dataset.cmsRich = 'true';
+        } else {
+          const computed = window.getComputedStyle(el);
+          if (action === 'bold') {
+            const fw = currentStyle.fontWeight || computed.fontWeight;
+            const isBold = fw === 'bold' || Number(fw) >= 600;
+            currentStyle.fontWeight = isBold ? '400' : '700';
+          } else if (action === 'italic') {
+            const isItalic = (currentStyle.fontStyle || computed.fontStyle) === 'italic';
+            currentStyle.fontStyle = isItalic ? 'normal' : 'italic';
+          } else if (action === 'underline') {
+            const isUnderlined = (
+              currentStyle.textDecoration ||
+              computed.textDecorationLine ||
+              ''
+            ).includes('underline');
+            currentStyle.textDecoration = isUnderlined ? 'none' : 'underline';
+          }
+          writeCmsStyleToElement(el, currentStyle);
+          el.dataset.cmsAppliedStyle = JSON.stringify(extractCmsStyle(el));
+        }
+      } else if (action === 'preset' && CMS_TEXT_PRESETS[payload]) {
+        const nextStyle = {
+          ...currentStyle,
+          ...CMS_TEXT_PRESETS[payload].style,
+        };
+        writeCmsStyleToElement(el, nextStyle);
+        el.dataset.cmsAppliedStyle = JSON.stringify(extractCmsStyle(el));
+      } else if (action === 'fontSizeDelta') {
+        const computed = window.getComputedStyle(el);
+        const curSize = parseFloat(currentStyle.fontSize || computed.fontSize) || 15;
+        const nextSize = Math.min(42, Math.max(12, Math.round(curSize + payload)));
+        currentStyle.fontSize = `${nextSize}px`;
+        writeCmsStyleToElement(el, currentStyle);
+        el.dataset.cmsAppliedStyle = JSON.stringify(extractCmsStyle(el));
+      } else if (action === 'align') {
+        if (currentStyle.textAlign === payload) {
+          delete currentStyle.textAlign;
+        } else {
+          currentStyle.textAlign = payload;
+        }
+        writeCmsStyleToElement(el, currentStyle);
+        el.dataset.cmsAppliedStyle = JSON.stringify(extractCmsStyle(el));
+      } else if (action === 'color') {
+        if (!payload) {
+          delete currentStyle.color;
+          delete el.dataset.cmsLightText;
+        } else {
+          currentStyle.color = payload;
+          if (payload.toLowerCase() === '#ffffff') {
+            el.dataset.cmsLightText = 'true';
+          } else {
+            delete el.dataset.cmsLightText;
+          }
+        }
+        writeCmsStyleToElement(el, currentStyle);
+        el.dataset.cmsAppliedStyle = JSON.stringify(extractCmsStyle(el));
+      } else if (action === 'clearFormat') {
+        if (el.dataset.cmsRich === 'true') {
+          const plain = el.innerText;
+          el.innerText = plain;
+          delete el.dataset.cmsRich;
+        }
+        writeCmsStyleToElement(el, null);
+        delete el.dataset.cmsAppliedStyle;
+        delete el.dataset.cmsLightText;
+      }
+
+      if (customBoxId) {
+        syncCustomBoxFromDom(customBoxId, el, key);
+      } else {
+        syncElementDraft(el, key);
+      }
+      setActiveFormatState(readActiveFormatState(el));
+    },
+    [syncCustomBoxFromDom, syncElementDraft]
+  );
+
+  // Cancel "place text box" mode with Escape
+  useEffect(() => {
+    if (!placingTextBox) return undefined;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setPlacingTextBox(false);
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [placingTextBox]);
+
   // Inline capture-phase text & image editing when in Admin Edit mode
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell || cmsMode !== 'admin-edit') return undefined;
+    if (!shell || cmsMode !== 'admin-edit') {
+      activeEditRef.current = null;
+      setActiveCustomBoxId(null);
+      setPlacingTextBox(false);
+      setActiveFormatState({ active: false });
+      return undefined;
+    }
+
+    const handleSelectionOrInput = () => {
+      const cur = activeEditRef.current;
+      if (!cur?.el) return;
+      if (!cur.customBoxId && cur.el.dataset.cmsActive !== 'true') return;
+      if (cur.el.querySelector('b, strong, i, em, u, span, font')) {
+        cur.el.dataset.cmsRich = 'true';
+      }
+      setActiveFormatState(readActiveFormatState(cur.el));
+    };
 
     const handleCaptureClick = (e) => {
       const target = e.target;
       if (!target || target.nodeType !== 1) return;
 
-      // Never intercept the Admin Bar itself, ImageSlot, DocumentSlot, PdfCard, hero photo buttons, or form controls
+      if (placingTextBox) {
+        if (target.closest('.admin-bar')) return;
+        const mainEl = mainShellRef.current;
+        if (mainEl && mainEl.contains(target)) {
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = mainEl.getBoundingClientRect();
+          const xPct = Math.max(
+            1,
+            Math.min(85, Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2)))
+          );
+          const yPx = Math.max(8, Math.round(e.clientY - rect.top));
+          const newId = `box_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const newBox = {
+            id: newId,
+            xPct,
+            yPx,
+            widthPx: 260,
+            text: 'New Text',
+            html: 'New Text',
+            hasRich: false,
+            style: {},
+          };
+          updateBoxesForScope(boxesKey, (list) => [...list, newBox]);
+          setPendingFocusBoxId(newId);
+          setPlacingTextBox(false);
+          return;
+        }
+      }
+
+      // Never intercept the Admin Bar itself, custom text boxes, ImageSlot, DocumentSlot, PdfCard, hero photo buttons, or form controls
       if (
         target.closest(
-          '.admin-bar, .image-slot, .doc-slot, .doc-inline-slot, .pdf-card-wrap, .page-hero__admin-actions, .hero__admin-controls'
+          '.admin-bar, .custom-text-box, .image-slot, .doc-slot, .doc-inline-slot, .pdf-card-wrap, .page-hero__admin-actions, .hero__admin-controls'
         ) ||
         ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(target.tagName)
       ) {
@@ -256,11 +608,25 @@ export default function App() {
       const editableEl = findEditableTarget(target);
       if (!editableEl) return;
 
+      // If this element is already active for editing, let cursor placement and text selection work
+      if (editableEl.dataset.cmsActive === 'true') {
+        if (['A', 'BUTTON'].includes(editableEl.tagName)) {
+          e.preventDefault();
+        }
+        return;
+      }
+
       e.preventDefault();
       e.stopPropagation();
 
       if (editableEl.dataset.cmsOrig === undefined) {
         editableEl.dataset.cmsOrig = editableEl.innerText;
+      }
+      if (editableEl.dataset.cmsOrigHtml === undefined) {
+        editableEl.dataset.cmsOrigHtml = editableEl.innerHTML;
+      }
+      if (editableEl.dataset.cmsOrigStyle === undefined) {
+        editableEl.dataset.cmsOrigStyle = editableEl.getAttribute('style') || '';
       }
 
       const key = getElementCmsKey(editableEl, pageScope);
@@ -268,26 +634,33 @@ export default function App() {
 
       editableEl.setAttribute('contenteditable', 'true');
       editableEl.dataset.cmsActive = 'true';
+      if (extractCmsStyle(editableEl)?.color?.toLowerCase() === '#ffffff') {
+        editableEl.dataset.cmsLightText = 'true';
+      }
       editableEl.focus();
+
+      activeEditRef.current = { el: editableEl, key };
+      setActiveFormatState(readActiveFormatState(editableEl));
 
       const commitEdit = () => {
         editableEl.removeAttribute('contenteditable');
         delete editableEl.dataset.cmsActive;
+        delete editableEl.dataset.cmsLightText;
         editableEl.removeEventListener('blur', handleBlur);
         editableEl.removeEventListener('keydown', handleKeyDown);
+        editableEl.removeEventListener('keyup', handleSelectionOrInput);
+        editableEl.removeEventListener('mouseup', handleSelectionOrInput);
 
-        const nextVal = editableEl.innerText;
-        const origVal = editableEl.dataset.cmsOrig ?? '';
+        if (editableEl.querySelector('b, strong, i, em, u, span, font')) {
+          editableEl.dataset.cmsRich = 'true';
+        }
 
-        setDraftText((prev) => {
-          const next = { ...prev };
-          if (nextVal === origVal) {
-            delete next[key];
-          } else {
-            next[key] = { value: nextVal, orig: origVal };
-          }
-          return next;
-        });
+        syncElementDraft(editableEl, key);
+
+        if (activeEditRef.current?.el === editableEl) {
+          activeEditRef.current = null;
+          setActiveFormatState({ active: false });
+        }
       };
 
       const handleBlur = () => commitEdit();
@@ -295,9 +668,14 @@ export default function App() {
       const handleKeyDown = (ke) => {
         if (ke.key === 'Escape') {
           ke.preventDefault();
-          if (editableEl.dataset.cmsOrig !== undefined) {
+          if (editableEl.dataset.cmsOrigHtml !== undefined) {
+            editableEl.innerHTML = editableEl.dataset.cmsOrigHtml;
+          } else if (editableEl.dataset.cmsOrig !== undefined) {
             editableEl.innerText = editableEl.dataset.cmsOrig;
           }
+          delete editableEl.dataset.cmsRich;
+          writeCmsStyleToElement(editableEl, null);
+          delete editableEl.dataset.cmsAppliedStyle;
           editableEl.blur();
           return;
         }
@@ -310,13 +688,17 @@ export default function App() {
 
       editableEl.addEventListener('blur', handleBlur);
       editableEl.addEventListener('keydown', handleKeyDown);
+      editableEl.addEventListener('keyup', handleSelectionOrInput);
+      editableEl.addEventListener('mouseup', handleSelectionOrInput);
     };
 
     shell.addEventListener('click', handleCaptureClick, true);
+    document.addEventListener('selectionchange', handleSelectionOrInput);
     return () => {
       shell.removeEventListener('click', handleCaptureClick, true);
+      document.removeEventListener('selectionchange', handleSelectionOrInput);
     };
-  }, [cmsMode, editNavLinks, pageScope]);
+  }, [cmsMode, editNavLinks, pageScope, boxesKey, placingTextBox, syncElementDraft, updateBoxesForScope]);
 
   const handleAdminImgFileChange = (e) => {
     const file = e.target.files?.[0];
@@ -383,8 +765,12 @@ export default function App() {
   };
 
   const handleSaveAndExit = async () => {
-    const res = await savePublishedOverrides(draftText, draftImages);
-    setPublishedText(draftText);
+    if (document.activeElement?.isContentEditable) {
+      document.activeElement.blur();
+    }
+    const latestDraftText = draftTextRef.current;
+    const res = await savePublishedOverrides(latestDraftText, draftImages);
+    setPublishedText(latestDraftText);
     setPublishedImages(draftImages);
     leaveAdminToNormalUrl('');
     setActivePage({ id: 'home', title: 'Home', subTitle: null });
@@ -397,7 +783,7 @@ export default function App() {
   };
 
   const handleExitWithoutSave = () => {
-    setDraftText(publishedText);
+    updateDraftText(publishedText);
     setDraftImages(publishedImages);
     leaveAdminToNormalUrl('');
     setActivePage({ id: 'home', title: 'Home', subTitle: null });
@@ -405,7 +791,7 @@ export default function App() {
 
   const handleResetAll = async () => {
     await clearAllPublishedOverrides();
-    setDraftText({});
+    updateDraftText({});
     setDraftImages({});
     setPublishedText({});
     setPublishedImages({});
@@ -434,8 +820,12 @@ export default function App() {
           activePage={activePage}
           editNavLinks={editNavLinks}
           onToggleEditNavLinks={() => setEditNavLinks((prev) => !prev)}
+          placingTextBox={placingTextBox}
+          onTogglePlaceTextBox={() => setPlacingTextBox((prev) => !prev)}
           changeCount={changeCount}
           dbStatus={dbStatus}
+          activeFormatState={activeFormatState}
+          onApplyTextFormat={handleApplyTextFormat}
           onNavigate={navigateToPage}
           onSwitchMode={setCmsMode}
           onSaveAndExit={handleSaveAndExit}
@@ -446,7 +836,7 @@ export default function App() {
 
       {saveToast && (
         <div
-          className="admin-toast fixed bottom-[22px] right-[22px] z-[1300] px-[18px] py-3 rounded-[10px] bg-sage-900 border border-sage-300 text-white text-[13.5px] font-bold shadow-[0_12px_28px_rgba(0,0,0,0.24)]"
+          className="admin-toast fixed bottom-[22px] right-[22px] z-[1300] px-[18px] py-3 rounded-none bg-sage-900 border border-sage-300 text-white text-[13.5px] font-bold shadow-[0_12px_28px_rgba(0,0,0,0.24)]"
           role="status"
         >
           {saveToast}
@@ -476,7 +866,26 @@ export default function App() {
         mobileMenuOpen={mobileMenuOpen}
       />
 
-      <main className="site-main-shell flex-1 flex flex-col">
+      <main
+        ref={mainShellRef}
+        className={`site-main-shell relative flex-1 flex flex-col ${
+          placingTextBox ? 'cursor-crosshair' : ''
+        }`}
+      >
+        <CustomTextBoxesLayer
+          boxes={activeCustomBoxes}
+          isAdminEdit={cmsMode === 'admin-edit'}
+          activeBoxId={activeCustomBoxId}
+          pendingFocusBoxId={pendingFocusBoxId}
+          containerRef={mainShellRef}
+          onClearPendingFocus={() => setPendingFocusBoxId(null)}
+          onFocusBox={handleFocusCustomBox}
+          onBlurBox={handleBlurCustomBox}
+          onChangeBoxContent={handleChangeCustomBoxContent}
+          onMoveBox={handleMoveCustomBox}
+          onResizeBox={handleResizeCustomBox}
+          onDeleteBox={handleDeleteCustomBox}
+        />
         {activePage.id === 'home' ? (
           <>
             <HeroSection

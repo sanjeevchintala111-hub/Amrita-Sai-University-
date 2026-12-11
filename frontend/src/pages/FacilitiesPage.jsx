@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import {
-  ArrowRight,
   BookOpen,
   Building2,
   Bus,
@@ -16,7 +16,7 @@ import {
   ShieldCheck,
   UtensilsCrossed,
   Wifi,
-} from 'lucide-react';
+} from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
@@ -302,7 +302,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                 {FACILITIES_DATA.library.layoutBullets.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-2.5 bg-sage-50 border border-sage-300 rounded-[10px] px-4 py-3 text-[14px] font-semibold text-ink-900"
+                    className="flex items-center gap-2.5 bg-sage-50 border border-sage-300 rounded-none px-4 py-3 text-[14px] font-semibold text-ink-900"
                   >
                     <CheckCircle2 size={16} className="text-sage-700 shrink-0" />
                     <span>{item}</span>

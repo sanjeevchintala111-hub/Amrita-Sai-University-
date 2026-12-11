@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import Reveal from '../components/Reveal';

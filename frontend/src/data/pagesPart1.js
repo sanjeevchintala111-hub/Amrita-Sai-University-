@@ -131,6 +131,7 @@ export const ACADEMICS_TABS = [
   'Management',
   'MCA',
   'Outcome-Based Education',
+  'Faculty',
 ];
 
 export const ACADEMICS_HERO_IMAGES = {
@@ -149,6 +150,7 @@ export const ACADEMICS_HERO_IMAGES = {
   Management: '/images/dept/dept-obe-photo.jpg',
   MCA: '/images/dept/dept-cse.jpg',
   'Outcome-Based Education': '/images/dept/dept-obe-photo.jpg',
+  Faculty: '/images/campus-hero-4.jpg',
 };
 
 export const CSE_SPECIALIZATIONS = {

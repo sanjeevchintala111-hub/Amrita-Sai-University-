@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Award, Building2, Compass, Eye, Mail, MapPin, Phone, ShieldCheck, Target } from 'lucide-react';
+import { Award, Building2, Compass, Eye, Mail, MapPin, Phone, ShieldCheck, Target } from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import PdfCard from '../components/PdfCard';
 import Reveal from '../components/Reveal';
 import CampusVideoShowcase from '../components/CampusVideoShowcase';
+import AccreditationPage from './AccreditationPage';
 import { ABOUT_DATA, ABOUT_TABS } from '../data/pagesPart1';
 import { TW } from '../utils/tw';
+
+const ACCREDITATION_SUB_TABS = new Set([
+  'Accreditation',
+  'NAAC',
+  'NAAC SSR',
+  'DVV',
+  'AQAR Reports',
+  'NBA',
+  'NIRF',
+]);
 
 const ABOUT_HERO_IMAGES = {
   Overview: '/images/campus-hero-1.jpg',
@@ -25,18 +36,31 @@ function normalizeAboutTab(subTitle) {
 }
 
 export default function AboutUsPage({ page, onBackHome }) {
+  const isAccreditationSub = ACCREDITATION_SUB_TABS.has(page.subTitle);
   const [activeTab, setActiveTab] = useState(() => normalizeAboutTab(page.subTitle));
 
   useEffect(() => {
     setActiveTab(normalizeAboutTab(page.subTitle));
   }, [page.subTitle]);
 
+  if (isAccreditationSub) {
+    return (
+      <AccreditationPage
+        page={{
+          ...page,
+          subTitle: page.subTitle === 'Accreditation' ? 'NAAC' : page.subTitle,
+        }}
+        onBackHome={onBackHome}
+      />
+    );
+  }
+
   const heroImage = ABOUT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
 
   const outcomeCardClass =
     'h-full bg-white border border-[#dce5f2] border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(15,23,42,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(15,23,42,0.09)] [&_h3]:mt-1 [&_h3]:mb-0 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:leading-[1.3] [&_h3]:text-slate-900 [&_p]:m-0 [&_p]:text-[13.8px] [&_p]:leading-[1.62] [&_p]:text-slate-600';
   const outcomeCodeClass =
-    'inline-block px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase';
+    'inline-block px-2.5 py-1 rounded-none bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase';
 
   return (
     <div className={TW.innerPage}>
@@ -325,13 +349,13 @@ export default function AboutUsPage({ page, onBackHome }) {
                   <div className={TW.infoCard}>
                     <h3 className={TW.subheading}>Campus Contact &amp; Location</h3>
                     <div className="flex flex-col items-start gap-2.5 mt-4">
-                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-full bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
+                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-none bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
                         <MapPin size={14} /> {ABOUT_DATA.campus.address}
                       </span>
-                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-full bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
+                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-none bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
                         <Phone size={14} /> {ABOUT_DATA.campus.phones}
                       </span>
-                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-full bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
+                      <span className="inline-flex items-center gap-[7px] px-[13px] py-2 rounded-none bg-slate-50 border border-slate-200 text-[13px] font-semibold text-slate-800">
                         <Mail size={14} /> {ABOUT_DATA.campus.email}
                       </span>
                     </div>

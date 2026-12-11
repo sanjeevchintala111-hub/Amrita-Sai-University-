@@ -162,7 +162,7 @@ export default function PageHero({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  className={`px-3.5 py-[7px] rounded-full border text-[12.5px] font-semibold transition-all duration-150 ${
+                  className={`px-3.5 py-[7px] rounded-none border text-[12.5px] font-semibold transition-all duration-150 ${
                     isActive
                       ? 'bg-sage-700 border-sage-700 text-white'
                       : 'border-sage-300 bg-white text-ink-900 hover:border-sage-700 hover:bg-sage-100'

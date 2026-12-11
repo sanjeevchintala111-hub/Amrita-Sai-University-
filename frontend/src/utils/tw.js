@@ -12,7 +12,7 @@ export const TW = {
   pageBand: 'bg-white py-12 border-b border-sage-100',
 
   // Typography & headers
-  pill: 'inline-flex items-center gap-[7px] px-3 py-[5px] rounded-full bg-sage-50 border border-sage-300 text-sage-700 text-[11.5px] font-bold tracking-[0.04em] uppercase',
+  pill: 'inline-flex items-center gap-[7px] px-3 py-[5px] rounded-none bg-sage-50 border border-sage-300 text-sage-700 text-[11.5px] font-bold tracking-[0.04em] uppercase',
   heading: 'mt-3 mb-2.5 font-lato text-[27px] font-black leading-[1.25] text-slate-900',
   subheading: 'mt-3 mb-2.5 font-lato text-[23px] font-bold leading-[1.3] text-slate-900',
   lead: 'm-0 text-[14.5px] leading-[1.68] text-slate-600',
@@ -40,9 +40,9 @@ export const TW = {
 
   // Cards
   frameCard: 'bg-white border border-slate-200 rounded-2xl p-3 shadow-[0_12px_30px_rgba(15,23,42,0.06)]',
-  infoCard: 'bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-[14px] p-[22px] shadow-[0_8px_24px_rgba(43,56,45,0.05)]',
-  borderedCard: 'bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-[14px] p-[22px] shadow-[0_8px_24px_rgba(43,56,45,0.05)]',
-  profileCard: 'bg-white border border-sage-300 rounded-[14px] overflow-hidden p-3.5 shadow-[0_8px_24px_rgba(43,56,45,0.05)]',
+  infoCard: 'bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-none p-[22px] shadow-[0_8px_24px_rgba(43,56,45,0.05)]',
+  borderedCard: 'bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-none p-[22px] shadow-[0_8px_24px_rgba(43,56,45,0.05)]',
+  profileCard: 'bg-white border border-sage-300 rounded-none overflow-hidden p-3.5 shadow-[0_8px_24px_rgba(43,56,45,0.05)]',
   cardTitle: 'm-0 text-[16.5px] font-bold text-ink-900 leading-[1.35]',
   cardMeta: 'mt-[5px] mb-0 text-[13px] font-medium text-sage-700',
   cardText: 'mt-2.5 mb-0 first:mt-0 text-[14px] leading-[1.65] text-ink-700',
@@ -51,18 +51,18 @@ export const TW = {
   bulletList: 'mt-2.5 mb-0 pl-[18px] list-disc flex flex-col gap-2 text-[14px] leading-[1.55] text-slate-700',
   respList: 'list-none m-0 p-0 flex flex-col gap-2.5 [&_li]:flex [&_li]:items-start [&_li]:gap-2.5 [&_li]:text-[14px] [&_li]:leading-[1.55] [&_li]:text-ink-700 [&_svg]:text-sage-700 [&_svg]:mt-[3px] [&_svg]:shrink-0',
   stackForm: 'flex flex-col gap-3.5',
-  fieldGroup: '[&_label]:block [&_label]:mb-[5px] [&_label]:text-[12.5px] [&_label]:font-semibold [&_label]:text-slate-800 [&_input]:w-full [&_input]:px-3 [&_input]:py-2.5 [&_input]:border [&_input]:border-sage-300 [&_input]:rounded-[7px] [&_input]:font-inherit [&_input]:text-[13.5px] [&_input]:text-ink-900 [&_input]:bg-sage-50 [&_input:focus]:outline-2 [&_input:focus]:outline-sage-700/25 [&_input:focus]:border-sage-700 [&_input:focus]:bg-white [&_select]:w-full [&_select]:px-3 [&_select]:py-2.5 [&_select]:border [&_select]:border-sage-300 [&_select]:rounded-[7px] [&_select]:font-inherit [&_select]:text-[13.5px] [&_select]:text-ink-900 [&_select]:bg-sage-50 [&_select:focus]:outline-2 [&_select:focus]:outline-sage-700/25 [&_select:focus]:border-sage-700 [&_select:focus]:bg-white [&_textarea]:w-full [&_textarea]:px-3 [&_textarea]:py-2.5 [&_textarea]:border [&_textarea]:border-sage-300 [&_textarea]:rounded-[7px] [&_textarea]:font-inherit [&_textarea]:text-[13.5px] [&_textarea]:text-ink-900 [&_textarea]:bg-sage-50 [&_textarea:focus]:outline-2 [&_textarea:focus]:outline-sage-700/25 [&_textarea:focus]:border-sage-700 [&_textarea:focus]:bg-white',
-  successBanner: 'p-3.5 px-4 rounded-[7px] border border-green-300 bg-green-50 text-green-900 text-[13.5px] leading-[1.55]',
+  fieldGroup: '[&_label]:block [&_label]:mb-[5px] [&_label]:text-[12.5px] [&_label]:font-semibold [&_label]:text-slate-800 [&_input]:w-full [&_input]:px-3 [&_input]:py-2.5 [&_input]:border [&_input]:border-sage-300 [&_input]:rounded-none [&_input]:font-inherit [&_input]:text-[13.5px] [&_input]:text-ink-900 [&_input]:bg-sage-50 [&_input:focus]:outline-2 [&_input:focus]:outline-sage-700/25 [&_input:focus]:border-sage-700 [&_input:focus]:bg-white [&_select]:w-full [&_select]:px-3 [&_select]:py-2.5 [&_select]:border [&_select]:border-sage-300 [&_select]:rounded-none [&_select]:font-inherit [&_select]:text-[13.5px] [&_select]:text-ink-900 [&_select]:bg-sage-50 [&_select:focus]:outline-2 [&_select:focus]:outline-sage-700/25 [&_select:focus]:border-sage-700 [&_select:focus]:bg-white [&_textarea]:w-full [&_textarea]:px-3 [&_textarea]:py-2.5 [&_textarea]:border [&_textarea]:border-sage-300 [&_textarea]:rounded-none [&_textarea]:font-inherit [&_textarea]:text-[13.5px] [&_textarea]:text-ink-900 [&_textarea]:bg-sage-50 [&_textarea:focus]:outline-2 [&_textarea:focus]:outline-sage-700/25 [&_textarea:focus]:border-sage-700 [&_textarea:focus]:bg-white',
+  successBanner: 'p-3.5 px-4 rounded-none border border-green-300 bg-green-50 text-green-900 text-[13.5px] leading-[1.55]',
 
   // Tables
-  tableWrap: 'overflow-x-auto border border-sage-300 rounded-[10px] bg-white',
+  tableWrap: 'overflow-x-auto border border-sage-300 rounded-none bg-white',
   dataTable: 'w-full border-collapse text-[13.5px] text-left [&_th]:bg-sage-700 [&_th]:text-white [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold [&_td]:px-4 [&_td]:py-3 [&_td]:border-t [&_td]:border-sage-100 [&_td]:text-ink-900',
 
   // Buttons & tabs
   btnPrimary: 'self-start px-5 py-2.5 border-none rounded-lg bg-sage-700 text-white text-[13.5px] font-semibold transition-colors duration-150 hover:bg-sage-800',
   actionBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sage-700 border border-sage-700 text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-sage-800',
   actionBtnOutline: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-sage-700 text-sage-700 text-[13px] font-bold self-start transition-colors duration-150 hover:bg-sage-100',
-  nextBtn: 'inline-flex items-center justify-center gap-2 w-full px-[18px] py-[13px] rounded-[10px] bg-sage-700 text-white text-[13.5px] font-bold transition-[opacity,transform] duration-150 hover:opacity-92 hover:-translate-y-px',
+  nextBtn: 'inline-flex items-center justify-center gap-2 w-full px-[18px] py-[13px] rounded-none bg-sage-700 text-white text-[13.5px] font-bold transition-[opacity,transform] duration-150 hover:opacity-92 hover:-translate-y-px',
 
   pillTabs: 'flex flex-wrap gap-2',
   pillTab: 'px-[15px] py-2 rounded-md border border-[#d8e1ec] bg-white text-slate-800 text-[13px] font-semibold transition-all duration-150 hover:border-sage-700 hover:bg-sage-100 hover:text-ink-900',
@@ -73,9 +73,9 @@ export const TW = {
   introCenter: 'max-w-[820px] mx-auto mb-7 text-center',
   summaryCard: 'bg-sage-50 border border-sage-300 rounded-2xl p-[22px] flex flex-col gap-3.5',
   summaryRow: 'flex items-center justify-between pb-2.5 border-b border-sage-100 text-[13.5px] [&_span]:text-sage-700 [&_span]:font-semibold [&_strong]:text-ink-900 [&_strong]:font-bold',
-  stepBadge: 'inline-block px-2.5 py-1 rounded-full bg-sage-100 border border-sage-300 text-ink-900 text-[11px] font-extrabold uppercase',
-  stepCard: 'h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-[14px] p-[22px] shadow-[0_8px_22px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:text-[16.5px] [&_h3]:font-bold [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-ink-700',
-  actionCard: 'h-full bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-[14px] p-[22px] flex flex-col justify-between gap-3.5 shadow-[0_8px_20px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:text-[16.5px] [&_h3]:font-bold [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-ink-700',
+  stepBadge: 'inline-block px-2.5 py-1 rounded-none bg-sage-100 border border-sage-300 text-ink-900 text-[11px] font-extrabold uppercase',
+  stepCard: 'h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-none p-[22px] shadow-[0_8px_22px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:text-[16.5px] [&_h3]:font-bold [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-ink-700',
+  actionCard: 'h-full bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-none p-[22px] flex flex-col justify-between gap-3.5 shadow-[0_8px_20px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:text-[16.5px] [&_h3]:font-bold [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-ink-700',
   nextGrid: 'grid grid-cols-3 gap-5 mt-5 max-[900px]:grid-cols-1',
   twoActionGrid: 'grid grid-cols-2 gap-5 mt-5 max-[900px]:grid-cols-1',
   statPill: 'bg-sage-50 border border-sage-300 rounded-xl p-3 flex flex-col gap-[3px] [&_strong]:font-lato [&_strong]:text-[20px] [&_strong]:text-sage-700 [&_span]:text-[11.5px] [&_span]:font-semibold [&_span]:text-slate-700',
@@ -89,21 +89,21 @@ export const TW = {
   officerSummary: 'm-0 mb-[18px] text-[14px] leading-[1.65] text-ink-700',
   officerMeta: 'flex flex-col gap-3 pt-4 border-t border-sage-100',
   metaItem: 'flex items-start gap-2.5 text-sage-700 [&_svg]:mt-0.5 [&_svg]:shrink-0 [&_strong]:block [&_strong]:text-[11.5px] [&_strong]:uppercase [&_strong]:tracking-[0.06em] [&_strong]:text-sage-700 [&_strong]:mb-[3px] [&_span]:text-[13.5px] [&_span]:leading-[1.5] [&_span]:text-ink-900',
-  metaChip: 'inline-flex items-center px-2.5 py-1 rounded-[7px] bg-sage-50 border border-sage-300 text-ink-900 text-[12.5px] font-semibold transition-colors duration-150 hover:bg-sage-100 hover:border-sage-700',
+  metaChip: 'inline-flex items-center px-2.5 py-1 rounded-none bg-sage-50 border border-sage-300 text-ink-900 text-[12.5px] font-semibold transition-colors duration-150 hover:bg-sage-100 hover:border-sage-700',
   portraitBox: 'bg-white border border-sage-300 rounded-2xl p-3.5 shadow-[0_10px_26px_rgba(43,56,45,0.06)]',
   portraitCaption: 'pt-3 px-1 pb-0.5 flex flex-col gap-0.5 [&_strong]:text-[15px] [&_strong]:font-bold [&_strong]:text-ink-900 [&_span]:text-[12px] [&_span]:font-semibold [&_span]:text-sage-700',
 
   // Engagement banner
-  engagementBanner: 'bg-gradient-to-br from-sage-700 to-sage-800 border border-sage-900 rounded-[18px] px-7 py-9 text-center text-white shadow-[0_12px_30px_rgba(43,56,45,0.14)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:text-white [&_p]:max-w-[740px] [&_p]:mx-auto [&_p]:mb-3.5 [&_p]:text-[14.5px] [&_p]:leading-[1.65] [&_p]:text-sage-50',
+  engagementBanner: 'bg-gradient-to-br from-sage-700 to-sage-800 border border-sage-900 rounded-none px-7 py-9 text-center text-white shadow-[0_12px_30px_rgba(43,56,45,0.14)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:text-white [&_p]:max-w-[740px] [&_p]:mx-auto [&_p]:mb-3.5 [&_p]:text-[14.5px] [&_p]:leading-[1.65] [&_p]:text-sage-50',
   engagementBannerBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sage-100 border border-sage-100 text-ink-900 text-[13px] font-bold self-start transition-colors duration-150 hover:bg-white',
 
   // Shared slot helpers
   hiddenFileInput: 'hidden',
-  incentiveIcon: 'w-11 h-11 rounded-[10px] bg-sage-100 border border-sage-300 text-sage-700 flex items-center justify-center shrink-0',
-  examTag: 'inline-block px-2.5 py-1 rounded-full bg-sage-100 border border-sage-300 text-ink-900 text-[11.5px] font-bold',
+  incentiveIcon: 'w-11 h-11 rounded-none bg-white border border-slate-200 shadow-xs flex items-center justify-center shrink-0',
+  examTag: 'inline-block px-2.5 py-1 rounded-none bg-sage-100 border border-sage-300 text-ink-900 text-[11.5px] font-bold',
   philosophyGrid: 'grid grid-cols-4 gap-[18px] max-[900px]:grid-cols-1',
-  placeStepCard: 'h-full bg-sage-50 border border-sage-300 border-t-[3px] border-t-sage-700 rounded-[14px] px-[18px] py-[22px] text-center shadow-[0_8px_20px_rgba(43,56,45,0.05)] [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-ink-700',
-  placeStepNum: 'inline-flex items-center justify-center w-[34px] h-[34px] rounded-full bg-sage-700 text-white text-[15px] font-extrabold mb-3',
+  placeStepCard: 'h-full bg-sage-50 border border-sage-300 border-t-[3px] border-t-sage-700 rounded-none px-[18px] py-[22px] text-center shadow-[0_8px_20px_rgba(43,56,45,0.05)] [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-ink-700',
+  placeStepNum: 'inline-flex items-center justify-center w-[34px] h-[34px] rounded-none bg-sage-700 text-white text-[15px] font-extrabold mb-3',
   docCardBtn: 'inline-flex items-center gap-1.5 px-[13px] py-2 rounded-lg border border-sage-300 bg-white text-ink-900 text-[12.5px] font-semibold',
   docCardBtnPrimary: 'inline-flex items-center gap-1.5 px-[13px] py-2 rounded-lg border border-sage-700 bg-sage-700 text-white text-[12.5px] font-semibold hover:bg-sage-800',
   docCardBtnDanger: 'inline-flex items-center gap-1.5 px-[13px] py-2 rounded-lg border border-red-200 bg-red-50 text-red-700 text-[12.5px] font-semibold',

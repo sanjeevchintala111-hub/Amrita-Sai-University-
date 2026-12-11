@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import {
-  ArrowRight,
   Award,
   Calendar,
   CheckCircle2,
-  ChevronDown,
   FileCheck2,
   GraduationCap,
   HelpCircle,
@@ -13,13 +12,22 @@ import {
   Phone,
   Send,
   Tablet,
-} from 'lucide-react';
+} from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
 import Reveal from '../components/Reveal';
+import ExaminationsPage from './ExaminationsPage';
 import { ADMISSIONS_DATA, ADMISSIONS_TABS } from '../data/pagesPart1';
 import { TW } from '../utils/tw';
+
+const EXAM_SUB_TABS = new Set([
+  'Examinations',
+  'Autonomous Section',
+  'COE',
+  'Academic Calendar',
+  'Examination Rules',
+]);
 
 const ADMISSIONS_HERO_IMAGES = {
   'Admission Process': '/images/campus-hero-1.jpg',
@@ -36,6 +44,7 @@ function normalizeAdmissionsTab(subTitle) {
 }
 
 export default function AdmissionsPage({ page, onBackHome }) {
+  const isExamSub = EXAM_SUB_TABS.has(page.subTitle);
   const [activeTab, setActiveTab] = useState(() => normalizeAdmissionsTab(page.subTitle));
   const [feeFilter, setFeeFilter] = useState('All');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
@@ -43,6 +52,18 @@ export default function AdmissionsPage({ page, onBackHome }) {
   useEffect(() => {
     setActiveTab(normalizeAdmissionsTab(page.subTitle));
   }, [page.subTitle]);
+
+  if (isExamSub) {
+    return (
+      <ExaminationsPage
+        page={{
+          ...page,
+          subTitle: page.subTitle === 'Examinations' ? 'COE' : page.subTitle,
+        }}
+        onBackHome={onBackHome}
+      />
+    );
+  }
 
   const heroImage = ADMISSIONS_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
 
@@ -65,7 +86,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
   };
 
   const benchCardClass =
-    'bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-[14px] p-5 shadow-[0_8px_22px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:mb-3.5 [&_h3]:text-[16px] [&_h3]:font-bold [&_h3]:text-ink-900';
+    'bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-none p-5 shadow-[0_8px_22px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:mb-3.5 [&_h3]:text-[16px] [&_h3]:font-bold [&_h3]:text-ink-900';
   const benchRowClass =
     'flex items-center justify-between px-3 py-2.5 rounded-lg bg-sage-50 border border-sage-100 mt-2 text-[13px] [&_span]:text-sage-700 [&_span]:font-semibold [&_strong]:text-ink-900 [&_strong]:font-extrabold';
   const benchNoteClass = 'mt-3.5 mb-0 text-[12.5px] italic text-sage-700';
@@ -223,7 +244,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
                           <td>
                             <a
                               href="#apply"
-                              className="inline-flex items-center px-3.5 py-1.5 rounded-[7px] bg-sage-700 text-white text-[12.5px] font-bold hover:bg-sage-800"
+                              className="inline-flex items-center px-3.5 py-1.5 rounded-none bg-sage-700 text-white text-[12.5px] font-bold hover:bg-sage-800"
                               onClick={goToApply}
                             >
                               Apply Now
@@ -682,7 +703,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
                     {ADMISSIONS_DATA.academicIncentives.map((inc) => (
                       <div
                         key={inc.program}
-                        className="flex items-center gap-3.5 bg-white border border-sage-300 rounded-[14px] p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]"
+                        className="flex items-center gap-3.5 bg-white border border-sage-300 rounded-none p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]"
                       >
                         <span className={TW.incentiveIcon}>
                           {inc.program === 'B.Tech' ? <Laptop size={20} /> : <Tablet size={20} />}
@@ -756,7 +777,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
                   const isOpen = openFaqIdx === idx;
                   return (
                     <Reveal key={faq.q} variant="up" delay={Math.min(idx * 35, 280)}>
-                      <div className="border border-sage-300 rounded-[10px] bg-white overflow-hidden">
+                      <div className="border border-sage-300 rounded-none bg-white overflow-hidden">
                         <button
                           type="button"
                           className="w-full px-[18px] py-[15px] border-0 bg-transparent flex items-center justify-between gap-4 text-left text-[14px] font-semibold text-ink-900"

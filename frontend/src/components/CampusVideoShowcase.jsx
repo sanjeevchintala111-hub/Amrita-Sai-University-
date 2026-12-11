@@ -61,7 +61,7 @@ export default function CampusVideoShowcase() {
     'inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-lg border border-sage-300/35 bg-sage-50/12 text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-sage-50/22';
 
   return (
-    <div className="rounded-[18px] overflow-hidden border border-sage-300 bg-sage-900 shadow-[0_20px_46px_rgba(43,56,45,0.14)]">
+    <div className="rounded-none overflow-hidden border border-sage-300 bg-sage-900 shadow-[0_20px_46px_rgba(43,56,45,0.14)]">
       <input
         ref={fileInputRef}
         type="file"
@@ -125,7 +125,7 @@ export default function CampusVideoShowcase() {
             />
 
             <div className="absolute left-7 right-7 bottom-6 z-[4] text-white">
-              <span className="inline-block px-2.5 py-1 rounded-full bg-sage-100/22 border border-sage-300/55 text-sage-50 text-[10.5px] font-extrabold tracking-[0.1em] mb-2">
+              <span className="inline-block px-2.5 py-1 rounded-none bg-sage-100/22 border border-sage-300/55 text-sage-50 text-[10.5px] font-extrabold tracking-[0.1em] mb-2">
                 CAMPUS FILM PREVIEW
               </span>
               <h3 className="m-0 mb-1 text-[20px] max-[900px]:text-[16px] font-bold text-white">
@@ -155,7 +155,7 @@ export default function CampusVideoShowcase() {
                     role="tab"
                     aria-selected={idx === sceneIdx}
                     aria-label={`Chapter ${idx + 1}`}
-                    className={`h-[5px] rounded-full border-0 p-0 transition-[width,background-color] duration-200 ${
+                    className={`h-[5px] rounded-none border-0 p-0 transition-[width,background-color] duration-200 ${
                       idx === sceneIdx ? 'w-9 bg-sage-100' : 'w-6 bg-sage-50/32'
                     }`}
                     onClick={() => setSceneIdx(idx)}

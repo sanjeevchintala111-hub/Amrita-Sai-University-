@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import {
-  ArrowRight,
   Award,
   BookOpen,
   Calendar,
@@ -9,7 +9,7 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
-} from 'lucide-react';
+} from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
@@ -107,9 +107,12 @@ export default function ExaminationsPage({ page, onBackHome }) {
                       <strong>examcell@amritasai.org.in</strong>
                     </div>
                     <a
-                      href="#examinations/academic-calendar"
+                      href="#admissions/academic-calendar"
                       className={TW.nextBtn}
-                      onClick={(e) => navigateHash(e, 'examinations/academic-calendar')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setActiveTab('Academic Calendar');
+                      }}
                     >
                       <Calendar size={14} />
                       <span>View Academic Calendar</span>
@@ -334,7 +337,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={Math.min(idx * 45, 220)}
                   >
-                    <article className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-[14px] p-5 flex flex-col justify-between gap-3.5 shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                    <article className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-none p-5 flex flex-col justify-between gap-3.5 shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
                       <div className="flex items-center justify-between gap-2.5">
                         <span className={TW.stepBadge}>{cal.programme}</span>
                         <span className="text-[12px] font-bold text-sage-700">{cal.year}</span>

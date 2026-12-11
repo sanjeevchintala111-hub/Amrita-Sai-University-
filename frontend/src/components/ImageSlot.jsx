@@ -88,7 +88,7 @@ export default function ImageSlot({
 
   return (
     <div
-      className={`image-slot relative w-full border-2 rounded-[10px] bg-sage-50 overflow-hidden flex items-stretch justify-stretch transition-colors duration-150 hover:border-sage-700 hover:bg-sage-100 ${
+      className={`image-slot relative w-full border-2 rounded-none bg-sage-50 overflow-hidden flex items-stretch justify-stretch transition-colors duration-150 hover:border-sage-700 hover:bg-sage-100 ${
         displaySrc ? 'border-solid border-sage-300' : 'border-dashed border-sage-300'
       }`}
       style={{ aspectRatio, minHeight: `${minHeight}px` }}
@@ -125,7 +125,7 @@ export default function ImageSlot({
               <div className="inline-flex items-center gap-1.5">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-[5px] border border-white/25 bg-white/14 text-white text-[11px] font-semibold"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-none border border-white/25 bg-white/14 text-white text-[11px] font-semibold"
                   onClick={() => inputRef.current?.click()}
                 >
                   <Upload size={13} />
@@ -134,7 +134,7 @@ export default function ImageSlot({
                 {previewSrc && (
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-[5px] border border-white/25 bg-red-700/85 text-white text-[11px] font-semibold"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-none border border-white/25 bg-red-700/85 text-white text-[11px] font-semibold"
                     onClick={handleRemove}
                     aria-label={`Remove ${label}`}
                   >

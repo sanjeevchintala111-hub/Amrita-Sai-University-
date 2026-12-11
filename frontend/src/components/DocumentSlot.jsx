@@ -100,7 +100,7 @@ export default function DocumentSlot({
   };
 
   const inlineBtnClass =
-    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-sage-300 bg-sage-50 text-ink-900 text-[12.5px] font-bold hover:bg-sage-100';
+    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-sage-300 bg-sage-50 text-ink-900 text-[12.5px] font-bold hover:bg-sage-100';
 
   if (compact) {
     const publicLabel = cleanVisitorLabel(title) || title;
@@ -173,7 +173,7 @@ export default function DocumentSlot({
   }
 
   return (
-    <div className="doc-slot bg-white border border-sage-300 rounded-[14px] overflow-hidden shadow-[0_8px_24px_rgba(43,56,45,0.05)]">
+    <div className="doc-slot bg-white border border-sage-300 rounded-none overflow-hidden shadow-[0_8px_24px_rgba(43,56,45,0.05)]">
       {isAdminEdit && (
         <input
           ref={inputRef}
@@ -188,7 +188,7 @@ export default function DocumentSlot({
       <div className="flex items-center justify-between flex-wrap gap-3.5 px-5 py-4 border-b border-sage-100">
         <div className="flex items-center gap-3">
           <span
-            className="w-[38px] h-[38px] rounded-[9px] bg-sage-100 border border-sage-300 text-sage-700 flex items-center justify-center shrink-0"
+            className="w-[38px] h-[38px] rounded-none bg-sage-100 border border-sage-300 text-sage-700 flex items-center justify-center shrink-0"
             aria-hidden="true"
           >
             <FileText size={18} />

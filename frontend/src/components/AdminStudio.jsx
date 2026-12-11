@@ -1,24 +1,44 @@
 import { useMemo, useState } from 'react';
 import {
-  CheckCircle2,
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Bold,
   Database,
   Edit3,
   Eye,
   Inbox,
+  Italic,
   Lock,
+  Minus,
+  Plus,
+  RemoveFormatting,
   RotateCcw,
   Save,
   Sparkles,
+  Underline,
   X,
 } from 'lucide-react';
 import { NAV_ITEMS } from '../data/siteData';
-import { fetchSubmissionsFromDb } from '../utils/cmsStore';
+import { CMS_TEXT_PRESETS, fetchSubmissionsFromDb } from '../utils/cmsStore';
 import { TW } from '../utils/tw';
+
+const TEXT_COLOR_SWATCHES = [
+  { label: 'Default Color', value: '' },
+  { label: 'Dark Ink', value: '#222e24' },
+  { label: 'Sage Green', value: '#5c715e' },
+  { label: 'Slate Gray', value: '#475569' },
+  { label: 'Royal Blue', value: '#1e40af' },
+  { label: 'Crimson', value: '#991b1b' },
+  { label: 'White', value: '#ffffff' },
+];
 
 const EXTRA_ROUTES = [
   { id: 'apply', label: 'Apply Now (Admissions Form)', subTitle: null },
   { id: 'campus-tour', label: 'Campus Tour Booking', subTitle: null },
   { id: 'location-map', label: 'Live Campus Location Map', subTitle: null },
+  { id: 'facilities', label: 'Campus Facilities', subTitle: null },
+  { id: 'campus-life', label: 'Campus Life', subTitle: null },
   { id: 'fee-structure', label: 'Top Bar — Fee Structure', subTitle: null },
   { id: 'erp', label: 'Top Bar — ERP Portal', subTitle: null },
   { id: 'naac', label: 'Top Bar — NAAC Portal', subTitle: null },
@@ -30,8 +50,12 @@ export default function AdminStudio({
   activePage,
   editNavLinks,
   onToggleEditNavLinks,
+  placingTextBox,
+  onTogglePlaceTextBox,
   changeCount,
   dbStatus,
+  activeFormatState,
+  onApplyTextFormat,
   onNavigate,
   onSwitchMode,
   onSaveAndExit,
@@ -101,42 +125,41 @@ export default function AdminStudio({
   };
 
   const adminBtnBase =
-    'inline-flex items-center justify-center gap-1.5 h-[33px] px-3 rounded-[7px] border text-[12px] font-bold transition-all duration-150';
-  const adminBtnGhost = `${adminBtnBase} border-sage-300/45 bg-white/8 text-white hover:bg-white/18`;
-  const adminBtnSave = `${adminBtnBase} bg-[#2f7d4d] border-emerald-200 text-white hover:bg-[#25643d]`;
+    'inline-flex items-center justify-center gap-1.5 h-[30px] px-2.5 rounded-none border text-[12px] font-semibold transition-colors duration-150';
+  const adminBtnGhost = `${adminBtnBase} border-[#455648] bg-[#303e33] text-white hover:bg-[#3b4c3f]`;
+  const adminBtnSave = `${adminBtnBase} bg-[#2f7d4d] border-[#2f7d4d] text-white hover:bg-[#25643d]`;
 
   if (cmsMode === 'admin-view') {
     return (
       <div
-        className="admin-bar sticky top-0 z-[1200] bg-sage-800 text-white border-b-2 border-sage-300 shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
+        className="admin-bar sticky top-0 z-[1200] bg-[#222e24] text-white border-b border-[#3a4a3d] shadow-sm"
         role="region"
         aria-label="Admin Preview Mode"
       >
-        <div
-          className={`${TW.container} flex items-center justify-between flex-wrap gap-2.5 px-5 py-2.5 max-[900px]:px-3.5`}
-        >
-          <div className="flex items-center flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-[7px] bg-sage-100 text-ink-900 border border-sage-300 text-[11px] font-extrabold tracking-[0.06em]">
-              <Eye size={13} />
-              <span>VIEW MODE (PREVIEW)</span>
+        <div className="w-full max-w-[1360px] mx-auto flex items-center justify-between flex-wrap gap-2.5 px-5 py-2 max-[900px]:px-3.5">
+          <div className="flex items-center flex-wrap gap-3">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-emerald-200 uppercase">
+              <Eye size={14} />
+              <span>Preview Mode</span>
             </span>
-            <span className="text-[12.5px] text-sage-50">
+            <span className="h-3.5 w-px bg-[#455648]" aria-hidden="true" />
+            <span className="text-[12.5px] text-slate-200">
               Showing exactly how visitors will see your website. Click <strong>Save</strong> to
               publish to {dbStatus?.connected ? 'NeonDB' : 'browser'} and open the normal URL.
             </span>
           </div>
 
-          <div className="flex items-center flex-wrap gap-2">
+          <div className="flex items-center flex-wrap gap-1.5">
             <button
               type="button"
               className={adminBtnGhost}
               onClick={() => onSwitchMode('admin-edit')}
             >
-              <Edit3 size={14} />
+              <Edit3 size={13} />
               <span>Back to Edit</span>
             </button>
             <button type="button" className={adminBtnSave} onClick={onSaveAndExit}>
-              <Save size={14} />
+              <Save size={13} />
               <span>Save</span>
             </button>
           </div>
@@ -148,24 +171,22 @@ export default function AdminStudio({
   return (
     <>
       <div
-        className="admin-bar sticky top-0 z-[1200] bg-sage-900 text-white border-b-2 border-sage-300 shadow-[0_8px_24px_rgba(0,0,0,0.22)]"
+        className="admin-bar sticky top-0 z-[1200] bg-[#222e24] text-white border-b border-slate-300 shadow-sm"
         role="region"
         aria-label="Website Admin Editor"
       >
-        <div
-          className={`${TW.container} flex items-center justify-between flex-wrap gap-2.5 px-5 py-2.5 max-[900px]:px-3.5`}
-        >
-          <div className="flex items-center flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-[7px] bg-sage-700 border border-sage-300 text-white text-[11px] font-extrabold tracking-[0.06em]">
-              <Lock size={12} />
-              <span>ADMIN PANEL</span>
+        <div className="w-full max-w-[1360px] mx-auto flex items-center justify-between flex-wrap gap-2 px-5 py-2 max-[900px]:px-3.5">
+          <div className="flex items-center flex-wrap gap-2.5">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.04em] text-white uppercase">
+              <Lock size={13} className="text-emerald-300" />
+              <span>Admin Panel</span>
             </span>
 
+            <span className="h-4 w-px bg-[#455648]" aria-hidden="true" />
+
             <span
-              className={`inline-flex items-center gap-[5px] px-2.5 py-[5px] rounded-full text-[11px] font-extrabold border ${
-                dbStatus?.connected
-                  ? 'bg-green-800 border-green-300 text-emerald-50'
-                  : 'bg-amber-900 border-amber-300 text-amber-100'
+              className={`inline-flex items-center gap-1.5 text-[12px] font-medium ${
+                dbStatus?.connected ? 'text-emerald-300' : 'text-amber-300'
               }`}
               title={
                 dbStatus?.connected
@@ -173,7 +194,7 @@ export default function AdminStudio({
                   : dbStatus?.reason || 'Set DATABASE_URL in backend/.env to enable NeonDB'
               }
             >
-              <Database size={12} />
+              <Database size={13} />
               <span>{dbStatus?.connected ? 'NeonDB Connected' : 'NeonDB: Set .env'}</span>
             </span>
 
@@ -183,7 +204,7 @@ export default function AdminStudio({
               </label>
               <select
                 id="admin-page-select"
-                className="h-[33px] px-2.5 rounded-[7px] border border-sage-300 bg-sage-50 text-ink-900 font-inherit text-[12.5px] font-semibold max-w-[280px] max-[900px]:max-w-full cursor-pointer"
+                className="h-[30px] px-2.5 rounded-none border border-slate-300 bg-white text-slate-900 font-inherit text-[12.5px] font-medium max-w-[260px] max-[900px]:max-w-full cursor-pointer"
                 value={currentSelectValue}
                 onChange={handleSelectChange}
               >
@@ -203,7 +224,7 @@ export default function AdminStudio({
               type="button"
               className={
                 editNavLinks
-                  ? `${adminBtnBase} bg-sage-100 text-ink-900 border-sage-100 hover:bg-white`
+                  ? `${adminBtnBase} bg-white text-slate-900 border-white hover:bg-slate-100`
                   : adminBtnGhost
               }
               onClick={onToggleEditNavLinks}
@@ -214,12 +235,9 @@ export default function AdminStudio({
             </button>
           </div>
 
-          <div className="flex items-center flex-wrap gap-2">
-            <span className="inline-flex items-center gap-[5px] px-2.5 py-[5px] rounded-full bg-sage-50/12 border border-sage-300/40 text-[11.5px] font-bold text-sage-100">
-              <CheckCircle2 size={13} />
-              <span>
-                {changeCount} {changeCount === 1 ? 'edit' : 'edits'}
-              </span>
+          <div className="flex items-center flex-wrap gap-1.5">
+            <span className="text-[12px] font-medium text-emerald-200 mr-1.5">
+              {changeCount} {changeCount === 1 ? 'edit' : 'edits'}
             </span>
 
             <button
@@ -228,21 +246,21 @@ export default function AdminStudio({
               onClick={handleOpenSubmissions}
               title="View Apply Now & Grievance submissions stored in NeonDB"
             >
-              <Inbox size={14} />
+              <Inbox size={13} />
               <span>Submissions</span>
             </button>
 
             <button
               type="button"
-              className={`${adminBtnBase} bg-sage-100 border-sage-300 text-ink-900 hover:bg-white`}
+              className={`${adminBtnBase} bg-white border-white text-slate-900 hover:bg-slate-100`}
               onClick={() => onSwitchMode('admin-view')}
             >
-              <Eye size={14} />
+              <Eye size={13} />
               <span>View</span>
             </button>
 
             <button type="button" className={adminBtnSave} onClick={onSaveAndExit}>
-              <Save size={14} />
+              <Save size={13} />
               <span>Save</span>
             </button>
 
@@ -250,7 +268,7 @@ export default function AdminStudio({
               <div className="inline-flex items-center gap-1">
                 <button
                   type="button"
-                  className={`${adminBtnBase} bg-red-700 border-red-200 text-white`}
+                  className={`${adminBtnBase} bg-red-700 border-red-700 text-white hover:bg-red-800`}
                   onClick={() => {
                     setConfirmReset(false);
                     onResetAll();
@@ -284,17 +302,225 @@ export default function AdminStudio({
               onClick={onExitWithoutSave}
               title="Exit Admin mode without publishing staged edits"
             >
-              <X size={14} />
+              <X size={13} />
               <span>Exit</span>
             </button>
           </div>
         </div>
 
-        <div className="bg-black/22 border-t border-sage-300/20">
-          <div className={`${TW.container} px-5 py-[5px] text-[11.5px] text-sage-100`}>
+        <div className="bg-[#f5f6f5] text-slate-800 border-t border-slate-300">
+          <div
+            className="w-full max-w-[1360px] mx-auto flex items-center flex-wrap gap-1.5 px-5 py-1.5 max-[900px]:px-3.5"
+            role="toolbar"
+            aria-label="Text Formatting Tools"
+          >
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={onTogglePlaceTextBox}
+              title="Click anywhere on the page to place a custom text box"
+              className={`inline-flex items-center gap-1 h-[26px] px-2.5 rounded-none border text-[11.5px] font-semibold transition-colors ${
+                placingTextBox
+                  ? 'bg-[#2f7d4d] border-[#2f7d4d] text-white'
+                  : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100'
+              }`}
+            >
+              <Plus size={13} />
+              <span>{placingTextBox ? 'Click Page to Place (Esc)' : 'Add Text Box'}</span>
+            </button>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <span
+              className={`text-[12px] mr-1 ${
+                activeFormatState?.active
+                  ? 'font-semibold text-[#2b382d]'
+                  : 'font-normal text-slate-500'
+              }`}
+            >
+              {activeFormatState?.active
+                ? `Editing: ${activeFormatState.tagLabel}`
+                : 'Click any text to format'}
+            </span>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <div className="inline-flex items-center gap-0.5" role="group" aria-label="Text Emphasis">
+              {[
+                { action: 'bold', label: 'Bold', Icon: Bold, active: activeFormatState?.bold },
+                { action: 'italic', label: 'Italic', Icon: Italic, active: activeFormatState?.italic },
+                {
+                  action: 'underline',
+                  label: 'Underline',
+                  Icon: Underline,
+                  active: activeFormatState?.underline,
+                },
+              ].map(({ action, label, Icon, active }) => (
+                <button
+                  key={action}
+                  type="button"
+                  disabled={!activeFormatState?.active}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => onApplyTextFormat?.(action)}
+                  title={label}
+                  aria-label={label}
+                  aria-pressed={Boolean(active)}
+                  className={`inline-flex items-center justify-center w-7 h-7 rounded-none transition-colors ${
+                    active
+                      ? 'bg-[#ddeedf] text-[#222e24]'
+                      : 'text-slate-700 hover:bg-slate-200/80'
+                  } disabled:opacity-35 disabled:cursor-not-allowed`}
+                >
+                  <Icon size={14} />
+                </button>
+              ))}
+            </div>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <div
+              className="inline-flex items-center border border-slate-300 rounded-none bg-white divide-x divide-slate-300 overflow-hidden"
+              role="group"
+              aria-label="Text and Heading Presets"
+            >
+              {Object.entries(CMS_TEXT_PRESETS).map(([presetKey, preset]) => {
+                const isActivePreset = activeFormatState?.preset === presetKey;
+                return (
+                  <button
+                    key={presetKey}
+                    type="button"
+                    disabled={!activeFormatState?.active}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => onApplyTextFormat?.('preset', presetKey)}
+                    title={`Apply ${preset.label} style`}
+                    className={`h-[26px] px-2.5 text-[11.5px] font-medium whitespace-nowrap transition-colors ${
+                      isActivePreset
+                        ? 'bg-[#2b382d] text-white'
+                        : 'text-slate-700 hover:bg-slate-100'
+                    } disabled:opacity-45 disabled:cursor-not-allowed`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <div
+              className="inline-flex items-center border border-slate-300 rounded-none bg-white divide-x divide-slate-300 overflow-hidden"
+              role="group"
+              aria-label="Font Size"
+            >
+              <button
+                type="button"
+                disabled={!activeFormatState?.active}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => onApplyTextFormat?.('fontSizeDelta', -2)}
+                title="Decrease text size"
+                aria-label="Decrease text size"
+                className="inline-flex items-center justify-center w-[26px] h-[26px] text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Minus size={12} />
+              </button>
+              <span className="min-w-[40px] px-1.5 text-center text-[11.5px] font-medium text-slate-700">
+                {activeFormatState?.active ? `${activeFormatState.fontSize}px` : 'Size'}
+              </span>
+              <button
+                type="button"
+                disabled={!activeFormatState?.active}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => onApplyTextFormat?.('fontSizeDelta', 2)}
+                title="Increase text size"
+                aria-label="Increase text size"
+                className="inline-flex items-center justify-center w-[26px] h-[26px] text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Plus size={12} />
+              </button>
+            </div>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <div className="inline-flex items-center gap-0.5" role="group" aria-label="Alignment">
+              {[
+                { align: 'left', label: 'Align Left', Icon: AlignLeft },
+                { align: 'center', label: 'Align Center', Icon: AlignCenter },
+                { align: 'right', label: 'Align Right', Icon: AlignRight },
+              ].map(({ align, label, Icon }) => {
+                const isAligned = activeFormatState?.textAlign === align;
+                return (
+                  <button
+                    key={align}
+                    type="button"
+                    disabled={!activeFormatState?.active}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => onApplyTextFormat?.('align', align)}
+                    title={label}
+                    aria-label={label}
+                    aria-pressed={isAligned}
+                    className={`inline-flex items-center justify-center w-7 h-7 rounded-none transition-colors ${
+                      isAligned
+                        ? 'bg-[#ddeedf] text-[#222e24]'
+                        : 'text-slate-700 hover:bg-slate-200/80'
+                    } disabled:opacity-35 disabled:cursor-not-allowed`}
+                  >
+                    <Icon size={14} />
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <div className="inline-flex items-center gap-1" role="group" aria-label="Text Color">
+              {TEXT_COLOR_SWATCHES.map((swatch) => {
+                const isSelected = (activeFormatState?.color || '') === swatch.value;
+                return (
+                  <button
+                    key={swatch.label}
+                    type="button"
+                    disabled={!activeFormatState?.active}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => onApplyTextFormat?.('color', swatch.value)}
+                    title={swatch.label}
+                    aria-label={swatch.label}
+                    className={`w-[18px] h-[18px] rounded-none border transition-colors flex items-center justify-center text-[10px] font-bold ${
+                      isSelected
+                        ? 'ring-2 ring-[#2b382d] border-white'
+                        : 'border-slate-400/80 hover:border-slate-700'
+                    } disabled:opacity-40 disabled:cursor-not-allowed`}
+                    style={{
+                      backgroundColor: swatch.value || '#ffffff',
+                      color: swatch.value ? 'transparent' : '#475569',
+                    }}
+                  >
+                    {!swatch.value ? '↺' : ''}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="h-4 w-px bg-slate-300 mx-0.5" aria-hidden="true" />
+
+            <button
+              type="button"
+              disabled={!activeFormatState?.active}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onApplyTextFormat?.('clearFormat')}
+              title="Clear custom formatting on selected text"
+              className="inline-flex items-center gap-1 h-7 px-2 rounded-none text-[12px] font-medium text-slate-700 hover:bg-slate-200/80 disabled:opacity-35 disabled:cursor-not-allowed"
+            >
+              <RemoveFormatting size={13} />
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="bg-[#1b241d] border-t border-[#324034]">
+          <div className="w-full max-w-[1360px] mx-auto px-5 py-1 text-[11.5px] text-slate-300 max-[900px]:px-3.5">
             <span>
-              Click any text or photo on any page to edit/upload, upload PDFs on any document card,
-              then click <strong>View</strong> and <strong>Save</strong> to publish{' '}
+              Click any text or photo on any page to edit/format/upload, upload PDFs on any document
+              card, then click <strong>View</strong> and <strong>Save</strong> to publish{' '}
               {dbStatus?.connected ? 'to NeonDB' : ''} and return to the normal website.
             </span>
           </div>
@@ -343,7 +569,7 @@ export default function AdminStudio({
                   {submissions.map((item) => (
                     <div
                       key={item.id}
-                      className="border border-sage-300 border-l-4 border-l-sage-700 rounded-[10px] px-3.5 py-3 bg-sage-50"
+                      className="border border-sage-300 border-l-4 border-l-sage-700 rounded-none px-3.5 py-3 bg-sage-50"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <span className={TW.stepBadge}>{item.form_type}</span>

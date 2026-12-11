@@ -13,7 +13,7 @@ export default function Header({
         <div className="flex items-center">
           <button
             type="button"
-            className="hidden max-[900px]:inline-flex bg-white border border-border-soft rounded-[7px] p-[7px] text-ink-900 items-center justify-center"
+            className="hidden max-[900px]:inline-flex bg-white border border-border-soft rounded-none p-[7px] text-ink-900 items-center justify-center"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={onToggleMobileMenu}
@@ -51,7 +51,7 @@ export default function Header({
             className="inline-flex max-[900px]:hidden items-center gap-2.5 bg-sage-50 border border-sage-300 rounded-lg py-[5px] pr-3.5 pl-1.5 text-ink-900 text-[12.5px] font-semibold shadow-[0_1px_3px_rgba(43,56,45,0.06)] transition-all duration-150 hover:border-sage-700 hover:bg-sage-100 hover:shadow-[0_3px_8px_rgba(43,56,45,0.1)] hover:-translate-y-px"
             onClick={onOpenTour}
           >
-            <span className="relative w-[38px] h-7 rounded overflow-hidden shrink-0">
+            <span className="relative w-[38px] h-7 rounded-none overflow-hidden shrink-0">
               <img
                 src="/images/campus-hero-1.jpg"
                 alt="Amrita Sai campus preview"
@@ -69,7 +69,7 @@ export default function Header({
 
           <button
             type="button"
-            className="inline-flex items-center gap-[7px] bg-sage-700 border border-sage-700 rounded-[7px] px-4 py-2.5 max-[560px]:px-3 max-[560px]:py-2 text-white text-[12.5px] max-[560px]:text-[12px] font-semibold shadow-[0_1px_3px_rgba(43,56,45,0.12)] transition-all duration-150 whitespace-nowrap hover:bg-sage-800 hover:-translate-y-px"
+            className="inline-flex items-center gap-[7px] bg-sage-700 border border-sage-700 rounded-none px-4 py-2.5 max-[560px]:px-3 max-[560px]:py-2 text-white text-[12.5px] max-[560px]:text-[12px] font-semibold shadow-[0_1px_3px_rgba(43,56,45,0.12)] transition-all duration-150 whitespace-nowrap hover:bg-sage-800 hover:-translate-y-px"
             onClick={onOpenApply}
           >
             <span>Apply Now</span>

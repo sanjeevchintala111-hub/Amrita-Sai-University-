@@ -4,7 +4,172 @@ import { deleteMediaItem, getMediaItem, saveMediaItem } from './mediaStore';
 export const PUBLISHED_TEXT_KEY = 'asist_cms_published_text_v1';
 export const PUBLISHED_MEDIA_KEY = 'asist_cms_published_media_v1';
 const TEXT_SKIP_SELECTOR =
-  '.admin-bar, .admin-view-pill, .admin-modal-backdrop, .admin-toast, .image-slot, .doc-slot, .doc-inline-slot, svg, script, style, input, textarea, select, option';
+  '.admin-bar, .admin-view-pill, .admin-modal-backdrop, .admin-toast, .image-slot, .doc-slot, .doc-inline-slot, .custom-text-box, svg, script, style, input, textarea, select, option';
+
+export const CMS_TEXT_PRESETS = {
+  normal: {
+    label: 'Normal Text',
+    style: {
+      preset: 'normal',
+      fontSize: '14.5px',
+      fontWeight: '400',
+      lineHeight: '1.65',
+      borderLeft: '',
+      paddingLeft: '',
+    },
+  },
+  'side-heading': {
+    label: 'Side Heading',
+    style: {
+      preset: 'side-heading',
+      fontSize: '19px',
+      fontWeight: '700',
+      lineHeight: '1.35',
+      color: '#222e24',
+      borderLeft: '3px solid #5c715e',
+      paddingLeft: '10px',
+    },
+  },
+  subheading: {
+    label: 'Subheading',
+    style: {
+      preset: 'subheading',
+      fontSize: '21px',
+      fontWeight: '700',
+      lineHeight: '1.3',
+      color: '#222e24',
+      borderLeft: '',
+      paddingLeft: '',
+    },
+  },
+  heading: {
+    label: 'Main Heading',
+    style: {
+      preset: 'heading',
+      fontSize: '27px',
+      fontWeight: '800',
+      lineHeight: '1.25',
+      color: '#0f172a',
+      borderLeft: '',
+      paddingLeft: '',
+    },
+  },
+};
+
+export const CMS_MANAGED_STYLE_PROPS = [
+  'fontWeight',
+  'fontStyle',
+  'textDecoration',
+  'fontSize',
+  'textAlign',
+  'color',
+  'lineHeight',
+  'borderLeft',
+  'paddingLeft',
+];
+
+const ALLOWED_RICH_TAGS = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'BR', 'SPAN', 'FONT']);
+const ALLOWED_INLINE_CSS = new Set([
+  'font-weight',
+  'font-style',
+  'text-decoration',
+  'text-decoration-line',
+  'color',
+  'font-size',
+]);
+
+export function sanitizeRichHtml(rawHtml = '') {
+  if (typeof document === 'undefined') return rawHtml;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = rawHtml;
+
+  const cleanNode = (node) => {
+    Array.from(node.childNodes).forEach((child) => {
+      if (child.nodeType === 3) return;
+      if (child.nodeType !== 1) {
+        child.remove();
+        return;
+      }
+      const tag = child.tagName.toUpperCase();
+      if (!ALLOWED_RICH_TAGS.has(tag)) {
+        // Unwrap disallowed element, keeping its sanitized children
+        cleanNode(child);
+        const frag = document.createDocumentFragment();
+        while (child.firstChild) frag.appendChild(child.firstChild);
+        child.replaceWith(frag);
+        return;
+      }
+
+      // Strip all attributes except safe inline style properties
+      const styleMap = {};
+      if (child.style && child.style.length) {
+        for (let i = 0; i < child.style.length; i += 1) {
+          const prop = child.style[i];
+          if (ALLOWED_INLINE_CSS.has(prop)) {
+            styleMap[prop] = child.style.getPropertyValue(prop);
+          }
+        }
+      }
+      if (tag === 'FONT' && child.getAttribute('color')) {
+        styleMap.color = child.getAttribute('color');
+      }
+
+      Array.from(child.attributes).forEach((attr) => child.removeAttribute(attr.name));
+      Object.entries(styleMap).forEach(([prop, val]) => {
+        child.style.setProperty(prop, val);
+      });
+
+      cleanNode(child);
+    });
+  };
+
+  cleanNode(tpl.content);
+  return tpl.innerHTML;
+}
+
+export function extractCmsStyle(el) {
+  if (!el) return null;
+  let stored = null;
+  if (el.dataset.cmsStyleJson) {
+    try {
+      stored = JSON.parse(el.dataset.cmsStyleJson);
+    } catch {
+      stored = null;
+    }
+  }
+  return stored && Object.keys(stored).length ? stored : null;
+}
+
+export function writeCmsStyleToElement(el, styleObj) {
+  if (!el) return;
+  if (el.dataset.cmsOrigStyle === undefined) {
+    el.dataset.cmsOrigStyle = el.getAttribute('style') || '';
+  }
+
+  // Restore original inline style first, then overlay CMS-managed properties
+  if (el.dataset.cmsOrigStyle) {
+    el.setAttribute('style', el.dataset.cmsOrigStyle);
+  } else {
+    el.removeAttribute('style');
+  }
+
+  const clean = {};
+  if (styleObj && typeof styleObj === 'object') {
+    if (styleObj.preset) clean.preset = styleObj.preset;
+    CMS_MANAGED_STYLE_PROPS.forEach((prop) => {
+      if (styleObj[prop] !== undefined && styleObj[prop] !== '') {
+        clean[prop] = styleObj[prop];
+        el.style[prop] = styleObj[prop];
+      }
+    });
+  }
+
+  if (Object.keys(clean).length > 0) {
+    el.dataset.cmsStyleJson = JSON.stringify(clean);
+  } else {
+    delete el.dataset.cmsStyleJson;
+  }
+}
 
 export function getPageScope(activePage) {
   if (!activePage) return 'home';
@@ -170,6 +335,9 @@ export function getElementCmsKey(el, pageScope) {
 export function isEditableLeafElement(el) {
   if (!el || el.nodeType !== 1) return false;
   if (el.closest(TEXT_SKIP_SELECTOR)) return false;
+  if (el.parentElement?.closest('[data-cms-rich="true"], [data-cms-active="true"]')) {
+    return false;
+  }
 
   const tag = el.tagName.toLowerCase();
   if (
@@ -196,9 +364,11 @@ export function isEditableLeafElement(el) {
     return false;
   }
 
-  const childEls = Array.from(el.children);
-  if (childEls.some((child) => child.tagName.toLowerCase() !== 'br')) {
-    return false;
+  if (el.dataset.cmsRich !== 'true' && el.dataset.cmsActive !== 'true') {
+    const childEls = Array.from(el.children);
+    if (childEls.some((child) => child.tagName.toLowerCase() !== 'br')) {
+      return false;
+    }
   }
 
   const txt = (el.innerText || el.textContent || '').trim();
@@ -231,19 +401,55 @@ export function applyCmsOverrides(rootEl, textMap, imageMap, pageScope) {
     if (el.dataset.cmsOrig === undefined) {
       el.dataset.cmsOrig = el.innerText;
     }
+    if (el.dataset.cmsOrigHtml === undefined) {
+      el.dataset.cmsOrigHtml = el.innerHTML;
+    }
+    if (el.dataset.cmsOrigStyle === undefined) {
+      el.dataset.cmsOrigStyle = el.getAttribute('style') || '';
+    }
 
     const entry = textMap ? textMap[key] : undefined;
     if (entry !== undefined) {
-      const nextText = typeof entry === 'string' ? entry : entry.value;
-      if (el.innerText !== nextText) {
-        el.innerText = nextText;
+      if (typeof entry === 'object' && entry.html !== undefined) {
+        const cleanHtml = sanitizeRichHtml(entry.html);
+        el.dataset.cmsRich = 'true';
+        if (el.innerHTML !== cleanHtml) {
+          el.innerHTML = cleanHtml;
+        }
+      } else {
+        if (el.dataset.cmsRich === 'true') {
+          delete el.dataset.cmsRich;
+        }
+        const nextText = typeof entry === 'string' ? entry : entry.value;
+        if (nextText !== undefined && el.innerText !== nextText) {
+          el.innerText = nextText;
+        }
       }
+
+      const nextStyle = typeof entry === 'object' && entry.style ? entry.style : null;
+      const nextStyleSig = JSON.stringify(nextStyle);
+      if (el.dataset.cmsAppliedStyle !== nextStyleSig) {
+        writeCmsStyleToElement(el, nextStyle);
+        el.dataset.cmsAppliedStyle = nextStyleSig;
+      }
+
       el.dataset.cmsEdited = 'true';
     } else {
-      if (el.dataset.cmsEdited === 'true' && el.dataset.cmsOrig !== undefined) {
-        if (el.innerText !== el.dataset.cmsOrig) {
+      if (el.dataset.cmsEdited === 'true') {
+        if (el.dataset.cmsRich === 'true' && el.dataset.cmsOrigHtml !== undefined) {
+          if (el.innerHTML !== el.dataset.cmsOrigHtml) {
+            el.innerHTML = el.dataset.cmsOrigHtml;
+          }
+          delete el.dataset.cmsRich;
+        } else if (el.dataset.cmsOrig !== undefined && el.innerText !== el.dataset.cmsOrig) {
           el.innerText = el.dataset.cmsOrig;
         }
+
+        if (el.dataset.cmsAppliedStyle) {
+          writeCmsStyleToElement(el, null);
+          delete el.dataset.cmsAppliedStyle;
+        }
+
         delete el.dataset.cmsEdited;
       }
     }

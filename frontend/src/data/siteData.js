@@ -17,6 +17,11 @@ export const NAV_ITEMS = [
       { label: 'Organization Chart' },
       { label: "Principal's Message" },
       { label: 'Strategic Plan' },
+      {
+        label: 'Accreditation',
+        hasChevron: true,
+        children: ['NAAC', 'NAAC SSR', 'DVV', 'AQAR Reports', 'NBA', 'NIRF'],
+      },
     ],
   },
   {
@@ -42,6 +47,7 @@ export const NAV_ITEMS = [
       { label: 'Management' },
       { label: 'MCA' },
       { label: 'Outcome-Based Education' },
+      { label: 'Faculty' },
     ],
   },
   {
@@ -54,26 +60,11 @@ export const NAV_ITEMS = [
       { label: 'Fee Structure' },
       { label: 'Scholarship' },
       { label: 'FAQs' },
-    ],
-  },
-  {
-    id: 'examinations',
-    label: 'Examinations',
-    subItems: [
       {
-        label: 'Autonomous Section',
+        label: 'Examinations',
+        hasChevron: true,
         children: ['COE', 'Academic Calendar', 'Examination Rules'],
       },
-    ],
-  },
-  {
-    id: 'placements',
-    label: 'Placements',
-    subItems: [
-      { label: 'Training & Placement Cell' },
-      { label: 'Internship / Placements' },
-      { label: 'Recruiters / Industry Tie-Ups' },
-      { label: 'Skill Development Initiatives' },
     ],
   },
   {
@@ -90,36 +81,13 @@ export const NAV_ITEMS = [
     ],
   },
   {
-    id: 'facilities',
-    label: 'Facilities',
+    id: 'placements',
+    label: 'Placements',
     subItems: [
-      { label: 'Library' },
-      { label: 'Hostels' },
-      { label: 'Transport' },
-      { label: 'Sports & Gym' },
-      { label: 'Wi-Fi / Internet' },
-      { label: 'Cafeteria' },
-    ],
-  },
-  {
-    id: 'accreditation',
-    label: 'Accreditation',
-    subItems: [
-      { label: 'NAAC', hasChevron: true, children: ['NAAC SSR', 'DVV', 'AQAR Reports'] },
-      { label: 'NBA' },
-      { label: 'NIRF' },
-    ],
-  },
-  {
-    id: 'campus-life',
-    label: 'Campus Life',
-    alignRight: true,
-    subItems: [
-      { label: 'Student Activities' },
-      { label: 'Project Expo' },
-      { label: 'Clubs & Societies' },
-      { label: 'NCC / NSS' },
-      { label: 'Sports & Events' },
+      { label: 'Training & Placement Cell' },
+      { label: 'Internship / Placements' },
+      { label: 'Recruiters / Industry Tie-Ups' },
+      { label: 'Skill Development Initiatives' },
     ],
   },
   {
@@ -248,24 +216,6 @@ export const SPOTLIGHT_ITEMS = [
     meta: 'Tuesday, 22 December, 11:00am',
     image: '/images/spotlight-4.jpg',
     imageAlt: 'Placement seminar and speaker presentation in university auditorium',
-  },
-  {
-    id: 'vlsi-robotics-challenge',
-    title: 'VLSI, Embedded Systems & Autonomous Robotics Challenge',
-    description:
-      'Departmental design sprint inviting ECE, EEE, and Mechanical teams to build sensor-driven microcontrollers, FPGA prototypes, and autonomous line-following rovers.',
-    meta: 'Monday, 28 December, 10:00am',
-    image: '/images/spotlight-5.jpg',
-    imageAlt: 'Electronics workbench with oscilloscope and robotics prototype',
-  },
-  {
-    id: 'sankalp-cultural-fest',
-    title: 'Sankalp 2026: Annual Techno-Cultural Festival at Paritala',
-    description:
-      'Two-day campus celebration uniting coding marathons, paper presentations, music, dance, and student club showcases across the green lawns of Amrita Sai.',
-    meta: 'Friday, 8 January, 4:30pm',
-    image: '/images/spotlight-6.jpg',
-    imageAlt: 'Outdoor university cultural and technical festival stage at dusk',
   },
 ];
 

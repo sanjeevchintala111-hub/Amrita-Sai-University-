@@ -10,7 +10,7 @@ import {
   Network,
   Phone,
   ScrollText,
-} from 'lucide-react';
+} from '../components/ColorIcons';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
