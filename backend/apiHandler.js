@@ -1,6 +1,42 @@
 import { ensureSchema, getSql, isDatabaseConfigured } from './db.js';
+import {
+  localClearAllCms,
+  localDeleteMedia,
+  localGetCms,
+  localGetMedia,
+  localListMedia,
+  localListSubmissions,
+  localSaveCms,
+  localSaveMedia,
+  localSaveSubmission,
+} from './localStore.js';
 
-const MAX_BODY_BYTES = 25 * 1024 * 1024; // 25MB limit for PDFs and photos
+const MAX_BODY_BYTES = 75 * 1024 * 1024; // 75MB limit for PDFs, photos, and videos
+const IS_VERCEL = Boolean(process.env.VERCEL);
+
+let neonOfflineUntil = 0;
+
+async function resolveStorageMode() {
+  if (!isDatabaseConfigured()) {
+    return IS_VERCEL ? 'none' : 'local';
+  }
+  if (Date.now() < neonOfflineUntil && !IS_VERCEL) {
+    return 'local';
+  }
+  try {
+    await ensureSchema();
+    const sql = getSql();
+    await sql`SELECT 1`;
+    neonOfflineUntil = 0;
+    return 'neon';
+  } catch (err) {
+    if (!IS_VERCEL) {
+      neonOfflineUntil = Date.now() + 60_000;
+      return 'local';
+    }
+    throw err;
+  }
+}
 
 export function handleCorsPreflight(req, res) {
   const corsOrigin = (process.env.CORS_ORIGIN || '*').trim();
@@ -32,7 +68,6 @@ function sendJson(res, status, data) {
 }
 
 function readJsonBody(req) {
-  // Vercel's Node.js runtime may pre-parse req.body before invoking the handler.
   if (req.body !== undefined && req.body !== null) {
     if (typeof req.body === 'string') {
       return Promise.resolve(req.body ? JSON.parse(req.body) : {});
@@ -75,34 +110,46 @@ export async function handleApiRequest(req, res) {
 
   try {
     if (pathname === '/api/health' && method === 'GET') {
-      if (!isDatabaseConfigured()) {
+      const mode = await resolveStorageMode();
+      if (mode === 'none') {
         sendJson(res, 200, {
           ok: true,
           connected: false,
-          reason: 'DATABASE_URL not set in backend/.env',
+          reason: 'DATABASE_URL not set',
         });
         return true;
       }
-      const sql = getSql();
-      await ensureSchema();
-      await sql`SELECT 1`;
-      sendJson(res, 200, { ok: true, connected: true });
+      sendJson(res, 200, { ok: true, connected: true, storage: mode });
       return true;
     }
 
     if (pathname === '/api/cms') {
-      if (!isDatabaseConfigured()) {
-        sendJson(res, 200, {
-          connected: false,
-          textOverrides: {},
-          imageOverrides: {},
-        });
+      const mode = await resolveStorageMode();
+      if (mode === 'none') {
+        sendJson(res, 200, { connected: false, textOverrides: {}, imageOverrides: {} });
         return true;
       }
 
-      await ensureSchema();
-      const sql = getSql();
+      if (mode === 'local') {
+        if (method === 'GET') {
+          const data = await localGetCms();
+          sendJson(res, 200, { connected: true, storage: 'local', ...data });
+          return true;
+        }
+        if (method === 'PUT') {
+          const body = await readJsonBody(req);
+          await localSaveCms(body?.textOverrides, body?.imageOverrides);
+          sendJson(res, 200, { ok: true, connected: true, storage: 'local' });
+          return true;
+        }
+        if (method === 'DELETE') {
+          await localClearAllCms();
+          sendJson(res, 200, { ok: true, connected: true, storage: 'local' });
+          return true;
+        }
+      }
 
+      const sql = getSql();
       if (method === 'GET') {
         const rows = await sql`
           SELECT text_overrides, image_overrides, updated_at
@@ -113,6 +160,7 @@ export async function handleApiRequest(req, res) {
         const row = rows[0];
         sendJson(res, 200, {
           connected: true,
+          storage: 'neon',
           textOverrides: row?.text_overrides || {},
           imageOverrides: row?.image_overrides || {},
           updatedAt: row?.updated_at || null,
@@ -133,27 +181,81 @@ export async function handleApiRequest(req, res) {
             image_overrides = EXCLUDED.image_overrides,
             updated_at = NOW()
         `;
-        sendJson(res, 200, { ok: true, connected: true });
+        sendJson(res, 200, { ok: true, connected: true, storage: 'neon' });
         return true;
       }
 
       if (method === 'DELETE') {
         await sql`DELETE FROM cms_state WHERE id = 'published'`;
         await sql`DELETE FROM cms_media`;
-        sendJson(res, 200, { ok: true, connected: true });
+        sendJson(res, 200, { ok: true, connected: true, storage: 'neon' });
         return true;
       }
     }
 
     if (pathname === '/api/media') {
-      if (!isDatabaseConfigured()) {
+      const mode = await resolveStorageMode();
+      if (mode === 'none') {
         sendJson(res, 200, { connected: false, found: false });
         return true;
       }
 
-      await ensureSchema();
-      const sql = getSql();
+      if (mode === 'local') {
+        if (method === 'GET') {
+          const key = url.searchParams.get('key');
+          if (!key) {
+            const items = await localListMedia();
+            sendJson(res, 200, { connected: true, storage: 'local', items });
+            return true;
+          }
+          const row = await localGetMedia(key);
+          if (!row) {
+            sendJson(res, 200, { connected: true, storage: 'local', found: false });
+            return true;
+          }
+          sendJson(res, 200, {
+            connected: true,
+            storage: 'local',
+            found: true,
+            key: row.key,
+            kind: row.kind,
+            name: row.name,
+            type: row.type,
+            size: row.size,
+            dataUrl: row.dataUrl,
+          });
+          return true;
+        }
 
+        if (method === 'PUT') {
+          const body = await readJsonBody(req);
+          const key = body?.key;
+          const dataUrl = body?.dataUrl;
+          if (!key || !dataUrl) {
+            sendJson(res, 400, { error: 'Missing key or dataUrl' });
+            return true;
+          }
+          await localSaveMedia({
+            key,
+            kind: body?.kind,
+            name: body?.name,
+            type: body?.type,
+            size: body?.size,
+            dataUrl,
+          });
+          sendJson(res, 200, { ok: true, connected: true, storage: 'local' });
+          return true;
+        }
+
+        if (method === 'DELETE') {
+          const key = url.searchParams.get('key');
+          if (key) await localDeleteMedia(key);
+          sendJson(res, 200, { ok: true, connected: true, storage: 'local' });
+          return true;
+        }
+      }
+
+      const sql = getSql();
       if (method === 'GET') {
         const key = url.searchParams.get('key');
         if (!key) {
@@ -162,7 +264,7 @@ export async function handleApiRequest(req, res) {
             FROM cms_media
             ORDER BY updated_at DESC
           `;
-          sendJson(res, 200, { connected: true, items: rows });
+          sendJson(res, 200, { connected: true, storage: 'neon', items: rows });
           return true;
         }
         const rows = await sql`
@@ -173,11 +275,12 @@ export async function handleApiRequest(req, res) {
         `;
         const row = rows[0];
         if (!row) {
-          sendJson(res, 200, { connected: true, found: false });
+          sendJson(res, 200, { connected: true, storage: 'neon', found: false });
           return true;
         }
         sendJson(res, 200, {
           connected: true,
+          storage: 'neon',
           found: true,
           key: row.slot_key,
           kind: row.kind,
@@ -217,7 +320,7 @@ export async function handleApiRequest(req, res) {
             data_url = EXCLUDED.data_url,
             updated_at = NOW()
         `;
-        sendJson(res, 200, { ok: true, connected: true });
+        sendJson(res, 200, { ok: true, connected: true, storage: 'neon' });
         return true;
       }
 
@@ -226,13 +329,14 @@ export async function handleApiRequest(req, res) {
         if (key) {
           await sql`DELETE FROM cms_media WHERE slot_key = ${key}`;
         }
-        sendJson(res, 200, { ok: true, connected: true });
+        sendJson(res, 200, { ok: true, connected: true, storage: 'neon' });
         return true;
       }
     }
 
     if (pathname === '/api/submissions') {
-      if (!isDatabaseConfigured()) {
+      const mode = await resolveStorageMode();
+      if (mode === 'none') {
         if (method === 'POST') {
           sendJson(res, 200, { ok: true, connected: false, storedLocallyOnly: true });
           return true;
@@ -241,9 +345,30 @@ export async function handleApiRequest(req, res) {
         return true;
       }
 
-      await ensureSchema();
-      const sql = getSql();
+      if (mode === 'local') {
+        if (method === 'GET') {
+          const submissions = await localListSubmissions();
+          sendJson(res, 200, { connected: true, storage: 'local', submissions });
+          return true;
+        }
+        if (method === 'POST') {
+          const body = await readJsonBody(req);
+          const entry = await localSaveSubmission(
+            String(body?.formType || 'general'),
+            body?.payload || {}
+          );
+          sendJson(res, 201, {
+            ok: true,
+            connected: true,
+            storage: 'local',
+            id: entry.id,
+            createdAt: entry.created_at,
+          });
+          return true;
+        }
+      }
 
+      const sql = getSql();
       if (method === 'GET') {
         const rows = await sql`
           SELECT id, form_type, payload, created_at
@@ -251,7 +376,7 @@ export async function handleApiRequest(req, res) {
           ORDER BY created_at DESC
           LIMIT 100
         `;
-        sendJson(res, 200, { connected: true, submissions: rows });
+        sendJson(res, 200, { connected: true, storage: 'neon', submissions: rows });
         return true;
       }
 
@@ -267,6 +392,7 @@ export async function handleApiRequest(req, res) {
         sendJson(res, 201, {
           ok: true,
           connected: true,
+          storage: 'neon',
           id: rows[0]?.id,
           createdAt: rows[0]?.created_at,
         });
@@ -277,7 +403,7 @@ export async function handleApiRequest(req, res) {
     sendJson(res, 404, { error: 'API route not found' });
     return true;
   } catch (err) {
-    console.error('[NeonDB API Error]', err);
+    console.error('[Database API Error]', err);
     sendJson(res, 500, {
       ok: false,
       connected: false,

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowRight, Calendar, Film, MapPin, Pause, Play, RotateCcw, Upload, X } from 'lucide-react';
 import { SPOTLIGHT_ITEMS } from '../data/siteData';
-import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
+import { deleteMediaItem, extractMediaSrc, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
 import AdminHomeImage from './AdminHomeImage';
 import { TW } from '../utils/tw';
@@ -22,11 +22,10 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
     let objectUrl = '';
     getMediaItem(storageKey).then((stored) => {
       if (!active || !stored) return;
-      if (stored instanceof Blob) {
-        objectUrl = URL.createObjectURL(stored);
-        setCustomVideoUrl(objectUrl);
-      } else if (typeof stored === 'string') {
-        setCustomVideoUrl(stored);
+      const { src, isObjectUrl } = extractMediaSrc(stored);
+      if (src) {
+        if (isObjectUrl) objectUrl = src;
+        setCustomVideoUrl(src);
       }
     });
     return () => {
@@ -35,14 +34,14 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
     };
   }, [storageKey]);
 
-  const handleVideoFile = (file) => {
+  const handleVideoFile = async (file) => {
     if (!file || !file.type.startsWith('video/')) return;
     if (customVideoUrl && customVideoUrl.startsWith('blob:')) {
       URL.revokeObjectURL(customVideoUrl);
     }
     const url = URL.createObjectURL(file);
     setCustomVideoUrl(url);
-    saveMediaItem(storageKey, file);
+    await saveMediaItem(storageKey, file);
   };
 
   const handleVideoReset = (e) => {

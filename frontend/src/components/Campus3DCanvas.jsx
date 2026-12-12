@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Compass, RotateCcw, Upload, Video, ZoomIn, ZoomOut } from 'lucide-react';
-import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
+import { deleteMediaItem, extractMediaSrc, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
 
 const CAMPUS_3D_VIDEO_KEY = 'asist_campus_3d_video_v1';
@@ -172,17 +172,17 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [autoSpin, setAutoSpin] = useState(true);
   const [custom3dVideoUrl, setCustom3dVideoUrl] = useState('');
+  const [videoSyncStatus, setVideoSyncStatus] = useState('');
 
   useEffect(() => {
     let active = true;
     let objectUrl = '';
     getMediaItem(CAMPUS_3D_VIDEO_KEY).then((stored) => {
       if (!active || !stored) return;
-      if (stored instanceof Blob) {
-        objectUrl = URL.createObjectURL(stored);
-        setCustom3dVideoUrl(objectUrl);
-      } else if (typeof stored === 'string') {
-        setCustom3dVideoUrl(stored);
+      const { src, isObjectUrl } = extractMediaSrc(stored);
+      if (src) {
+        if (isObjectUrl) objectUrl = src;
+        setCustom3dVideoUrl(src);
       }
     });
     return () => {
@@ -191,14 +191,21 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
     };
   }, []);
 
-  const handle3dVideoUpload = (file) => {
+  const handle3dVideoUpload = async (file) => {
     if (!file || (!file.type.startsWith('video/') && !file.type.startsWith('image/'))) return;
     if (custom3dVideoUrl && custom3dVideoUrl.startsWith('blob:')) {
       URL.revokeObjectURL(custom3dVideoUrl);
     }
     const url = URL.createObjectURL(file);
     setCustom3dVideoUrl(url);
-    saveMediaItem(CAMPUS_3D_VIDEO_KEY, file);
+    setVideoSyncStatus('Saving video...');
+    const res = await saveMediaItem(CAMPUS_3D_VIDEO_KEY, file);
+    setVideoSyncStatus(
+      res?.connected
+        ? 'Saved to database!'
+        : 'Saved in browser (start backend to sync NeonDB)'
+    );
+    window.setTimeout(() => setVideoSyncStatus(''), 4000);
   };
 
   const handle3dVideoReset = () => {
@@ -631,26 +638,33 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
 
       {/* Top-right Admin 3D Video Replace / Reset Controls */}
       {isAdminEdit && (
-        <div className="image-slot absolute top-3.5 right-3.5 z-[25] inline-flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => videoInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/90 border border-white/70 text-white text-[11.5px] font-bold shadow-md hover:bg-[#cc0000]"
-          >
-            <Video size={13} />
-            <Upload size={12} />
-            <span>{custom3dVideoUrl ? 'Replace 3D Video' : 'Upload 3D Video'}</span>
-          </button>
-          {custom3dVideoUrl && (
+        <div className="image-slot absolute top-3.5 right-3.5 z-[25] flex flex-col items-end gap-1.5">
+          <div className="inline-flex items-center gap-1.5">
             <button
               type="button"
-              onClick={handle3dVideoReset}
-              title="Restore interactive 3D campus model"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-black/90 border border-white/70 text-white text-[11.5px] font-bold shadow-md hover:bg-[#df6500]"
+              onClick={() => videoInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/90 border border-white/70 text-white text-[11.5px] font-bold shadow-md hover:bg-[#cc0000]"
             >
-              <RotateCcw size={12} />
-              <span>Reset 3D</span>
+              <Video size={13} />
+              <Upload size={12} />
+              <span>{custom3dVideoUrl ? 'Replace 3D Video' : 'Upload 3D Video'}</span>
             </button>
+            {custom3dVideoUrl && (
+              <button
+                type="button"
+                onClick={handle3dVideoReset}
+                title="Restore interactive 3D campus model"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-black/90 border border-white/70 text-white text-[11.5px] font-bold shadow-md hover:bg-[#df6500]"
+              >
+                <RotateCcw size={12} />
+                <span>Reset 3D</span>
+              </button>
+            )}
+          </div>
+          {videoSyncStatus && (
+            <span className="px-2.5 py-1 bg-black/90 text-white text-[10.5px] font-semibold border border-white/40">
+              {videoSyncStatus}
+            </span>
           )}
         </div>
       )}
@@ -661,11 +675,10 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
           <button
             type="button"
             onClick={() => setAutoSpin((s) => !s)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-[11px] font-bold transition-colors ${
-              autoSpin
-                ? 'bg-[#cc0000] border-[#cc0000] text-white'
-                : 'bg-white/95 border-[#cccccc] text-black hover:bg-[#eeeeee]'
-            }`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-[11px] font-bold transition-colors ${autoSpin
+              ? 'bg-[#cc0000] border-[#cc0000] text-white'
+              : 'bg-white/95 border-[#cccccc] text-black hover:bg-[#eeeeee]'
+              }`}
             title="Toggle gentle 3D orbit"
           >
             <Compass size={12} />

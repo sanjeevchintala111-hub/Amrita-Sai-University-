@@ -4,6 +4,7 @@ backend/node_modules
 backend/.env
 backend/.env.local
 backend/.env.*.local
+backend/.local_data
 frontend/node_modules
 frontend/dist
 frontend/.env

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Upload } from 'lucide-react';
+import { deleteMediaItem, extractMediaSrc, getMediaItem, saveMediaItem } from '../utils/mediaStore';
+
+const CAMPUS_FILM_KEY = 'asist_campus_film_v1';
 
 const SAMPLE_SCENES = [
   {
@@ -44,15 +47,37 @@ export default function CampusVideoShowcase() {
   }, [isPlaying, uploadedVideoUrl]);
 
   useEffect(() => {
+    let active = true;
+    let objectUrl = '';
+    getMediaItem(CAMPUS_FILM_KEY).then((stored) => {
+      if (!active || !stored) return;
+      const { src, isObjectUrl } = extractMediaSrc(stored);
+      if (src) {
+        if (isObjectUrl) objectUrl = src;
+        setUploadedVideoUrl(src);
+      }
+    });
     return () => {
-      if (uploadedVideoUrl) URL.revokeObjectURL(uploadedVideoUrl);
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (uploadedVideoUrl && uploadedVideoUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(uploadedVideoUrl);
+      }
     };
   }, [uploadedVideoUrl]);
 
-  const handleVideoUpload = (file) => {
+  const handleVideoUpload = async (file) => {
     if (!file || !file.type.startsWith('video/')) return;
-    if (uploadedVideoUrl) URL.revokeObjectURL(uploadedVideoUrl);
+    if (uploadedVideoUrl && uploadedVideoUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(uploadedVideoUrl);
+    }
     setUploadedVideoUrl(URL.createObjectURL(file));
+    await saveMediaItem(CAMPUS_FILM_KEY, file);
   };
 
   const currentScene = SAMPLE_SCENES[sceneIdx];
@@ -94,8 +119,11 @@ export default function CampusVideoShowcase() {
                 type="button"
                 className={actionBtnClass}
                 onClick={() => {
-                  URL.revokeObjectURL(uploadedVideoUrl);
+                  if (uploadedVideoUrl && uploadedVideoUrl.startsWith('blob:')) {
+                    URL.revokeObjectURL(uploadedVideoUrl);
+                  }
                   setUploadedVideoUrl('');
+                  deleteMediaItem(CAMPUS_FILM_KEY);
                 }}
               >
                 <RotateCcw size={14} />

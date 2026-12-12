@@ -73,13 +73,55 @@ async function idbDelete(key) {
   }
 }
 
+/**
+ * Extracts a playable/displayable src string from any stored media item
+ * (File/Blob, dataUrl string, or { blob, dataUrl } object).
+ */
+export function extractMediaSrc(stored) {
+  if (!stored) return { src: '', isObjectUrl: false };
+  if (stored instanceof Blob) {
+    return { src: URL.createObjectURL(stored), isObjectUrl: true };
+  }
+  if (typeof stored === 'string') {
+    return { src: stored, isObjectUrl: false };
+  }
+  if (typeof stored === 'object') {
+    if (stored.blob instanceof Blob) {
+      return { src: URL.createObjectURL(stored.blob), isObjectUrl: true };
+    }
+    if (typeof stored.dataUrl === 'string' && stored.dataUrl) {
+      return { src: stored.dataUrl, isObjectUrl: false };
+    }
+  }
+  return { src: '', isObjectUrl: false };
+}
+
 export async function saveMediaItem(key, payload) {
   await idbPut(key, payload);
 
   try {
     let body = null;
     if (typeof payload === 'string') {
-      body = { key, kind: 'image', name: key, type: 'image/*', size: '', dataUrl: payload };
+      const kind = payload.startsWith('data:video/') ? 'video' : 'image';
+      body = { key, kind, name: key, type: kind === 'video' ? 'video/*' : 'image/*', size: '', dataUrl: payload };
+    } else if (payload instanceof Blob) {
+      const dataUrl = await blobToDataUrl(payload);
+      if (dataUrl) {
+        const mime = payload.type || 'application/octet-stream';
+        const kind = mime.startsWith('video/')
+          ? 'video'
+          : mime.startsWith('image/')
+            ? 'image'
+            : 'document';
+        body = {
+          key,
+          kind,
+          name: payload.name || key,
+          type: mime,
+          size: `${Math.max(1, Math.round(payload.size / 1024))} KB`,
+          dataUrl,
+        };
+      }
     } else if (payload && typeof payload === 'object') {
       const dataUrl =
         typeof payload.dataUrl === 'string'
@@ -88,11 +130,19 @@ export async function saveMediaItem(key, payload) {
             ? await blobToDataUrl(payload.blob)
             : '';
       if (dataUrl) {
+        const mime = payload.type || payload.blob?.type || 'application/pdf';
+        const kind =
+          payload.kind ||
+          (mime.startsWith('video/')
+            ? 'video'
+            : mime.startsWith('image/')
+              ? 'image'
+              : 'document');
         body = {
           key,
-          kind: 'document',
+          kind,
           name: payload.name || key,
-          type: payload.type || 'application/pdf',
+          type: mime,
           size: payload.size || '',
           dataUrl,
         };
@@ -100,17 +150,22 @@ export async function saveMediaItem(key, payload) {
     }
 
     if (body) {
-      await fetch(apiUrl('/api/media'), {
+      const res = await fetch(apiUrl('/api/media'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
+      if (res.ok) {
+        const json = await res.json();
+        return { ok: true, connected: Boolean(json?.connected) };
+      }
+      return { ok: true, connected: false, error: `HTTP ${res.status}` };
     }
-  } catch {
-    // Offline or NeonDB not configured yet; local IndexedDB copy still works.
+  } catch (err) {
+    return { ok: true, connected: false, error: err?.message || 'Network error' };
   }
 
-  return true;
+  return { ok: true, connected: false };
 }
 
 export async function getMediaItem(key) {
@@ -123,17 +178,15 @@ export async function getMediaItem(key) {
           await idbPut(key, json.dataUrl);
           return json.dataUrl;
         }
-        const docPayload = {
+        const mediaPayload = {
           name: json.name,
           size: json.size,
           type: json.type,
+          kind: json.kind,
           dataUrl: json.dataUrl,
         };
-        await idbPut(key, docPayload);
-        return docPayload;
-      }
-      if (json?.connected && !json?.found) {
-        return null;
+        await idbPut(key, mediaPayload);
+        return mediaPayload;
       }
     }
   } catch {
