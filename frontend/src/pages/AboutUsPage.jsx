@@ -58,9 +58,9 @@ export default function AboutUsPage({ page, onBackHome }) {
   const heroImage = ABOUT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
 
   const outcomeCardClass =
-    'h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(8,27,41,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(8,27,41,0.09)] [&_h3]:mt-1 [&_h3]:mb-0 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:leading-[1.3] [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.8px] [&_p]:leading-[1.62] [&_p]:text-ink-700';
+    'h-full border-t-2 border-t-sage-700 pt-4 pb-2 flex flex-col gap-2 [&_h3]:mt-1 [&_h3]:mb-0 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:leading-[1.3] [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.8px] [&_p]:leading-[1.62] [&_p]:text-ink-700';
   const outcomeCodeClass =
-    'inline-block px-2.5 py-1 rounded-none bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase';
+    'inline-block py-0.5 text-[#df6500] text-[11px] font-extrabold tracking-[0.06em] uppercase';
 
   return (
     <div className={TW.innerPage}>
@@ -154,7 +154,7 @@ export default function AboutUsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-2xl p-7 shadow-[0_10px_28px_rgba(43,56,45,0.05)]">
+                  <div className="border-l-2 border-l-[#df6500] pl-6 py-2">
                     <span className={TW.pill}>
                       <Eye size={13} />
                       <span>Our Vision</span>
@@ -173,7 +173,7 @@ export default function AboutUsPage({ page, onBackHome }) {
             <div className={TW.container}>
               <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-9 items-center max-[900px]:grid-cols-1">
                 <Reveal variant="left">
-                  <div className="bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-2xl p-7 shadow-[0_10px_28px_rgba(43,56,45,0.05)]">
+                  <div className="border-l-2 border-l-[#cc0000] pl-6 py-2">
                     <span className={TW.pill}>
                       <Target size={13} />
                       <span>Our Mission</span>
@@ -255,8 +255,8 @@ export default function AboutUsPage({ page, onBackHome }) {
               <div className="grid grid-cols-3 gap-[34px] max-[900px]:grid-cols-1">
                 {ABOUT_DATA.leadership.promoters.map((person, idx) => (
                   <Reveal key={person.id} variant={idx % 2 === 0 ? 'left' : 'right'} delay={idx * 70}>
-                    <article className="bg-white border border-sage-100 rounded-2xl p-[18px] shadow-[0_10px_26px_rgba(43,56,45,0.05)] transition-all duration-200 hover:-translate-y-[3px] hover:border-sage-300 hover:shadow-[0_16px_34px_rgba(43,56,45,0.09)]">
-                      <div className="mb-3.5">
+                    <article className="transition-transform duration-200 hover:-translate-y-[3px]">
+                      <div className="photo-frame-3d mb-3.5">
                         <ImageSlot
                           slotId={`promoter-${person.id}`}
                           label={`Promoter portrait — ${person.name}`}
@@ -264,7 +264,7 @@ export default function AboutUsPage({ page, onBackHome }) {
                           minHeight={200}
                         />
                       </div>
-                      <div className="pt-1 px-1 pb-0.5">
+                      <div className="pt-1">
                         <h3 className={TW.cardTitle}>{person.name}</h3>
                         <p className={TW.cardMeta}>{person.role}</p>
                       </div>
@@ -318,17 +318,17 @@ export default function AboutUsPage({ page, onBackHome }) {
               <div className="max-w-[720px] mx-auto flex flex-col gap-[42px]">
                 {ABOUT_DATA.campus.gallery.map((photo, idx) => (
                   <Reveal key={photo.title} variant={idx % 2 === 0 ? 'left' : 'right'} delay={60}>
-                    <article className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-[0_12px_30px_rgba(15,23,42,0.06)]">
-                      <div className="w-full aspect-[16/10] overflow-hidden">
+                    <article>
+                      <div className="photo-frame-3d w-full aspect-[16/10] overflow-hidden">
                         <img
                           src={photo.image}
                           alt={photo.title}
                           className="w-full h-full object-cover block"
                         />
                       </div>
-                      <div className="px-6 pt-5 pb-6">
+                      <div className="pt-4">
                         <span className={outcomeCodeClass}>0{idx + 1} / 05</span>
-                        <h3 className="mt-2.5 mb-1.5 text-[19px] font-bold text-slate-900">
+                        <h3 className="mt-2 mb-1.5 text-[19px] font-bold text-slate-900">
                           {photo.title}
                         </h3>
                         <p className="m-0 text-[14px] leading-[1.65] text-slate-600">

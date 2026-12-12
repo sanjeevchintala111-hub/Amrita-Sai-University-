@@ -79,7 +79,7 @@ export default function CampusVideoShowcase() {
             autoPlay
             className="w-full max-h-[540px] block bg-black"
           />
-          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#0f172a] border-t border-slate-700/60">
+          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-black border-t border-[#cc0000]">
             <span className="text-sage-100 text-[12.5px] font-bold">Custom Campus Video</span>
             <div className="flex items-center gap-3">
               <button
@@ -135,11 +135,11 @@ export default function CampusVideoShowcase() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-[#0f172a] border-t border-slate-700/60">
+          <div className="flex items-center justify-between flex-wrap gap-3 px-[18px] py-3 bg-black border-t border-[#cc0000]">
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-none border border-[#d97706] bg-[#d97706] text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-[#b45309] hover:border-[#b45309]"
+                className="inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-none border border-[#df6500] bg-[#df6500] text-white text-[12.5px] font-bold transition-colors duration-150 hover:bg-[#cc0000] hover:border-[#cc0000]"
                 onClick={() => setIsPlaying((prev) => !prev)}
                 aria-label={isPlaying ? 'Pause video preview' : 'Play video preview'}
               >

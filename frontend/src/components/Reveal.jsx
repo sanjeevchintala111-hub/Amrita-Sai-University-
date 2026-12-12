@@ -1,14 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Scroll-triggered reveal wrapper using IntersectionObserver.
+ * Scroll-triggered 3D perspective reveal wrapper using IntersectionObserver.
  * Variants: 'up' | 'left' | 'right' | 'zoom'
  */
 const HIDDEN_VARIANTS = {
-  up: 'opacity-0 translate-y-[34px]',
-  left: 'opacity-0 -translate-x-[46px]',
-  right: 'opacity-0 translate-x-[46px]',
-  zoom: 'opacity-0 scale-95 translate-y-5',
+  up: {
+    opacity: 0,
+    transform: 'perspective(1100px) translate3d(0, 32px, -34px) rotateX(8deg)',
+  },
+  left: {
+    opacity: 0,
+    transform: 'perspective(1100px) translate3d(-40px, 8px, -28px) rotateY(8deg)',
+  },
+  right: {
+    opacity: 0,
+    transform: 'perspective(1100px) translate3d(40px, 8px, -28px) rotateY(-8deg)',
+  },
+  zoom: {
+    opacity: 0,
+    transform: 'perspective(1100px) translate3d(0, 18px, -55px) scale(0.95) rotateX(5deg)',
+  },
 };
 
 export default function Reveal({
@@ -38,22 +50,30 @@ export default function Reveal({
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const stateClasses = visible
-    ? 'opacity-100 translate-x-0 translate-y-0 scale-100'
-    : HIDDEN_VARIANTS[variant] || HIDDEN_VARIANTS.up;
+  const hiddenStyle = HIDDEN_VARIANTS[variant] || HIDDEN_VARIANTS.up;
+  const activeStyle = visible
+    ? {
+        opacity: 1,
+        transform: 'perspective(1100px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg)',
+      }
+    : hiddenStyle;
 
   return (
     <div
       ref={ref}
-      className={`transition-[opacity,transform] duration-[720ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] motion-reduce:!opacity-100 motion-reduce:!transform-none motion-reduce:!transition-none ${stateClasses} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-[opacity,transform] duration-[780ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] motion-reduce:!opacity-100 motion-reduce:!transform-none motion-reduce:!transition-none ${className}`}
+      style={{
+        ...activeStyle,
+        transitionDelay: `${delay}ms`,
+        transformStyle: 'preserve-3d',
+      }}
     >
       {children}
     </div>

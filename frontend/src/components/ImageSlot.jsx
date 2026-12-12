@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ImagePlus, Trash2, Upload } from 'lucide-react';
+import { Crop, ImagePlus, Trash2, Upload } from 'lucide-react';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
+import ImageCropModal from './ImageCropModal';
 
 const STORAGE_PREFIX = 'asist_image_slot_v1_';
 
@@ -26,6 +27,7 @@ export default function ImageSlot({
     }
   });
   const [errorMsg, setErrorMsg] = useState('');
+  const [cropSrc, setCropSrc] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -48,6 +50,19 @@ export default function ImageSlot({
     };
   }, [slotId]);
 
+  const saveCroppedResult = (result) => {
+    if (!result) return;
+    setPreviewSrc(result);
+    setErrorMsg('');
+    setCropSrc('');
+    saveMediaItem(`${STORAGE_PREFIX}${slotId}`, result);
+    try {
+      window.localStorage.setItem(`${STORAGE_PREFIX}${slotId}`, result);
+    } catch {
+      // Large images still persist cleanly via IndexedDB above.
+    }
+  };
+
   const handleFile = (file) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -59,14 +74,7 @@ export default function ImageSlot({
     reader.onload = () => {
       const result = typeof reader.result === 'string' ? reader.result : '';
       if (!result) return;
-      setPreviewSrc(result);
-      setErrorMsg('');
-      saveMediaItem(`${STORAGE_PREFIX}${slotId}`, result);
-      try {
-        window.localStorage.setItem(`${STORAGE_PREFIX}${slotId}`, result);
-      } catch {
-        // Large images still persist cleanly via IndexedDB above.
-      }
+      setCropSrc(result);
     };
     reader.readAsDataURL(file);
   };
@@ -125,6 +133,14 @@ export default function ImageSlot({
               <div className="inline-flex items-center gap-1.5">
                 <button
                   type="button"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-none border border-white/25 bg-[#df6500] text-white text-[11px] font-semibold"
+                  onClick={() => setCropSrc(displaySrc)}
+                >
+                  <Crop size={12} />
+                  <span>Crop / Fit</span>
+                </button>
+                <button
+                  type="button"
                   className="inline-flex items-center gap-1 px-2 py-1 rounded-none border border-white/25 bg-white/14 text-white text-[11px] font-semibold"
                   onClick={() => inputRef.current?.click()}
                 >
@@ -176,6 +192,14 @@ export default function ImageSlot({
           </span>
         </div>
       )}
+      <ImageCropModal
+        open={Boolean(cropSrc)}
+        src={cropSrc}
+        title={`Crop & Fit — ${label}`}
+        defaultAspect={aspectRatio}
+        onApply={saveCroppedResult}
+        onCancel={() => setCropSrc('')}
+      />
     </div>
   );
 }

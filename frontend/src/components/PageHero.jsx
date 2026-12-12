@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { RotateCcw, Upload } from 'lucide-react';
+import { Crop, RotateCcw, Upload } from 'lucide-react';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
+import HeroBackdrop3D from './HeroBackdrop3D';
+import ImageCropModal from './ImageCropModal';
 import { TW } from '../utils/tw';
 
 const HERO_IMG_PREFIX = 'asist_page_hero_v1_';
@@ -22,6 +24,8 @@ export default function PageHero({
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const [customHeroSrc, setCustomHeroSrc] = useState('');
+  const [cropHeroSrc, setCropHeroSrc] = useState('');
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
 
   useEffect(() => {
     let active = true;
@@ -36,14 +40,20 @@ export default function PageHero({
     };
   }, [heroKey]);
 
+  const applyCroppedHero = (result) => {
+    if (!result) return;
+    setCustomHeroSrc(result);
+    setCropHeroSrc('');
+    saveMediaItem(heroKey, result);
+  };
+
   const handleHeroFile = (file) => {
     if (!file || !file.type.startsWith('image/')) return;
     const reader = new FileReader();
     reader.onload = () => {
       const result = typeof reader.result === 'string' ? reader.result : '';
       if (!result) return;
-      setCustomHeroSrc(result);
-      saveMediaItem(heroKey, result);
+      setCropHeroSrc(result);
     };
     reader.readAsDataURL(file);
   };
@@ -56,16 +66,33 @@ export default function PageHero({
 
   const displayHeroImage = customHeroSrc || heroImage;
 
+  const handleMouseMove = (e) => {
+    if (isAdminEdit) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: Number((-ny * 4).toFixed(2)),
+      ry: Number((nx * 5).toFixed(2)),
+      tx: Number((nx * -10).toFixed(1)),
+      ty: Number((ny * -6).toFixed(1)),
+    });
+  };
+
   return (
     <>
       <section
-        className={`relative text-white overflow-hidden border-b border-sage-300 ${
+        className={`relative text-white overflow-hidden border-b-2 border-[#df6500] ${
           displayHeroImage
-            ? 'bg-sage-900 py-[46px]'
-            : 'bg-sage-700 py-[46px]'
+            ? 'bg-black py-[54px]'
+            : 'bg-[#cc0000] py-[54px]'
         }`}
         aria-label={title}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setTilt({ rx: 0, ry: 0, tx: 0, ty: 0 })}
       >
+        {!isAdminEdit && <HeroBackdrop3D className="opacity-55" />}
         {isAdminEdit && (
           <input
             ref={inputRef}
@@ -82,11 +109,16 @@ export default function PageHero({
             <img
               src={displayHeroImage}
               alt={title}
-              className="absolute inset-0 w-full h-full object-cover block"
-              style={{ objectPosition: heroPosition }}
+              className="absolute inset-0 w-full h-full object-cover block transition-transform duration-300 ease-out"
+              style={{
+                objectPosition: heroPosition,
+                transform: isAdminEdit
+                  ? undefined
+                  : `scale(1.04) translate3d(${tilt.tx}px, ${tilt.ty}px, 0)`,
+              }}
             />
             <div
-              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.28)_50%,rgba(0,0,0,0.38)_100%)]"
+              className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0.34)_0%,rgba(0,0,0,0.42)_50%,rgba(0,0,0,0.65)_100%)]"
               aria-hidden="true"
             />
           </>
@@ -97,13 +129,23 @@ export default function PageHero({
           />
         )}
 
-        <div className={`${TW.container} relative z-[2]`}>
+        <div className={`${TW.container} relative z-[5]`}>
           {isAdminEdit && (
             <div className="mb-3 flex items-center justify-end flex-wrap gap-2.5">
               <div className="page-hero__admin-actions inline-flex items-center gap-1.5">
+                {displayHeroImage && (
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-white/60 bg-[#df6500] text-white text-[12px] font-bold hover:bg-[#cc0000]"
+                    onClick={() => setCropHeroSrc(displayHeroImage)}
+                  >
+                    <Crop size={13} />
+                    <span>Crop / Fit</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-sage-300 bg-sage-50 text-ink-900 text-[12px] font-bold hover:bg-white"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-sage-300 bg-sage-50 text-black text-[12px] font-bold hover:bg-white"
                   onClick={() => inputRef.current?.click()}
                 >
                   <Upload size={13} />
@@ -123,17 +165,27 @@ export default function PageHero({
             </div>
           )}
 
-          <div className="text-center max-w-[820px] mx-auto">
+          <div
+            className="text-center max-w-[820px] mx-auto transition-transform duration-250 ease-out"
+            style={
+              isAdminEdit
+                ? undefined
+                : {
+                    transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(18px)`,
+                    transformStyle: 'preserve-3d',
+                  }
+            }
+          >
             {eyebrow && (
-              <p className="m-0 mb-2.5 text-[11px] font-bold tracking-[0.16em] uppercase text-sage-100">
+              <p className="m-0 mb-2.5 text-[11px] font-bold tracking-[0.16em] uppercase text-sage-100 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
                 {eyebrow}
               </p>
             )}
-            <h1 className="m-0 font-lato text-[clamp(26px,3vw,38px)] font-bold leading-[1.2] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+            <h1 className="m-0 font-serif text-[clamp(28px,3.2vw,42px)] font-bold leading-[1.18] text-white [text-shadow:0_4px_18px_rgba(0,0,0,0.45)]">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-3 mx-auto mb-0 text-[15px] leading-[1.55] text-white/95 max-w-[660px] [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
+              <p className="mt-3 mx-auto mb-0 text-[15px] leading-[1.58] text-white/95 max-w-[660px] [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
                 {subtitle}
               </p>
             )}
@@ -166,6 +218,14 @@ export default function PageHero({
           </div>
         </div>
       )}
+      <ImageCropModal
+        open={Boolean(cropHeroSrc)}
+        src={cropHeroSrc}
+        title={`Crop & Fit — ${title}`}
+        defaultAspect="21 / 9"
+        onApply={applyCroppedHero}
+        onCancel={() => setCropHeroSrc('')}
+      />
     </>
   );
 }

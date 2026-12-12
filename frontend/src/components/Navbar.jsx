@@ -90,7 +90,7 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
 
                 {hasDropdown && isMenuOpen && (
                   <div
-                    className={`absolute top-full z-50 bg-white border-2 border-sage-300 rounded-xl shadow-[0_14px_34px_rgba(43,56,45,0.14)] max-[900px]:static max-[900px]:block max-[900px]:min-w-0 max-[900px]:shadow-none max-[900px]:border-0 max-[900px]:rounded-none max-[900px]:bg-cream-100 max-[900px]:pt-1 max-[900px]:pb-2 max-[900px]:pl-5 ${
+                    className={`absolute top-full z-50 bg-white border border-sage-300 border-t-2 border-t-[#df6500] rounded-none shadow-[0_20px_44px_rgba(0,0,0,0.18)] max-[900px]:static max-[900px]:block max-[900px]:min-w-0 max-[900px]:shadow-none max-[900px]:border-0 max-[900px]:rounded-none max-[900px]:bg-[#eeeeee] max-[900px]:pt-1 max-[900px]:pb-2 max-[900px]:pl-5 ${
                       item.alignRight ? 'left-auto right-0' : 'left-0'
                     } ${
                       hasNestedColumn

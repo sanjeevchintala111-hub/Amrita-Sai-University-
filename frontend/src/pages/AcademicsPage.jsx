@@ -60,10 +60,10 @@ function AcademicOutcomesSection({
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-7 items-stretch max-[900px]:grid-cols-1">
+        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-9 items-start max-[900px]:grid-cols-1">
           <Reveal variant="left">
-            <div className="h-full flex flex-col justify-between gap-5 bg-white border border-sage-300 rounded-none p-[18px] shadow-[0_16px_38px_rgba(8,27,41,0.06)]">
-              <div className="w-full aspect-[16/10] min-h-[240px] rounded-xl overflow-hidden">
+            <div className="h-full flex flex-col justify-between gap-5">
+              <div className="photo-frame-3d w-full aspect-[16/10] min-h-[240px] overflow-hidden">
                 <img src={image} alt={imageAlt} className="w-full h-full object-cover block" />
               </div>
 
@@ -72,11 +72,11 @@ function AcademicOutcomesSection({
                   <span className="block text-[11px] font-extrabold tracking-[0.1em] uppercase text-slate-500">
                     Career Pathways
                   </span>
-                  <div className="flex flex-wrap gap-2 mt-4">
+                  <div className="flex flex-wrap gap-2 mt-3">
                     {careers.map((role) => (
                       <span
                         key={role}
-                        className="px-3 py-1.5 rounded-lg bg-sage-50 border border-sage-300 text-sage-700 text-[12.5px] font-semibold"
+                        className="px-2.5 py-1 bg-white text-sage-700 text-[12.5px] font-semibold"
                       >
                         {role}
                       </span>
@@ -102,12 +102,12 @@ function AcademicOutcomesSection({
           <div className={TW.grid2}>
             {outcomes.map((item, idx) => (
               <Reveal key={item.title} variant="right" delay={idx * 90}>
-                <article className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-2xl px-[22px] py-6 shadow-[0_10px_26px_rgba(8,27,41,0.05)] flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_16px_34px_rgba(8,27,41,0.09)]">
+                <article className="h-full border-t-2 border-t-sage-700 pt-4 pb-2 flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block px-2.5 py-1 rounded-none bg-sage-50 text-sage-700 text-[11px] font-extrabold tracking-[0.06em] uppercase">
+                    <span className="inline-block text-[#df6500] text-[11px] font-extrabold tracking-[0.06em] uppercase">
                       {item.code}
                     </span>
-                    <CheckCircle2 size={18} className="text-sage-700" />
+                    <CheckCircle2 size={16} className="text-sage-700" />
                   </div>
                   <h3 className="mt-1 mb-0 text-[17px] font-bold leading-[1.3] text-slate-900">
                     {item.title}
@@ -224,15 +224,15 @@ export default function AcademicsPage({ page, onBackHome }) {
   const heroImage = ACADEMICS_HERO_IMAGES[activeTab] || '/images/dept/dept-cse.jpg';
 
   const pathwayCardClass =
-    'flex items-center gap-4 bg-white border border-slate-200 rounded-none px-5 py-[18px] shadow-[0_6px_20px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sage-300 hover:shadow-[0_12px_26px_rgba(15,23,42,0.08)] [&_h3]:m-0 [&_h3]:text-[15.5px] [&_h3]:font-bold [&_h3]:text-slate-900 [&_p]:mt-1 [&_p]:mb-0 [&_p]:text-[12.5px] [&_p]:text-slate-500';
+    'flex items-center gap-4 border-t border-slate-200 pt-3.5 pb-1 transition-colors duration-200 hover:border-t-[#df6500] [&_h3]:m-0 [&_h3]:text-[15.5px] [&_h3]:font-bold [&_h3]:text-black [&_p]:mt-1 [&_p]:mb-0 [&_p]:text-[12.5px] [&_p]:text-black';
   const pathwayNumClass =
-    'w-10 h-10 rounded-none bg-sage-50 text-sage-700 text-[14px] font-extrabold flex items-center justify-center shrink-0';
+    'w-9 h-9 bg-sage-100 text-sage-700 text-[14px] font-extrabold flex items-center justify-center shrink-0';
   const featureTileClass =
-    'flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl p-3.5 shadow-[0_4px_12px_rgba(15,23,42,0.03)] [&_p]:m-0 [&_p]:text-[13px] [&_p]:font-semibold [&_p]:leading-[1.45] [&_p]:text-slate-800';
+    'flex items-start gap-2.5 border-t border-slate-200 pt-3 pb-1 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:font-semibold [&_p]:leading-[1.45] [&_p]:text-black';
   const featureIdxClass =
-    'w-6 h-6 rounded-none bg-sage-700 text-white text-[11.5px] font-bold inline-flex items-center justify-center shrink-0';
+    'w-6 h-6 bg-sage-700 text-white text-[11.5px] font-bold inline-flex items-center justify-center shrink-0';
   const infoStripClass =
-    'mt-[18px] bg-white border border-slate-200 border-l-4 border-l-sage-700 rounded-xl px-[18px] py-4 [&_h4]:m-0 [&_h4]:mb-2 [&_h4]:text-[14px] [&_h4]:font-bold [&_h4]:text-slate-900 [&_ul]:m-0 [&_ul]:pl-[18px] [&_ul]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-[5px] [&_ul]:text-[13.5px] [&_ul]:text-slate-600 [&_ul]:leading-[1.5]';
+    'mt-[18px] border-l-2 border-l-[#df6500] pl-4 py-1 [&_h4]:m-0 [&_h4]:mb-2 [&_h4]:text-[14px] [&_h4]:font-bold [&_h4]:text-black [&_ul]:m-0 [&_ul]:pl-[18px] [&_ul]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-[5px] [&_ul]:text-[13.5px] [&_ul]:text-black [&_ul]:leading-[1.5]';
 
   return (
     <div className={TW.innerPage}>
@@ -287,15 +287,15 @@ export default function AcademicsPage({ page, onBackHome }) {
                   </span>
                   <h2 className={TW.heading}>{cseSpec.title}</h2>
                   <p className={TW.lead}>{cseSpec.tabs.Overview}</p>
-                  <div className={`${TW.grid2} mt-[18px] gap-3`}>
-                    <div className="rounded-xl px-4 py-3.5 border border-sage-300 bg-sage-50 [&_p]:m-0 [&_p]:text-[13px] [&_p]:leading-[1.55] [&_p]:text-slate-700">
-                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.08em] text-sage-700 mb-1.5">
+                  <div className={`${TW.grid2} mt-[18px] gap-5`}>
+                    <div className="border-l-2 border-l-[#cc0000] pl-4 py-1 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-black">
+                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#cc0000] mb-1">
                         Vision
                       </span>
                       <p>{cseSpec.vision}</p>
                     </div>
-                    <div className="rounded-xl px-4 py-3.5 border border-sage-300 bg-sage-100 [&_p]:m-0 [&_p]:text-[13px] [&_p]:leading-[1.55] [&_p]:text-slate-700">
-                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.08em] text-ink-700 mb-1.5">
+                    <div className="border-l-2 border-l-[#df6500] pl-4 py-1 [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-black">
+                      <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#df6500] mb-1">
                         Mission
                       </span>
                       <p>{cseSpec.mission}</p>
@@ -311,7 +311,7 @@ export default function AcademicsPage({ page, onBackHome }) {
               <div className={TW.splitReverse}>
                 <Reveal
                   variant="left"
-                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-[0_10px_28px_rgba(15,23,42,0.05)]"
+                  className="py-2"
                 >
                   <div className="flex flex-col gap-3.5 pb-4 border-b border-slate-200">
                     <span className={TW.pill}>
@@ -502,8 +502,8 @@ export default function AcademicsPage({ page, onBackHome }) {
           <section className={dept.labs || dept.structure ? TW.bandWhite : TW.bandPearl}>
             <div className={TW.container}>
               <Reveal variant="up">
-                <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-7 items-center bg-white border border-slate-200 rounded-none p-6 shadow-[0_14px_36px_rgba(15,23,42,0.06)] max-[900px]:grid-cols-1">
-                  <div>
+                <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-8 items-center max-[900px]:grid-cols-1">
+                  <div className="photo-frame-3d">
                     <ImageSlot
                       slotId={`hod-${activeTab}`}
                       label={dept.hodSlot}
@@ -734,17 +734,19 @@ export default function AcademicsPage({ page, onBackHome }) {
               <div className={TW.grid3}>
                 {Object.entries(DEPARTMENT_PROFILES).map(([key, profile], idx) => (
                   <Reveal key={key} variant="up" delay={Math.min(idx * 60, 240)}>
-                    <article className="h-full bg-white border border-sage-300 rounded-none p-4 shadow-[0_8px_22px_rgba(43,56,45,0.05)] flex flex-col justify-between gap-3.5">
+                    <article className="h-full flex flex-col justify-between gap-3.5">
                       <div>
-                        <ImageSlot
-                          slotId={`faculty-hod-${key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                          label={profile.hodSlot || `${key} Faculty portrait`}
-                          aspectRatio="4 / 3"
-                          minHeight={180}
-                        />
+                        <div className="photo-frame-3d">
+                          <ImageSlot
+                            slotId={`faculty-hod-${key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                            label={profile.hodSlot || `${key} Faculty portrait`}
+                            aspectRatio="4 / 3"
+                            minHeight={180}
+                          />
+                        </div>
                         <div className="mt-3.5">
                           <span className={TW.examTag}>{key}</span>
-                          <h3 className="mt-2 mb-0.5 text-[16px] font-bold text-ink-900">
+                          <h3 className="mt-1.5 mb-0.5 text-[16px] font-bold text-ink-900">
                             {profile.hodName}
                           </h3>
                           <p className="m-0 text-[12.5px] font-semibold text-sage-700">
@@ -752,7 +754,7 @@ export default function AcademicsPage({ page, onBackHome }) {
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3 border-t border-sage-100 flex flex-col gap-1.5 text-[12px] text-slate-700">
+                      <div className="pt-2.5 border-t border-sage-200 flex flex-col gap-1.5 text-[12px] text-slate-700">
                         <span className="inline-flex items-center gap-1.5">
                           <Phone size={13} className="text-sage-700 shrink-0" />
                           <span>{profile.hodPhone}</span>

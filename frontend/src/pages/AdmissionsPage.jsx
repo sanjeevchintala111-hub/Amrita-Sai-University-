@@ -86,9 +86,9 @@ export default function AdmissionsPage({ page, onBackHome }) {
   };
 
   const benchCardClass =
-    'bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-none p-5 shadow-[0_8px_22px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:mb-3.5 [&_h3]:text-[16px] [&_h3]:font-bold [&_h3]:text-ink-900';
+    'border-t-2 border-t-sage-700 pt-4 pb-2 [&_h3]:m-0 [&_h3]:mb-3.5 [&_h3]:text-[16px] [&_h3]:font-bold [&_h3]:text-ink-900';
   const benchRowClass =
-    'flex items-center justify-between px-3 py-2.5 rounded-lg bg-sage-50 border border-sage-100 mt-2 text-[13px] [&_span]:text-sage-700 [&_span]:font-semibold [&_strong]:text-ink-900 [&_strong]:font-extrabold';
+    'flex items-center justify-between py-2 border-b border-sage-200 mt-1 text-[13px] [&_span]:text-sage-700 [&_span]:font-semibold [&_strong]:text-ink-900 [&_strong]:font-extrabold';
   const benchNoteClass = 'mt-3.5 mb-0 text-[12.5px] italic text-sage-700';
 
   return (
@@ -336,9 +336,9 @@ export default function AdmissionsPage({ page, onBackHome }) {
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={idx * 80}
                   >
-                    <article className="h-full bg-white border border-sage-300 rounded-2xl p-[22px] shadow-[0_8px_24px_rgba(43,56,45,0.05)]">
-                      <div className="flex items-center gap-4 pb-4 border-b border-sage-100">
-                        <div className="w-[88px] shrink-0">
+                    <article className="h-full border-t-2 border-t-[#cc0000] pt-5 pb-2">
+                      <div className="flex items-center gap-4 pb-4 border-b border-sage-200">
+                        <div className="photo-frame-3d w-[88px] shrink-0">
                           <ImageSlot
                             slotId={`eligibility-icon-${card.id}`}
                             label={`${card.program} icon`}
@@ -362,7 +362,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
                         <p className="m-0 mb-3 text-[14.5px] font-semibold text-ink-900">
                           {card.education}
                         </p>
-                        <p className="m-0 px-3 py-2.5 rounded-lg border border-dashed border-sage-300 bg-sage-50 text-[12.5px] leading-[1.5] text-ink-700">
+                        <p className="m-0 border-l-2 border-l-[#df6500] pl-3 py-1 text-[12.5px] leading-[1.5] text-black">
                           {card.note}
                         </p>
                       </div>
@@ -419,7 +419,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
                 </Reveal>
 
                 <Reveal variant="right" delay={100}>
-                  <div className="bg-sage-100 border border-sage-300 rounded-2xl p-6">
+                  <div className="border-l-2 border-l-[#df6500] pl-6 py-2">
                     <h3 className="m-0 mb-2 text-[19px] font-bold text-ink-900">Stay Informed!</h3>
                     <p className="m-0 mb-4 text-[13.5px] text-ink-700 leading-[1.55]">
                       Start your application within the applicable timelines or contact our desk.
@@ -703,7 +703,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
                     {ADMISSIONS_DATA.academicIncentives.map((inc) => (
                       <div
                         key={inc.program}
-                        className="flex items-center gap-3.5 bg-white border border-sage-300 rounded-none p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]"
+                        className="flex items-center gap-3.5 border-l-2 border-l-[#df6500] pl-4 py-2"
                       >
                         <span className={TW.incentiveIcon}>
                           {inc.program === 'B.Tech' ? <Laptop size={20} /> : <Tablet size={20} />}

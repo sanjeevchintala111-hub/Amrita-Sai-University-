@@ -337,7 +337,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={Math.min(idx * 45, 220)}
                   >
-                    <article className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-none p-5 flex flex-col justify-between gap-3.5 shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                    <article className="h-full border-t-2 border-t-sage-700 pt-4 pb-2 flex flex-col justify-between gap-3">
                       <div className="flex items-center justify-between gap-2.5">
                         <span className={TW.stepBadge}>{cal.programme}</span>
                         <span className="text-[12px] font-bold text-sage-700">{cal.year}</span>
@@ -373,7 +373,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
               </Reveal>
 
               <Reveal variant="zoom" delay={90}>
-                <div className="max-w-[880px] bg-sage-50 border border-sage-300 rounded-2xl p-[18px] shadow-[0_10px_26px_rgba(43,56,45,0.05)]">
+                <div className="photo-frame-3d max-w-[880px]">
                   <ImageSlot
                     slotId="exam-calendar-photo"
                     label="Academic Calendar Photo / Signed Notification Image"

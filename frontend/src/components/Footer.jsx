@@ -11,7 +11,7 @@ export default function Footer({ onNavigate }) {
     'inline-flex items-center justify-center w-9 h-9 rounded-none bg-sage-900/35 border border-sage-300/45 text-white transition-colors duration-150 hover:bg-white hover:text-sage-900';
 
   return (
-    <footer className="site-footer bg-gradient-to-b from-[#1b365d] to-[#132744] text-slate-100 border-t-4 border-[#d97706] pt-12">
+    <footer id="sec-footer" className="site-footer bg-black text-[#eeeeee] border-t-4 border-[#cc0000] pt-12">
       {/* Top 4-column structured row */}
       <div
         className={`${TW.container} grid grid-cols-[1.45fr_0.9fr_1.05fr_1.15fr] gap-8 pb-10 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1`}
@@ -128,7 +128,7 @@ export default function Footer({ onNavigate }) {
           </span>
           <button
             type="button"
-            className="px-5 py-1.5 rounded-none border border-[#d97706] bg-[#d97706] text-white text-[13px] font-bold tracking-[0.02em] transition-colors duration-150 hover:bg-[#b45309] hover:border-[#b45309]"
+            className="px-5 py-1.5 rounded-none border border-[#df6500] bg-[#df6500] text-white text-[13px] font-bold tracking-[0.02em] transition-colors duration-150 hover:bg-[#cc0000] hover:border-[#cc0000]"
             onClick={() => onNavigate('apply')}
           >
             Apply Now
@@ -212,7 +212,7 @@ export default function Footer({ onNavigate }) {
       </div>
 
       {/* Bottom Copyright Strip */}
-      <div className="bg-[#0f172a] border-t border-slate-700/60 py-3.5 text-[12px] text-slate-300">
+      <div className="bg-[#cc0000] border-t border-[#df6500] py-3.5 text-[12px] text-white">
         <div className={`${TW.container} text-center`}>
           <p className="m-0">
             &copy; 2026 Amrita Sai Institute of Science &amp; Technology. All rights reserved.

@@ -2,15 +2,23 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import TopBar from './components/TopBar';
 import Header from './components/Header';
 import Navbar from './components/Navbar';
+import AnnouncementBar from './components/AnnouncementBar';
 import HeroSection from './components/HeroSection';
+import CampusExplorer3D from './components/CampusExplorer3D';
+import AcademicsFinder3D from './components/AcademicsFinder3D';
 import SpotlightSection from './components/SpotlightSection';
+import NewsSection3D from './components/NewsSection3D';
+import ResearchPlacements3D from './components/ResearchPlacements3D';
+import ScrollProgressRail from './components/ScrollProgressRail';
 import Footer from './components/Footer';
 import AdminStudio from './components/AdminStudio';
 import CustomTextBoxesLayer from './components/CustomTextBoxesLayer';
+import ImageCropModal from './components/ImageCropModal';
 import SplashScreen from './components/SplashScreen';
 import { CmsContext } from './utils/CmsContext';
 import { PAGE_COMPONENTS } from './pages';
 import { HERO_SLIDES, NAV_ITEMS, PAGE_TITLES, SPOTLIGHT_ITEMS } from './data/siteData';
+import { FACILITIES_TABS, ACCREDITATION_TABS, CAMPUS_LIFE_TABS } from './data/pagesPart2';
 import {
   applyCmsOverrides,
   checkDbHealth,
@@ -28,6 +36,13 @@ import {
   savePublishedOverrides,
   writeCmsStyleToElement,
 } from './utils/cmsStore';
+
+const EXTRA_SUB_TABS = {
+  facilities: FACILITIES_TABS,
+  accreditation: ACCREDITATION_TABS,
+  'campus-life': CAMPUS_LIFE_TABS,
+  examinations: ['COE', 'Academic Calendar', 'Examination Rules'],
+};
 
 const NAV_TAB_IDS = new Set(NAV_ITEMS.map((item) => item.id));
 
@@ -64,7 +79,7 @@ function resolvePageFromHash() {
   const navItem = NAV_ITEMS.find((item) => item.id === sectionId);
   const allSubLabels = navItem?.subItems
     ? navItem.subItems.flatMap((sub) => [sub.label, ...(sub.children || [])])
-    : [];
+    : EXTRA_SUB_TABS[sectionId] || [];
   const subTitle =
     subSlug && allSubLabels.length
       ? allSubLabels.find(
@@ -161,6 +176,7 @@ export default function App() {
   const [placingTextBox, setPlacingTextBox] = useState(false);
   const [activeCustomBoxId, setActiveCustomBoxId] = useState(null);
   const [pendingFocusBoxId, setPendingFocusBoxId] = useState(null);
+  const [pendingAdminCrop, setPendingAdminCrop] = useState(null);
 
   const shellRef = useRef(null);
   const mainShellRef = useRef(null);
@@ -250,12 +266,12 @@ export default function App() {
     }
   }, [cmsMode]);
 
-  // Hero 2-second carousel (pauses while actively editing in admin-edit so text/image edits don't jump)
+  // Hero 4.2-second carousel (pauses while actively editing in admin-edit so text/image edits don't jump)
   useEffect(() => {
     if (activePage.id !== 'home' || cmsMode === 'admin-edit') return undefined;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 2000);
+    }, 4200);
     return () => window.clearInterval(timer);
   }, [activePage.id, activeSlide, cmsMode]);
 
@@ -711,7 +727,7 @@ export default function App() {
     reader.onload = () => {
       const result = typeof reader.result === 'string' ? reader.result : '';
       if (!result) return;
-      setDraftImages((prev) => ({ ...prev, [key]: result }));
+      setPendingAdminCrop({ key, src: result });
     };
     reader.readAsDataURL(file);
   };
@@ -856,6 +872,7 @@ export default function App() {
       <Header
         onOpenTour={() => navigateToPage('campus-tour')}
         onOpenApply={() => navigateToPage('apply')}
+        onOpenNaac={() => navigateToPage('naac')}
         onResetHome={() => navigateToPage('home')}
         mobileMenuOpen={mobileMenuOpen}
         onToggleMobileMenu={() => setMobileMenuOpen((open) => !open)}
@@ -888,6 +905,8 @@ export default function App() {
         />
         {activePage.id === 'home' ? (
           <>
+            {cmsMode !== 'admin-edit' && <ScrollProgressRail />}
+            <AnnouncementBar onNavigate={navigateToPage} />
             <HeroSection
               activeSlide={activeSlide}
               onPrevSlide={handlePrevSlide}
@@ -895,7 +914,14 @@ export default function App() {
               onSelectSlide={setActiveSlide}
               onExplorePrograms={(target) => navigateToPage(target)}
             />
-            <SpotlightSection onSelectSpotlight={navigateToSpotlight} />
+            <CampusExplorer3D onNavigate={navigateToPage} />
+            <AcademicsFinder3D onNavigate={navigateToPage} />
+            <SpotlightSection
+              onSelectSpotlight={navigateToSpotlight}
+              onNavigate={navigateToPage}
+            />
+            <NewsSection3D onNavigate={navigateToPage} />
+            <ResearchPlacements3D onNavigate={navigateToPage} />
           </>
         ) : ActivePageComponent ? (
           <ActivePageComponent
@@ -906,6 +932,20 @@ export default function App() {
       </main>
 
       <Footer onNavigate={navigateToPage} />
+
+      <ImageCropModal
+        open={Boolean(pendingAdminCrop)}
+        src={pendingAdminCrop?.src || ''}
+        title="Crop & Fit Uploaded Image"
+        defaultAspect="4 / 3"
+        onApply={(cropped) => {
+          if (pendingAdminCrop?.key && cropped) {
+            setDraftImages((prev) => ({ ...prev, [pendingAdminCrop.key]: cropped }));
+          }
+          setPendingAdminCrop(null);
+        }}
+        onCancel={() => setPendingAdminCrop(null)}
+      />
       </div>
     </CmsContext.Provider>
   );

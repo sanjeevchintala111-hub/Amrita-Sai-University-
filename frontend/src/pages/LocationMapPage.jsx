@@ -34,7 +34,7 @@ export default function LocationMapPage({ onBackHome }) {
                 href={CAMPUS_MAP_DIRECT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none bg-[#d97706] text-white text-[13px] font-semibold transition-colors duration-150 hover:bg-[#b45309]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none bg-[#df6500] text-white text-[13px] font-semibold transition-colors duration-150 hover:bg-[#cc0000]"
               >
                 <span>Open in Google Maps</span>
                 <ExternalLink size={14} />

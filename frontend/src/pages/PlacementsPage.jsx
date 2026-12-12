@@ -18,6 +18,7 @@ import {
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import DocumentSlot from '../components/DocumentSlot';
+import RecruiterLogo from '../components/RecruiterLogo';
 import Reveal from '../components/Reveal';
 import { PLACEMENTS_DATA } from '../data/pagesPart1';
 import { TW } from '../utils/tw';
@@ -360,7 +361,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                   const Icon = TRAINING_AREA_ICONS[idx % TRAINING_AREA_ICONS.length];
                   return (
                     <Reveal key={area} variant="up" delay={idx * 55}>
-                      <div className="h-full flex items-center gap-3.5 bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-none p-[18px] shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                      <div className="h-full flex items-center gap-3.5 border-l-2 border-l-[#df6500] pl-4 py-1.5">
                         <span className={TW.incentiveIcon} aria-hidden="true">
                           <Icon size={20} />
                         </span>
@@ -398,7 +399,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     variant={idx % 2 === 0 ? 'left' : 'right'}
                     delay={idx * 55}
                   >
-                    <article className="h-full bg-sage-50 border border-sage-300 rounded-none p-5 text-center shadow-[0_8px_20px_rgba(43,56,45,0.05)]">
+                    <article className="h-full border-t-2 border-t-[#cc0000] pt-3.5 pb-1 text-left">
                       <h3 className="m-0 mb-1.5 text-[16px] font-bold text-ink-900">
                         {member.name}
                       </h3>
@@ -607,13 +608,16 @@ export default function PlacementsPage({ page, onBackHome }) {
               <div className="grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-1">
                 {PLACEMENTS_DATA.recruiterPartners.map((partner, idx) => (
                   <Reveal key={partner.name} variant="up" delay={Math.min(idx * 25, 220)}>
-                    <div className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-xl px-3.5 py-[18px] text-center flex flex-col justify-center gap-[5px] shadow-[0_6px_16px_rgba(43,56,45,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(43,56,45,0.08)]">
-                      <strong className="text-[15px] font-extrabold text-ink-900">
-                        {partner.name}
-                      </strong>
-                      <span className="text-[11.5px] font-semibold text-sage-700">
-                        {partner.sector}
-                      </span>
+                    <div className="h-full border-b border-sage-200 pb-3 flex items-center gap-3">
+                      <RecruiterLogo name={partner.name} />
+                      <div className="min-w-0">
+                        <strong className="block text-[15px] font-extrabold text-black">
+                          {partner.name}
+                        </strong>
+                        <span className="block text-[11.5px] font-semibold text-black">
+                          {partner.sector}
+                        </span>
+                      </div>
                     </div>
                   </Reveal>
                 ))}

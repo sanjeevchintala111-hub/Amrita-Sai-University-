@@ -84,7 +84,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                 : FACILITIES_DATA.cafeteria.subheading;
 
   const managementCardClass =
-    'h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-2xl p-6 shadow-[0_8px_22px_rgba(43,56,45,0.05)] [&_h3]:m-0 [&_h3]:mb-2.5 [&_h3]:text-[18px] [&_h3]:font-bold [&_h3]:text-ink-900';
+    'h-full border-t-2 border-t-sage-700 pt-4 pb-2 [&_h3]:m-0 [&_h3]:mb-2.5 [&_h3]:text-[18px] [&_h3]:font-bold [&_h3]:text-ink-900';
   const twoTablesClass = 'grid grid-cols-2 gap-[22px] max-[900px]:grid-cols-1';
   const tableNoteClass = 'm-0 text-[12.5px] text-sage-700 font-semibold';
   const feeCellClass = 'font-serif text-[26px] font-bold text-sage-700';
@@ -455,7 +455,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
               <div className="grid grid-cols-4 gap-4 max-[900px]:grid-cols-1">
                 {FACILITIES_DATA.hostels.amenities.map((item, idx) => (
                   <Reveal key={item.title} variant="up" delay={Math.min(idx * 30, 180)}>
-                    <div className="h-full bg-white border border-sage-300 border-l-4 border-l-sage-700 rounded-xl p-4 shadow-[0_6px_16px_rgba(43,56,45,0.04)]">
+                    <div className="h-full border-l-2 border-l-[#df6500] pl-4 py-1">
                       <h4 className="m-0 mb-1.5 text-[14.5px] font-bold text-ink-900">
                         {item.title}
                       </h4>
@@ -610,7 +610,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     {FACILITIES_DATA.hostels.committeeRoles.map((role) => (
                       <div
                         key={role}
-                        className="h-full bg-white border border-sage-300 border-t-[3px] border-t-sage-700 rounded-xl px-3.5 py-[18px] text-center flex flex-col justify-center gap-[5px] shadow-[0_6px_16px_rgba(43,56,45,0.04)]"
+                        className="h-full border-t-2 border-t-sage-700 pt-3 pb-1 text-left flex flex-col justify-center gap-[5px]"
                       >
                         <strong className="text-[15px] font-extrabold text-ink-900">{role}</strong>
                       </div>

@@ -92,19 +92,19 @@ export default function TopBar({ onSelectSection }) {
   }, []);
 
   return (
-    <div className="top-bar bg-sage-700 text-sage-50 text-[12px] h-10 flex items-center relative z-40">
+    <div className="top-bar bg-black text-white text-[12px] h-10 flex items-center relative z-40 border-b border-[#cc0000]">
       <div className="w-full px-7 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 text-sage-50 font-normal whitespace-nowrap bg-transparent border-0 p-0 text-[inherit] transition-colors duration-150 hover:text-gold-400"
+            className="inline-flex items-center gap-1.5 text-white font-normal whitespace-nowrap bg-transparent border-0 p-0 text-[inherit] transition-colors duration-150 hover:text-[#df6500]"
             onClick={() => onSelectSection('location-map')}
           >
             <MapPin size={12} strokeWidth={2} />
             <span>Paritala, Andhra Pradesh</span>
           </button>
           <span
-            className="w-px h-3.5 bg-white/18 max-[560px]:hidden"
+            className="w-px h-3.5 bg-white/25 max-[560px]:hidden"
             aria-hidden="true"
           />
           <SocialIcons onOpenMap={() => onSelectSection('location-map')} />
@@ -119,7 +119,7 @@ export default function TopBar({ onSelectSection }) {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sage-50 font-medium text-[11.5px] tracking-[0.01em] transition-colors duration-150 whitespace-nowrap hover:text-sage-100"
+                className="text-white font-medium text-[11.5px] tracking-[0.01em] transition-colors duration-150 whitespace-nowrap hover:text-[#df6500]"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectSection(link.href.replace('#', ''));
@@ -132,13 +132,13 @@ export default function TopBar({ onSelectSection }) {
 
           <div className="relative" ref={searchWrapRef}>
             <label
-              className="flex items-center gap-[7px] bg-sage-800 border border-sage-100/35 rounded-md px-[11px] py-[5px] w-[196px] max-[560px]:w-[150px] transition-colors duration-150 focus-within:bg-ink-700 focus-within:border-sage-100"
+              className="flex items-center gap-[7px] bg-[#1a1a1a] border border-white/30 rounded-none px-[11px] py-[5px] w-[196px] max-[560px]:w-[150px] transition-colors duration-150 focus-within:bg-black focus-within:border-[#df6500]"
               aria-label="Search the website"
             >
-              <Search size={12} className="text-sage-100 shrink-0" />
+              <Search size={12} className="text-[#eeeeee] shrink-0" />
               <input
                 type="search"
-                className="bg-transparent border-none outline-none text-white text-[11.5px] w-full placeholder:text-sage-100"
+                className="bg-transparent border-none outline-none text-white text-[11.5px] w-full placeholder:text-[#cccccc]"
                 placeholder="Search the website"
                 value={query}
                 onFocus={() => setIsOpen(true)}
