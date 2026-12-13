@@ -12,9 +12,11 @@ import ResearchPlacements3D from './components/ResearchPlacements3D';
 import ScrollProgressRail from './components/ScrollProgressRail';
 import Footer from './components/Footer';
 import AdminStudio from './components/AdminStudio';
+import AdminAuthGate from './components/AdminAuthGate';
 import CustomTextBoxesLayer from './components/CustomTextBoxesLayer';
 import ImageCropModal from './components/ImageCropModal';
 import SplashScreen from './components/SplashScreen';
+import { apiUrl } from './utils/apiClient';
 import { CmsContext } from './utils/CmsContext';
 import { PAGE_COMPONENTS } from './pages';
 import { HERO_SLIDES, NAV_ITEMS, PAGE_TITLES, SPOTLIGHT_ITEMS } from './data/siteData';
@@ -165,6 +167,13 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [cmsMode, setCmsMode] = useState(() => (isAdminUrl() ? 'admin-edit' : 'user'));
+  const [adminAuth, setAdminAuth] = useState({
+    checked: false,
+    configured: false,
+    authenticated: false,
+    clientId: '',
+    email: null,
+  });
   const [editNavLinks, setEditNavLinks] = useState(false);
   const [publishedText, setPublishedText] = useState(loadPublishedTextOverrides);
   const [publishedImages, setPublishedImages] = useState({});
@@ -186,10 +195,38 @@ export default function App() {
   const activeEditRef = useRef(null);
   const draftTextRef = useRef(draftText);
 
+  useEffect(() => {
+    let active = true;
+    fetch(apiUrl('/api/admin-auth'), { credentials: 'include' })
+      .then((res) => res.json())
+      .then((json) => {
+        if (!active) return;
+        setAdminAuth({
+          checked: true,
+          configured: Boolean(json?.configured),
+          authenticated: Boolean(json?.authenticated),
+          clientId: json?.clientId || '',
+          email: json?.email || null,
+        });
+      })
+      .catch(() => {
+        if (!active) return;
+        setAdminAuth((prev) => ({ ...prev, checked: true }));
+      });
+    return () => {
+      active = false;
+    };
+  }, [cmsMode]);
+
+  const adminGateBlocked =
+    cmsMode !== 'user' &&
+    (!adminAuth.checked || (adminAuth.configured && !adminAuth.authenticated));
+  const effectiveCmsMode = adminGateBlocked ? 'user' : cmsMode;
+
   const pageScope = getPageScope(activePage);
   const boxesKey = `boxes::${pageScope}`;
-  const activeTextMap = cmsMode === 'user' ? publishedText : draftText;
-  const activeImageMap = cmsMode === 'user' ? publishedImages : draftImages;
+  const activeTextMap = effectiveCmsMode === 'user' ? publishedText : draftText;
+  const activeImageMap = effectiveCmsMode === 'user' ? publishedImages : draftImages;
   const activeCustomBoxes = Array.isArray(activeTextMap?.[boxesKey]) ? activeTextMap[boxesKey] : [];
 
   const updateDraftText = useCallback((updater) => {
@@ -822,17 +859,26 @@ export default function App() {
   const ActivePageComponent = PAGE_COMPONENTS[activePage.id] || null;
 
   return (
-    <CmsContext.Provider value={{ cmsMode, isAdminEdit: cmsMode === 'admin-edit' }}>
+    <CmsContext.Provider value={{ cmsMode: effectiveCmsMode, isAdminEdit: effectiveCmsMode === 'admin-edit' }}>
       {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
+      {cmsMode !== 'user' && adminAuth.checked && adminAuth.configured && !adminAuth.authenticated && (
+        <AdminAuthGate
+          clientId={adminAuth.clientId}
+          onAuthenticated={(email) =>
+            setAdminAuth((prev) => ({ ...prev, authenticated: true, email }))
+          }
+          onCancel={() => leaveAdminToNormalUrl('')}
+        />
+      )}
       <div
         ref={shellRef}
         className={`site-shell min-h-screen flex flex-col ${
-          cmsMode === 'admin-edit' ? 'site-shell--admin-edit' : ''
-        } ${cmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''}`}
+          effectiveCmsMode === 'admin-edit' ? 'site-shell--admin-edit' : ''
+        } ${effectiveCmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''}`}
       >
-      {cmsMode !== 'user' && (
+      {effectiveCmsMode !== 'user' && (
         <AdminStudio
-          cmsMode={cmsMode}
+          cmsMode={effectiveCmsMode}
           activePage={activePage}
           editNavLinks={editNavLinks}
           onToggleEditNavLinks={() => setEditNavLinks((prev) => !prev)}

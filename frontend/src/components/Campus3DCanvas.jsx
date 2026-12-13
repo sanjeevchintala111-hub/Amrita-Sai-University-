@@ -606,8 +606,7 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
           loop
           muted
           playsInline
-          controls
-          className="w-full h-full object-cover block bg-black"
+          className="w-full h-full object-cover block bg-black pointer-events-none"
         />
       ) : (
         <canvas

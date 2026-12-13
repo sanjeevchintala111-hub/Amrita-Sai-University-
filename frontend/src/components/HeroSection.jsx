@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Crop,
@@ -236,30 +235,9 @@ export default function HeroSection({
                       {slide.titleLine2}
                     </h2>
 
-                    <p className="m-0 mb-6 text-[14.5px] leading-[1.6] text-[#eeeeee] max-w-[430px] font-normal [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+                    <p className="m-0 text-[14.5px] leading-[1.6] text-[#eeeeee] max-w-[430px] font-normal [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
                       {slide.subtitle}
                     </p>
-
-                    <div className="flex items-center flex-wrap gap-3">
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-2 bg-[#df6500] text-white border border-[#df6500] px-5 py-3 text-[13px] font-bold shadow-[0_10px_24px_rgba(0,0,0,0.3)] transition-all duration-150 hover:bg-[#cc0000] hover:border-[#cc0000] hover:-translate-y-0.5"
-                        onClick={() => onExplorePrograms(slide.ctaTarget)}
-                      >
-                        <span>{slide.ctaLabel}</span>
-                        <ArrowRight size={15} strokeWidth={2.2} />
-                      </button>
-
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-2 bg-black/55 backdrop-blur-xs text-white border border-white/60 px-4 py-3 text-[13px] font-semibold transition-all duration-150 hover:bg-white hover:text-black"
-                        onClick={() => {
-                          document.getElementById('sec-campus-3d')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                      >
-                        <span>Explore 3D Campus</span>
-                      </button>
-                    </div>
                   </div>
                 </div>
               </div>

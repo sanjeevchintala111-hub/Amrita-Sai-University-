@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { del } from '@vercel/blob';
 import { handleUpload } from '@vercel/blob/client';
 import { ensureSchema, getSql, isDatabaseConfigured } from './db.js';
@@ -18,6 +19,76 @@ const IS_VERCEL = Boolean(process.env.VERCEL);
 
 function isBlobConfigured() {
   return Boolean((process.env.BLOB_READ_WRITE_TOKEN || '').trim());
+}
+
+const ADMIN_COOKIE_NAME = 'asist_admin_session';
+
+function getAdminClientId() {
+  return (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '').trim();
+}
+
+function getAllowedAdminEmails() {
+  return (process.env.ADMIN_ALLOWED_EMAILS || '')
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function isAdminAuthConfigured() {
+  return Boolean(getAdminClientId() && getAllowedAdminEmails().length > 0);
+}
+
+function getAdminSessionSecret() {
+  return (
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.DATABASE_URL ||
+    getAdminClientId() ||
+    'asist-local-secret'
+  ).trim();
+}
+
+function signAdminSession(email) {
+  const payload = Buffer.from(
+    JSON.stringify({ email, exp: Date.now() + 7 * 24 * 60 * 60 * 1000 })
+  ).toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', getAdminSessionSecret())
+    .update(payload)
+    .digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function parseCookies(req) {
+  const header = req.headers?.cookie || '';
+  const map = {};
+  header.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      map[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  });
+  return map;
+}
+
+function verifyAdminSession(req) {
+  const token = parseCookies(req)[ADMIN_COOKIE_NAME];
+  if (!token || !token.includes('.')) return null;
+  const [payload, sig] = token.split('.');
+  const expectedSig = crypto
+    .createHmac('sha256', getAdminSessionSecret())
+    .update(payload)
+    .digest('base64url');
+  if (sig.length !== expectedSig.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!parsed?.email || !parsed?.exp || Date.now() > parsed.exp) return null;
+    const allowed = getAllowedAdminEmails();
+    if (!allowed.includes(String(parsed.email).toLowerCase())) return null;
+    return String(parsed.email).toLowerCase();
+  } catch {
+    return null;
+  }
 }
 
 async function cleanupBlobUrl(maybeUrl) {
@@ -125,6 +196,93 @@ export async function handleApiRequest(req, res) {
   const method = (req.method || 'GET').toUpperCase();
 
   try {
+    if (pathname === '/api/admin-auth') {
+      const clientId = getAdminClientId();
+      const configured = isAdminAuthConfigured();
+
+      if (method === 'GET') {
+        if (!configured) {
+          sendJson(res, 200, {
+            configured: false,
+            authenticated: false,
+            clientId,
+          });
+          return true;
+        }
+        const email = verifyAdminSession(req);
+        sendJson(res, 200, {
+          configured: true,
+          authenticated: Boolean(email),
+          email: email || null,
+          clientId,
+        });
+        return true;
+      }
+
+      if (method === 'POST') {
+        if (!configured) {
+          sendJson(res, 503, {
+            ok: false,
+            authenticated: false,
+            error: 'Google Admin Auth is not configured on the server.',
+          });
+          return true;
+        }
+        const body = await readJsonBody(req);
+        const idToken = String(body?.idToken || '').trim();
+        if (!idToken) {
+          sendJson(res, 400, { ok: false, error: 'Missing Google ID token' });
+          return true;
+        }
+        const verifyRes = await fetch(
+          `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`
+        );
+        if (!verifyRes.ok) {
+          sendJson(res, 401, { ok: false, authenticated: false, error: 'Invalid Google sign-in token' });
+          return true;
+        }
+        const info = await verifyRes.json();
+        const email = String(info?.email || '').trim().toLowerCase();
+        const verified = info?.email_verified === true || info?.email_verified === 'true';
+        if (!verified || info?.aud !== clientId) {
+          sendJson(res, 401, { ok: false, authenticated: false, error: 'Google token verification failed' });
+          return true;
+        }
+        const allowed = getAllowedAdminEmails();
+        if (!allowed.includes(email)) {
+          sendJson(res, 403, {
+            ok: false,
+            authenticated: false,
+            error: `Access Denied: ${email} is not an authorized admin Google account.`,
+          });
+          return true;
+        }
+        const sessionValue = signAdminSession(email);
+        const cookieFlags = [
+          `${ADMIN_COOKIE_NAME}=${encodeURIComponent(sessionValue)}`,
+          'Path=/',
+          'HttpOnly',
+          'SameSite=Lax',
+          'Max-Age=604800',
+          IS_VERCEL ? 'Secure' : '',
+        ]
+          .filter(Boolean)
+          .join('; ');
+        res.setHeader('Set-Cookie', cookieFlags);
+        sendJson(res, 200, { ok: true, authenticated: true, email });
+        return true;
+      }
+
+      if (method === 'DELETE') {
+        res.setHeader(
+          'Set-Cookie',
+          `${ADMIN_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`
+        );
+        sendJson(res, 200, { ok: true, authenticated: false });
+        return true;
+      }
+    }
+
     if (pathname === '/api/health' && method === 'GET') {
       const mode = await resolveStorageMode();
       if (mode === 'none') {

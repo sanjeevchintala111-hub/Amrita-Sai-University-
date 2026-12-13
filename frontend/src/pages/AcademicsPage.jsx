@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react';
 import {
   Award,
   BookOpen,
@@ -24,6 +24,10 @@ import {
   DEPARTMENT_PROFILES,
 } from '../data/pagesPart1';
 import { TW } from '../utils/tw';
+import { useCms } from '../utils/CmsContext';
+import { getMediaItem, saveMediaItem } from '../utils/mediaStore';
+
+const CUSTOM_FACULTY_STORAGE_KEY = 'asist_custom_faculty_v1';
 
 function normalizeAcademicsTab(subTitle) {
   if (!subTitle) return 'CSE Department';
@@ -211,13 +215,70 @@ const PG_OUTCOMES = {
 };
 
 export default function AcademicsPage({ page, onBackHome }) {
+  const { isAdminEdit } = useCms();
   const [activeTab, setActiveTab] = useState(() => normalizeAcademicsTab(page.subTitle));
   const [specSubTab, setSpecSubTab] = useState('Overview');
+  const [customFaculty, setCustomFaculty] = useState([]);
+  const [facultySyncStatus, setFacultySyncStatus] = useState('');
 
   useEffect(() => {
     setActiveTab(normalizeAcademicsTab(page.subTitle));
     setSpecSubTab('Overview');
   }, [page.subTitle]);
+
+  useEffect(() => {
+    let active = true;
+    getMediaItem(CUSTOM_FACULTY_STORAGE_KEY).then((stored) => {
+      if (!active || !stored) return;
+      try {
+        const raw = typeof stored === 'string' ? stored : stored.dataUrl;
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setCustomFaculty(parsed);
+      } catch {
+        // Ignore malformed stored JSON.
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const persistCustomFaculty = async (nextList) => {
+    setCustomFaculty(nextList);
+    setFacultySyncStatus('Saving faculty...');
+    const res = await saveMediaItem(CUSTOM_FACULTY_STORAGE_KEY, {
+      kind: 'json',
+      name: 'custom-faculty.json',
+      type: 'application/json',
+      dataUrl: JSON.stringify(nextList),
+    });
+    setFacultySyncStatus(res?.connected ? 'Saved to database!' : 'Saved in browser');
+    window.setTimeout(() => setFacultySyncStatus(''), 3000);
+  };
+
+  const handleAddFacultyProfile = () => {
+    const nextItem = {
+      id: `fac_${Date.now()}`,
+      department: 'CSE / Engineering',
+      name: 'New Faculty Member',
+      title: 'Assistant Professor',
+      phone: '+91 8678-246555',
+      email: 'faculty@amritasai.org.in',
+    };
+    persistCustomFaculty([...customFaculty, nextItem]);
+  };
+
+  const handleChangeFacultyField = (id, field, value) => {
+    setCustomFaculty((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, [field]: value } : item))
+    );
+  };
+
+  const handleRemoveFacultyProfile = (id) => {
+    const nextList = customFaculty.filter((item) => item.id !== id);
+    persistCustomFaculty(nextList);
+  };
 
   const cseSpec = CSE_SPECIALIZATIONS[activeTab];
   const dept = DEPARTMENT_PROFILES[activeTab];
@@ -767,6 +828,145 @@ export default function AcademicsPage({ page, onBackHome }) {
                     </article>
                   </Reveal>
                 ))}
+
+                {customFaculty.map((item) => (
+                  <article
+                    key={item.id}
+                    className="h-full flex flex-col justify-between gap-3.5"
+                  >
+                    <div>
+                      <div className="photo-frame-3d">
+                        <ImageSlot
+                          slotId={`faculty-custom-${item.id}`}
+                          label={`${item.name || 'Faculty'} portrait`}
+                          aspectRatio="4 / 3"
+                          minHeight={180}
+                        />
+                      </div>
+                      {isAdminEdit ? (
+                        <div className="mt-3.5 flex flex-col gap-2">
+                          <input
+                            type="text"
+                            value={item.department}
+                            onChange={(e) =>
+                              handleChangeFacultyField(item.id, 'department', e.target.value)
+                            }
+                            onBlur={() => persistCustomFaculty(customFaculty)}
+                            placeholder="Department (e.g. CSE)"
+                            className="px-2.5 py-1 bg-[#eeeeee] border border-[#cccccc] text-[11px] font-bold uppercase text-[#cc0000]"
+                          />
+                          <input
+                            type="text"
+                            value={item.name}
+                            onChange={(e) =>
+                              handleChangeFacultyField(item.id, 'name', e.target.value)
+                            }
+                            onBlur={() => persistCustomFaculty(customFaculty)}
+                            placeholder="Faculty Name"
+                            className="px-2.5 py-1.5 bg-white border border-[#cccccc] text-[15px] font-bold text-black"
+                          />
+                          <input
+                            type="text"
+                            value={item.title}
+                            onChange={(e) =>
+                              handleChangeFacultyField(item.id, 'title', e.target.value)
+                            }
+                            onBlur={() => persistCustomFaculty(customFaculty)}
+                            placeholder="Role / Designation"
+                            className="px-2.5 py-1 bg-white border border-[#cccccc] text-[12.5px] font-semibold text-black"
+                          />
+                        </div>
+                      ) : (
+                        <div className="mt-3.5">
+                          <span className={TW.examTag}>{item.department}</span>
+                          <h3 className="mt-1.5 mb-0.5 text-[16px] font-bold text-ink-900">
+                            {item.name}
+                          </h3>
+                          <p className="m-0 text-[12.5px] font-semibold text-sage-700">
+                            {item.title}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {isAdminEdit ? (
+                      <div className="pt-2.5 border-t border-sage-200 flex flex-col gap-2 text-[12px]">
+                        <input
+                          type="text"
+                          value={item.phone}
+                          onChange={(e) =>
+                            handleChangeFacultyField(item.id, 'phone', e.target.value)
+                          }
+                          onBlur={() => persistCustomFaculty(customFaculty)}
+                          placeholder="Phone"
+                          className="px-2.5 py-1 bg-white border border-[#cccccc] text-[12px] text-black"
+                        />
+                        <input
+                          type="email"
+                          value={item.email}
+                          onChange={(e) =>
+                            handleChangeFacultyField(item.id, 'email', e.target.value)
+                          }
+                          onBlur={() => persistCustomFaculty(customFaculty)}
+                          placeholder="Email"
+                          className="px-2.5 py-1 bg-white border border-[#cccccc] text-[12px] text-black"
+                        />
+                        <div className="flex items-center justify-between gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => persistCustomFaculty(customFaculty)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#cc0000] text-white text-[11px] font-bold"
+                          >
+                            <Check size={12} />
+                            <span>Save</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveFacultyProfile(item.id)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#eeeeee] border border-[#cccccc] text-[#cc0000] text-[11px] font-bold hover:bg-[#cc0000] hover:text-white"
+                          >
+                            <Trash2 size={12} />
+                            <span>Remove</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="pt-2.5 border-t border-sage-200 flex flex-col gap-1.5 text-[12px] text-slate-700">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Phone size={13} className="text-sage-700 shrink-0" />
+                          <span>{item.phone}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 break-all">
+                          <Mail size={13} className="text-sage-700 shrink-0" />
+                          <span>{item.email}</span>
+                        </span>
+                      </div>
+                    )}
+                  </article>
+                ))}
+
+                {isAdminEdit && (
+                  <button
+                    type="button"
+                    onClick={handleAddFacultyProfile}
+                    className="min-h-[300px] border-2 border-dashed border-[#cc0000] bg-[#eeeeee] hover:bg-white transition-colors flex flex-col items-center justify-center gap-3 p-6 text-center cursor-pointer"
+                  >
+                    <span className="w-12 h-12 rounded-full bg-[#cc0000] text-white flex items-center justify-center shadow-md">
+                      <Plus size={24} />
+                    </span>
+                    <span className="text-[14px] font-extrabold uppercase tracking-[0.06em] text-black">
+                      Add Faculty Profile
+                    </span>
+                    <span className="text-[12px] text-black">
+                      Click + to add another faculty card
+                    </span>
+                    {facultySyncStatus && (
+                      <span className="px-2.5 py-1 bg-white border border-[#cccccc] text-[11px] font-bold text-[#cc0000]">
+                        {facultySyncStatus}
+                      </span>
+                    )}
+                  </button>
+                )}
               </div>
             </div>
           </section>
