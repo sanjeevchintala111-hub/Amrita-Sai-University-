@@ -242,6 +242,10 @@ export async function saveMediaItem(key, payload) {
   return { ok: true, connected: false };
 }
 
+export async function getCachedMediaItem(key) {
+  return idbGet(key);
+}
+
 export async function getMediaItem(key) {
   try {
     const res = await fetch(apiUrl(`/api/media?key=${encodeURIComponent(key)}`));

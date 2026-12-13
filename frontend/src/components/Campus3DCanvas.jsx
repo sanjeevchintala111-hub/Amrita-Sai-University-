@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Compass, RotateCcw, Upload, Video, ZoomIn, ZoomOut } from 'lucide-react';
-import { deleteMediaItem, extractMediaSrc, getMediaItem, saveMediaItem } from '../utils/mediaStore';
+import {
+  deleteMediaItem,
+  extractMediaSrc,
+  getCachedMediaItem,
+  getMediaItem,
+  saveMediaItem,
+} from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
 
 const CAMPUS_3D_VIDEO_KEY = 'asist_campus_3d_video_v1';
@@ -172,22 +178,41 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [autoSpin, setAutoSpin] = useState(true);
   const [custom3dVideoUrl, setCustom3dVideoUrl] = useState('');
+  const [videoResolved, setVideoResolved] = useState(false);
   const [videoSyncStatus, setVideoSyncStatus] = useState('');
 
   useEffect(() => {
     let active = true;
-    let objectUrl = '';
-    getMediaItem(CAMPUS_3D_VIDEO_KEY).then((stored) => {
-      if (!active || !stored) return;
-      const { src, isObjectUrl } = extractMediaSrc(stored);
+    const objectUrls = [];
+
+    getCachedMediaItem(CAMPUS_3D_VIDEO_KEY).then((cached) => {
+      if (!active || !cached) return;
+      const { src, isObjectUrl } = extractMediaSrc(cached);
       if (src) {
-        if (isObjectUrl) objectUrl = src;
+        if (isObjectUrl) objectUrls.push(src);
         setCustom3dVideoUrl(src);
+        setVideoResolved(true);
       }
     });
+
+    getMediaItem(CAMPUS_3D_VIDEO_KEY)
+      .then((stored) => {
+        if (!active) return;
+        if (stored) {
+          const { src, isObjectUrl } = extractMediaSrc(stored);
+          if (src) {
+            if (isObjectUrl) objectUrls.push(src);
+            setCustom3dVideoUrl(src);
+          }
+        }
+      })
+      .finally(() => {
+        if (active) setVideoResolved(true);
+      });
+
     return () => {
       active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, []);
 
@@ -222,7 +247,7 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
   }, [autoSpin]);
 
   useEffect(() => {
-    if (custom3dVideoUrl) return undefined;
+    if (custom3dVideoUrl || !videoResolved) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
@@ -515,7 +540,7 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
 
     rafId = window.requestAnimationFrame(render);
     return () => window.cancelAnimationFrame(rafId);
-  }, [selectedId, hoveredId, custom3dVideoUrl]);
+  }, [selectedId, hoveredId, custom3dVideoUrl, videoResolved]);
 
   const pointInPoly = (x, y, pts) => {
     let inside = false;
@@ -608,6 +633,13 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
           playsInline
           className="w-full h-full object-cover block bg-black pointer-events-none"
         />
+      ) : !videoResolved ? (
+        <div className="w-full h-full bg-black flex flex-col items-center justify-center gap-2 text-white">
+          <div className="w-8 h-8 border-2 border-white/30 border-t-[#df6500] rounded-full animate-spin" />
+          <span className="text-[12px] font-semibold tracking-[0.06em] uppercase text-white/80">
+            Loading 3D Campus Video...
+          </span>
+        </div>
       ) : (
         <canvas
           ref={canvasRef}
