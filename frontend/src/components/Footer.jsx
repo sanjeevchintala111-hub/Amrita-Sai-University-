@@ -11,7 +11,12 @@ export default function Footer({ onNavigate }) {
     'inline-flex items-center justify-center w-9 h-9 rounded-none bg-sage-900/35 border border-sage-300/45 text-white transition-colors duration-150 hover:bg-white hover:text-sage-900';
 
   return (
-    <footer id="sec-footer" className="site-footer bg-black text-[#eeeeee] border-t-4 border-[#cc0000] pt-12">
+    <footer
+      id="sec-footer"
+      className="site-footer relative overflow-hidden bg-black bg-cover bg-center text-[#eeeeee] border-t-4 border-[#cc0000]"
+      style={{ backgroundImage: "url('/images/footer-campus-bg.jpg')" }}
+    >
+      <div className="relative z-10 bg-gradient-to-b from-black/75 via-black/70 to-black/85 pt-12">
       {/* Top 4-column structured row */}
       <div
         className={`${TW.container} grid grid-cols-[1.45fr_0.9fr_1.05fr_1.15fr] gap-8 pb-10 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1`}
@@ -212,12 +217,13 @@ export default function Footer({ onNavigate }) {
       </div>
 
       {/* Bottom Copyright Strip */}
-      <div className="bg-[#cc0000] border-t border-[#df6500] py-3.5 text-[12px] text-white">
+      <div className="bg-[#cc0000]/95 border-t border-[#df6500] py-3.5 text-[12px] text-white">
         <div className={`${TW.container} text-center`}>
           <p className="m-0">
             &copy; 2026 Amrita Sai Institute of Science &amp; Technology. All rights reserved.
           </p>
         </div>
+      </div>
       </div>
     </footer>
   );

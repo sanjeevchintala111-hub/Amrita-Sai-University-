@@ -213,7 +213,9 @@ export default function App() {
         if (!active) return;
         setAdminAuth((prev) => ({ ...prev, checked: true }));
       });
-    return () => {
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => {
       active = false;
     };
   }, [cmsMode]);
@@ -266,7 +268,9 @@ export default function App() {
       }
     });
 
-    return () => {
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => {
       active = false;
     };
   }, []);
@@ -286,7 +290,9 @@ export default function App() {
     }
     window.addEventListener('hashchange', syncRouteState);
     window.addEventListener('popstate', syncRouteState);
-    return () => {
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => {
       window.removeEventListener('hashchange', syncRouteState);
       window.removeEventListener('popstate', syncRouteState);
     };
@@ -309,7 +315,9 @@ export default function App() {
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 4200);
-    return () => window.clearInterval(timer);
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => window.clearInterval(timer);
   }, [activePage.id, activeSlide, cmsMode]);
 
   // Apply CMS text & image overrides cleanly + watch DOM mutations
@@ -341,7 +349,9 @@ export default function App() {
       subtree: true,
     });
 
-    return () => {
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => {
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
@@ -572,7 +582,9 @@ export default function App() {
       if (e.key === 'Escape') setPlacingTextBox(false);
     };
     window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => window.removeEventListener('keydown', handleEsc);
   }, [placingTextBox]);
 
   // Inline capture-phase text & image editing when in Admin Edit mode
@@ -747,7 +759,9 @@ export default function App() {
 
     shell.addEventListener('click', handleCaptureClick, true);
     document.addEventListener('selectionchange', handleSelectionOrInput);
-    return () => {
+    const isHomeOverlay = activePage.id === 'home';
+
+  return () => {
       shell.removeEventListener('click', handleCaptureClick, true);
       document.removeEventListener('selectionchange', handleSelectionOrInput);
     };
@@ -858,6 +872,8 @@ export default function App() {
   const activeNavTab = NAV_TAB_IDS.has(activePage.id) ? activePage.id : 'home';
   const ActivePageComponent = PAGE_COMPONENTS[activePage.id] || null;
 
+  const isHomeOverlay = activePage.id === 'home';
+
   return (
     <CmsContext.Provider value={{ cmsMode: effectiveCmsMode, isAdminEdit: effectiveCmsMode === 'admin-edit' }}>
       {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
@@ -914,20 +930,32 @@ export default function App() {
         onChange={handleAdminImgFileChange}
       />
 
-      <TopBar onSelectSection={(id) => navigateToPage(id)} />
-      <Header
-        onOpenTour={() => navigateToPage('campus-tour')}
-        onOpenApply={() => navigateToPage('apply')}
-        onOpenNaac={() => navigateToPage('naac')}
-        onResetHome={() => navigateToPage('home')}
-        mobileMenuOpen={mobileMenuOpen}
-        onToggleMobileMenu={() => setMobileMenuOpen((open) => !open)}
-      />
-      <Navbar
-        activeTab={activeNavTab}
-        onSelectTab={navigateToPage}
-        mobileMenuOpen={mobileMenuOpen}
-      />
+      <div className="relative flex-1 flex flex-col">
+        <div
+          className={
+            isHomeOverlay
+              ? 'absolute top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/80 via-black/45 to-transparent'
+              : 'relative z-40'
+          }
+        >
+          {isHomeOverlay && <AnnouncementBar onNavigate={navigateToPage} />}
+          <TopBar onSelectSection={(id) => navigateToPage(id)} overlayMode={isHomeOverlay} />
+          <Header
+            onOpenTour={() => navigateToPage('campus-tour')}
+            onOpenApply={() => navigateToPage('apply')}
+            onOpenNaac={() => navigateToPage('naac')}
+            onResetHome={() => navigateToPage('home')}
+            mobileMenuOpen={mobileMenuOpen}
+            onToggleMobileMenu={() => setMobileMenuOpen((open) => !open)}
+            overlayMode={isHomeOverlay}
+          />
+          <Navbar
+            activeTab={activeNavTab}
+            onSelectTab={navigateToPage}
+            mobileMenuOpen={mobileMenuOpen}
+            overlayMode={isHomeOverlay}
+          />
+        </div>
 
       <main
         ref={mainShellRef}
@@ -952,7 +980,6 @@ export default function App() {
         {activePage.id === 'home' ? (
           <>
             {cmsMode !== 'admin-edit' && <ScrollProgressRail />}
-            <AnnouncementBar onNavigate={navigateToPage} />
             <HeroSection
               activeSlide={activeSlide}
               onPrevSlide={handlePrevSlide}
@@ -976,6 +1003,7 @@ export default function App() {
           />
         ) : null}
       </main>
+      </div>
 
       <Footer onNavigate={navigateToPage} />
 

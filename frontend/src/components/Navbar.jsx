@@ -3,7 +3,7 @@ import { ChevronDown, Home } from 'lucide-react';
 import { NAV_ITEMS } from '../data/siteData';
 import { TW } from '../utils/tw';
 
-export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
+export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlayMode = false }) {
   const [openMenuId, setOpenMenuId] = useState(null);
   const [activeSubIndex, setActiveSubIndex] = useState(0);
   const navRef = useRef(null);
@@ -34,7 +34,11 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
   return (
     <nav
       ref={navRef}
-      className={`main-nav bg-sage-50 border-t border-sage-100 border-b border-sage-300 relative z-25 ${
+      className={`main-nav relative z-25 border-t border-b ${
+        overlayMode
+          ? 'bg-black/25 backdrop-blur-[2px] border-white/15 max-[900px]:bg-black/90'
+          : 'bg-sage-50 border-t-sage-100 border-b-sage-300'
+      } ${
         mobileMenuOpen ? 'block' : 'max-[900px]:hidden'
       }`}
       aria-label="Primary navigation"
@@ -59,16 +63,20 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
               >
                 <button
                   type="button"
-                  className={`inline-flex items-center gap-1 bg-transparent border-0 border-b-[2.5px] border-b-transparent text-[13px] max-[1120px]:text-[12px] font-semibold transition-colors duration-150 whitespace-nowrap hover:text-ink-900 hover:bg-sage-100 max-[900px]:w-full max-[900px]:px-4 max-[900px]:py-[11px] max-[900px]:border-b-0 max-[900px]:border-l-[3px] max-[900px]:border-l-transparent ${
+                  className={`inline-flex items-center gap-1 bg-transparent border-0 border-b-[2.5px] border-b-transparent text-[13px] max-[1120px]:text-[12px] font-semibold transition-colors duration-150 whitespace-nowrap max-[900px]:w-full max-[900px]:px-4 max-[900px]:py-[11px] max-[900px]:border-b-0 max-[900px]:border-l-[3px] max-[900px]:border-l-transparent ${
                     item.iconOnly
                       ? 'px-3.5 max-[1120px]:px-2.5 max-[900px]:justify-start'
                       : 'px-[9px] max-[1120px]:px-1.5 max-[900px]:justify-between'
                   } ${
-                    isActive
-                      ? 'bg-sage-100 text-ink-900 border-b-sage-700 max-[900px]:border-l-sage-700'
-                      : isMenuOpen
-                        ? 'text-sage-700'
-                        : 'text-ink-900'
+                    overlayMode
+                      ? isActive
+                        ? 'bg-white/20 text-white border-b-[#df6500] max-[900px]:border-l-[#df6500]'
+                        : 'text-white hover:text-white hover:bg-white/15'
+                      : isActive
+                        ? 'bg-sage-100 text-ink-900 border-b-sage-700 max-[900px]:border-l-sage-700'
+                        : isMenuOpen
+                          ? 'text-sage-700 hover:text-ink-900 hover:bg-sage-100'
+                          : 'text-ink-900 hover:text-ink-900 hover:bg-sage-100'
                   }`}
                   aria-label={item.iconOnly ? item.label : undefined}
                   aria-current={isActive ? 'page' : undefined}
@@ -82,7 +90,13 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen }) {
                       size={13}
                       strokeWidth={2}
                       className={`transition-transform duration-150 shrink-0 ${
-                        isMenuOpen ? 'rotate-180 text-sage-900' : 'text-sage-700'
+                        overlayMode
+                          ? isMenuOpen
+                            ? 'rotate-180 text-[#df6500]'
+                            : 'text-white/80'
+                          : isMenuOpen
+                            ? 'rotate-180 text-sage-900'
+                            : 'text-sage-700'
                       }`}
                     />
                   )}

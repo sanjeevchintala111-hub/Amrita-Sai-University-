@@ -161,7 +161,7 @@ export default function HeroSection({
   return (
     <section id="sec-hero" className="relative w-full bg-black" aria-label="Campus spotlight">
       <div
-        className="relative w-full h-[88vh] min-h-[680px] max-h-[940px] max-[900px]:h-[560px] max-[900px]:min-h-[520px] max-[560px]:h-[470px] max-[560px]:min-h-[450px] overflow-hidden bg-navy-950"
+        className="relative w-full h-[100vh] min-h-[640px] max-h-[1000px] max-[900px]:h-[85vh] max-[900px]:min-h-[540px] max-[560px]:h-[78vh] max-[560px]:min-h-[480px] overflow-hidden bg-black"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={resetParallax}
       >
@@ -206,13 +206,13 @@ export default function HeroSection({
                   }}
                 />
                 <div
-                  className="absolute inset-0 pointer-events-none bg-[linear-gradient(95deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.42)_44%,rgba(0,0,0,0.06)_78%)]"
+                  className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0.42)_0%,rgba(0,0,0,0.06)_42%,rgba(0,0,0,0.68)_100%)]"
                   aria-hidden="true"
                 />
 
-                <div className={`${TW.container} relative z-10 h-full flex items-center`}>
+                <div className={`${TW.container} relative z-10 h-full flex items-end pb-14 max-[900px]:pb-10`}>
                   <div
-                    className="max-w-[520px] pl-6 max-[900px]:px-9 transition-transform duration-250 ease-out"
+                    className="max-w-[520px] pl-6 max-[900px]:px-6 transition-transform duration-250 ease-out"
                     style={
                       isAdminEdit
                         ? undefined

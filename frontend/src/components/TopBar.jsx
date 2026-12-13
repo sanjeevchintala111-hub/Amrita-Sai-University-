@@ -67,7 +67,7 @@ function SocialIcons({ onOpenMap }) {
   );
 }
 
-export default function TopBar({ onSelectSection }) {
+export default function TopBar({ onSelectSection, overlayMode = false }) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const searchWrapRef = useRef(null);
@@ -92,7 +92,13 @@ export default function TopBar({ onSelectSection }) {
   }, []);
 
   return (
-    <div className="top-bar bg-black text-white text-[12px] h-10 flex items-center relative z-40 border-b border-[#cc0000]">
+    <div
+      className={`top-bar text-white text-[12px] h-9 flex items-center relative z-40 border-b ${
+        overlayMode
+          ? 'bg-black/65 border-white/15'
+          : 'bg-black border-[#cc0000]'
+      }`}
+    >
       <div className="w-full px-7 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <button
