@@ -1,3 +1,4 @@
+import { upload } from '@vercel/blob/client';
 import { apiUrl } from './apiClient';
 
 const DB_NAME = 'asist_cms_media_db';
@@ -96,15 +97,88 @@ export function extractMediaSrc(stored) {
   return { src: '', isObjectUrl: false };
 }
 
+function extractBlobMeta(key, payload) {
+  if (payload instanceof Blob) {
+    const mime = payload.type || 'application/octet-stream';
+    const kind = mime.startsWith('video/')
+      ? 'video'
+      : mime.startsWith('image/')
+        ? 'image'
+        : 'document';
+    return {
+      rawBlob: payload,
+      kind,
+      name: payload.name || key,
+      mime,
+      size: `${Math.max(1, Math.round(payload.size / 1024))} KB`,
+    };
+  }
+  if (payload && typeof payload === 'object' && payload.blob instanceof Blob) {
+    const mime = payload.type || payload.blob.type || 'application/pdf';
+    const kind =
+      payload.kind ||
+      (mime.startsWith('video/')
+        ? 'video'
+        : mime.startsWith('image/')
+          ? 'image'
+          : 'document');
+    return {
+      rawBlob: payload.blob,
+      kind,
+      name: payload.name || payload.blob.name || key,
+      mime,
+      size: payload.size || `${Math.max(1, Math.round(payload.blob.size / 1024))} KB`,
+    };
+  }
+  return null;
+}
+
+async function tryUploadToVercelBlob(key, meta) {
+  try {
+    const statusRes = await fetch(apiUrl('/api/blob-upload'));
+    if (!statusRes.ok) return null;
+    const statusJson = await statusRes.json();
+    if (!statusJson?.enabled) return null;
+
+    const safeKey = String(key).replace(/[^a-zA-Z0-9._-]/g, '_');
+    const safeName = String(meta.name || 'media').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const pathname = `asist-media/${safeKey}-${safeName}`;
+    const blob = await upload(pathname, meta.rawBlob, {
+      access: 'public',
+      handleUploadUrl: apiUrl('/api/blob-upload'),
+    });
+    return blob?.url || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function saveMediaItem(key, payload) {
   await idbPut(key, payload);
 
   try {
     let body = null;
-    if (typeof payload === 'string') {
+    const blobMeta = extractBlobMeta(key, payload);
+
+    if (blobMeta && (blobMeta.kind === 'video' || blobMeta.rawBlob.size > 2.5 * 1024 * 1024)) {
+      const blobUrl = await tryUploadToVercelBlob(key, blobMeta);
+      if (blobUrl) {
+        const storedMeta = {
+          name: blobMeta.name,
+          size: blobMeta.size,
+          type: blobMeta.mime,
+          kind: blobMeta.kind,
+          dataUrl: blobUrl,
+        };
+        await idbPut(key, blobMeta.kind === 'image' ? blobUrl : storedMeta);
+        body = { key, ...storedMeta };
+      }
+    }
+
+    if (!body && typeof payload === 'string') {
       const kind = payload.startsWith('data:video/') ? 'video' : 'image';
       body = { key, kind, name: key, type: kind === 'video' ? 'video/*' : 'image/*', size: '', dataUrl: payload };
-    } else if (payload instanceof Blob) {
+    } else if (!body && payload instanceof Blob) {
       const dataUrl = await blobToDataUrl(payload);
       if (dataUrl) {
         const mime = payload.type || 'application/octet-stream';
@@ -122,7 +196,7 @@ export async function saveMediaItem(key, payload) {
           dataUrl,
         };
       }
-    } else if (payload && typeof payload === 'object') {
+    } else if (!body && payload && typeof payload === 'object') {
       const dataUrl =
         typeof payload.dataUrl === 'string'
           ? payload.dataUrl

@@ -1,3 +1,5 @@
+import { del } from '@vercel/blob';
+import { handleUpload } from '@vercel/blob/client';
 import { ensureSchema, getSql, isDatabaseConfigured } from './db.js';
 import {
   localClearAllCms,
@@ -13,6 +15,20 @@ import {
 
 const MAX_BODY_BYTES = 75 * 1024 * 1024; // 75MB limit for PDFs, photos, and videos
 const IS_VERCEL = Boolean(process.env.VERCEL);
+
+function isBlobConfigured() {
+  return Boolean((process.env.BLOB_READ_WRITE_TOKEN || '').trim());
+}
+
+async function cleanupBlobUrl(maybeUrl) {
+  if (!isBlobConfigured() || typeof maybeUrl !== 'string') return;
+  if (!maybeUrl.includes('.blob.vercel-storage.com')) return;
+  try {
+    await del(maybeUrl);
+  } catch {
+    // Ignore cleanup errors for already-deleted or external blobs.
+  }
+}
 
 let neonOfflineUntil = 0;
 
@@ -115,12 +131,57 @@ export async function handleApiRequest(req, res) {
         sendJson(res, 200, {
           ok: true,
           connected: false,
+          blobEnabled: isBlobConfigured(),
           reason: 'DATABASE_URL not set',
         });
         return true;
       }
-      sendJson(res, 200, { ok: true, connected: true, storage: mode });
+      sendJson(res, 200, {
+        ok: true,
+        connected: true,
+        storage: mode,
+        blobEnabled: isBlobConfigured(),
+      });
       return true;
+    }
+
+    if (pathname === '/api/blob-upload') {
+      if (method === 'GET') {
+        sendJson(res, 200, { enabled: isBlobConfigured() });
+        return true;
+      }
+      if (method === 'POST') {
+        if (!isBlobConfigured()) {
+          sendJson(res, 503, {
+            enabled: false,
+            error: 'BLOB_READ_WRITE_TOKEN not configured',
+          });
+          return true;
+        }
+        const body = await readJsonBody(req);
+        const jsonResponse = await handleUpload({
+          body,
+          request: req,
+          onBeforeGenerateToken: async () => ({
+            allowedContentTypes: [
+              'video/mp4',
+              'video/webm',
+              'video/quicktime',
+              'video/ogg',
+              'image/jpeg',
+              'image/png',
+              'image/webp',
+              'image/gif',
+              'image/svg+xml',
+              'application/pdf',
+            ],
+            addRandomSuffix: true,
+          }),
+          onUploadCompleted: async () => {},
+        });
+        sendJson(res, 200, jsonResponse);
+        return true;
+      }
     }
 
     if (pathname === '/api/cms') {
@@ -249,7 +310,11 @@ export async function handleApiRequest(req, res) {
 
         if (method === 'DELETE') {
           const key = url.searchParams.get('key');
-          if (key) await localDeleteMedia(key);
+          if (key) {
+            const existing = await localGetMedia(key);
+            await cleanupBlobUrl(existing?.dataUrl);
+            await localDeleteMedia(key);
+          }
           sendJson(res, 200, { ok: true, connected: true, storage: 'local' });
           return true;
         }
@@ -327,6 +392,10 @@ export async function handleApiRequest(req, res) {
       if (method === 'DELETE') {
         const key = url.searchParams.get('key');
         if (key) {
+          const existing = await sql`
+            SELECT data_url FROM cms_media WHERE slot_key = ${key} LIMIT 1
+          `;
+          await cleanupBlobUrl(existing[0]?.data_url);
           await sql`DELETE FROM cms_media WHERE slot_key = ${key}`;
         }
         sendJson(res, 200, { ok: true, connected: true, storage: 'neon' });
