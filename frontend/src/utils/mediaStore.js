@@ -153,6 +153,59 @@ async function tryUploadToVercelBlob(key, meta) {
   }
 }
 
+const CHUNK_CHAR_LIMIT = 1_500_000; // ~1.5 MB per chunk, safely below Vercel's 4.5 MB limit
+
+async function saveChunkedToDb(body) {
+  const fullDataUrl = body.dataUrl;
+  const totalChunks = Math.ceil(fullDataUrl.length / CHUNK_CHAR_LIMIT);
+
+  for (let i = 0; i < totalChunks; i += 1) {
+    const slice = fullDataUrl.slice(i * CHUNK_CHAR_LIMIT, (i + 1) * CHUNK_CHAR_LIMIT);
+    const chunkRes = await fetch(apiUrl('/api/media'), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        key: `${body.key}__chunk_${i}`,
+        kind: 'chunk',
+        name: body.name,
+        type: body.type,
+        size: String(slice.length),
+        dataUrl: slice,
+      }),
+    });
+    if (!chunkRes.ok) {
+      return { ok: true, connected: false, error: `Chunk ${i + 1} HTTP ${chunkRes.status}` };
+    }
+  }
+
+  const manifest = JSON.stringify({
+    __chunked: true,
+    kind: body.kind,
+    name: body.name,
+    type: body.type,
+    size: body.size,
+    chunkCount: totalChunks,
+  });
+
+  const manifestRes = await fetch(apiUrl('/api/media'), {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      key: body.key,
+      kind: 'chunked',
+      name: body.name,
+      type: body.type,
+      size: body.size,
+      dataUrl: manifest,
+    }),
+  });
+  if (manifestRes.ok) {
+    const json = await manifestRes.json();
+    return { ok: true, connected: Boolean(json?.connected) };
+  }
+  return { ok: true, connected: false, error: `Manifest HTTP ${manifestRes.status}` };
+}
+
 export async function saveMediaItem(key, payload) {
   await idbPut(key, payload);
 
@@ -227,6 +280,9 @@ export async function saveMediaItem(key, payload) {
     }
 
     if (body) {
+      if (body.dataUrl.startsWith('data:') && body.dataUrl.length > CHUNK_CHAR_LIMIT) {
+        return await saveChunkedToDb(body);
+      }
       const res = await fetch(apiUrl('/api/media'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -259,6 +315,46 @@ export async function getMediaItem(key) {
     if (res.ok) {
       const json = await res.json();
       if (json?.connected && json?.found && json.dataUrl) {
+        if (json.kind === 'chunked' || json.dataUrl.startsWith('{"__chunked":true')) {
+          try {
+            const manifest = JSON.parse(json.dataUrl);
+            const count = Number(manifest?.chunkCount) || 0;
+            if (count > 0) {
+              const parts = new Array(count);
+              for (let i = 0; i < count; i += 4) {
+                const batch = [];
+                for (let j = i; j < Math.min(i + 4, count); j += 1) {
+                  batch.push(
+                    fetch(apiUrl(`/api/media?key=${encodeURIComponent(`${key}__chunk_${j}`)}`))
+                      .then((r) => r.json())
+                      .then((c) => {
+                        parts[j] = c?.dataUrl || '';
+                      })
+                  );
+                }
+                await Promise.all(batch);
+              }
+              const fullDataUrl = parts.join('');
+              if (fullDataUrl) {
+                if (manifest.kind === 'image') {
+                  await idbPut(key, fullDataUrl);
+                  return fullDataUrl;
+                }
+                const assembled = {
+                  name: manifest.name || json.name,
+                  size: manifest.size || json.size,
+                  type: manifest.type || json.type,
+                  kind: manifest.kind || 'video',
+                  dataUrl: fullDataUrl,
+                };
+                await idbPut(key, assembled);
+                return assembled;
+              }
+            }
+          } catch {
+            // Fall through if manifest/chunk fetch fails.
+          }
+        }
         if (json.kind === 'image') {
           await idbPut(key, json.dataUrl);
           return json.dataUrl;
