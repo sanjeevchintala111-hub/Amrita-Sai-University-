@@ -136,9 +136,9 @@ function extractBlobMeta(key, payload) {
 async function tryUploadToVercelBlob(key, meta) {
   try {
     const statusRes = await fetch(apiUrl('/api/blob-upload'));
-    if (!statusRes.ok) return null;
+    if (!statusRes.ok) return { url: null, error: `Blob status HTTP ${statusRes.status}` };
     const statusJson = await statusRes.json();
-    if (!statusJson?.enabled) return null;
+    if (!statusJson?.enabled) return { url: null, error: 'Vercel Blob disabled' };
 
     const safeKey = String(key).replace(/[^a-zA-Z0-9._-]/g, '_');
     const safeName = String(meta.name || 'media').replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -147,9 +147,9 @@ async function tryUploadToVercelBlob(key, meta) {
       access: 'public',
       handleUploadUrl: apiUrl('/api/blob-upload'),
     });
-    return blob?.url || null;
-  } catch {
-    return null;
+    return { url: blob?.url || null, error: blob?.url ? '' : 'Blob URL missing' };
+  } catch (err) {
+    return { url: null, error: err?.message || 'Blob upload failed' };
   }
 }
 
@@ -158,10 +158,11 @@ export async function saveMediaItem(key, payload) {
 
   try {
     let body = null;
+    let blobError = '';
     const blobMeta = extractBlobMeta(key, payload);
 
     if (blobMeta && (blobMeta.kind === 'video' || blobMeta.rawBlob.size > 2.5 * 1024 * 1024)) {
-      const blobUrl = await tryUploadToVercelBlob(key, blobMeta);
+      const { url: blobUrl, error } = await tryUploadToVercelBlob(key, blobMeta);
       if (blobUrl) {
         const storedMeta = {
           name: blobMeta.name,
@@ -172,6 +173,8 @@ export async function saveMediaItem(key, payload) {
         };
         await idbPut(key, blobMeta.kind === 'image' ? blobUrl : storedMeta);
         body = { key, ...storedMeta };
+      } else if (error) {
+        blobError = error;
       }
     }
 
@@ -233,7 +236,11 @@ export async function saveMediaItem(key, payload) {
         const json = await res.json();
         return { ok: true, connected: Boolean(json?.connected) };
       }
-      return { ok: true, connected: false, error: `HTTP ${res.status}` };
+      return {
+        ok: true,
+        connected: false,
+        error: blobError ? `HTTP ${res.status} (${blobError})` : `HTTP ${res.status}`,
+      };
     }
   } catch (err) {
     return { ok: true, connected: false, error: err?.message || 'Network error' };
