@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowRight, Calendar, Film, MapPin, Pause, Play, RotateCcw, Upload, X } from 'lucide-react';
 import { SPOTLIGHT_ITEMS } from '../data/siteData';
-import { deleteMediaItem, extractMediaSrc, getMediaItem, saveMediaItem } from '../utils/mediaStore';
+import {
+  deleteMediaItem,
+  extractMediaSrc,
+  getCachedMediaItem,
+  getMediaItem,
+  saveMediaItem,
+} from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
 import AdminHomeImage from './AdminHomeImage';
 import { TW } from '../utils/tw';
@@ -15,22 +21,34 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
   const inputRef = useRef(null);
   const [customVideoUrl, setCustomVideoUrl] = useState('');
   const [playing, setPlaying] = useState(true);
+  const [syncStatus, setSyncStatus] = useState('');
   const storageKey = `${VIDEO_STORAGE_PREFIX}${eventId}_${clip.id}`;
 
   useEffect(() => {
     let active = true;
-    let objectUrl = '';
+    const objectUrls = [];
+
+    getCachedMediaItem(storageKey).then((cached) => {
+      if (!active || !cached) return;
+      const { src, isObjectUrl } = extractMediaSrc(cached);
+      if (src) {
+        if (isObjectUrl) objectUrls.push(src);
+        setCustomVideoUrl(src);
+      }
+    });
+
     getMediaItem(storageKey).then((stored) => {
       if (!active || !stored) return;
       const { src, isObjectUrl } = extractMediaSrc(stored);
       if (src) {
-        if (isObjectUrl) objectUrl = src;
+        if (isObjectUrl) objectUrls.push(src);
         setCustomVideoUrl(src);
       }
     });
+
     return () => {
       active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, [storageKey]);
 
@@ -41,7 +59,16 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
     }
     const url = URL.createObjectURL(file);
     setCustomVideoUrl(url);
-    await saveMediaItem(storageKey, file);
+    setSyncStatus('Saving...');
+    const res = await saveMediaItem(storageKey, file);
+    setSyncStatus(
+      res?.connected
+        ? 'Saved to DB!'
+        : res?.error
+          ? `Local only (${res.error})`
+          : 'Saved locally'
+    );
+    window.setTimeout(() => setSyncStatus(''), 4000);
   };
 
   const handleVideoReset = (e) => {
@@ -142,6 +169,11 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
 
         {isAdminEdit && (
           <div className="image-slot absolute bottom-2 right-2 z-[20] inline-flex items-center gap-1">
+            {syncStatus && (
+              <span className="px-1.5 py-0.5 bg-black/90 text-white text-[9.5px] font-bold border border-white/40">
+                {syncStatus}
+              </span>
+            )}
             <button
               type="button"
               onClick={(e) => {

@@ -151,6 +151,7 @@ export function handleCorsPreflight(req, res) {
 function sendJson(res, status, data) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(data));
 }
 
@@ -335,7 +336,6 @@ export async function handleApiRequest(req, res) {
             ],
             addRandomSuffix: true,
           }),
-          onUploadCompleted: async () => {},
         });
         sendJson(res, 200, jsonResponse);
         return true;
