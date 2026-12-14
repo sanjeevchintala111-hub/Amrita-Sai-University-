@@ -194,7 +194,7 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
                               className={dropdownItemBase}
                               onClick={() => {
                                 setOpenMenuId(null);
-                                onSelectTab('home', 'sec-spotlight');
+                                onSelectTab('home', 'sec-events');
                               }}
                             >
                               <span>Events</span>

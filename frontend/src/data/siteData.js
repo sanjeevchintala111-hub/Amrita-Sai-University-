@@ -1,7 +1,7 @@
 export const TOP_UTILITY_LINKS = [
   { label: 'NAAC', href: '#naac', description: 'NAAC Accreditation & Self-Study Reports' },
   { label: 'NIRF', href: '#nirf', description: 'National Institutional Ranking Framework Data' },
-  { label: 'Fee Structure', href: '#fee-structure', description: 'B.Tech, M.Tech, MBA & Diploma Fee Details' },
+  { label: 'Fee Structure', href: '#admissions/fee-structure', target: 'admissions', subTarget: 'Fee Structure', description: 'B.Tech, M.Tech, MBA & Diploma Fee Details' },
   { label: 'ERP', href: '#erp', description: 'Student & Faculty Campus ERP Portal' },
 ];
 

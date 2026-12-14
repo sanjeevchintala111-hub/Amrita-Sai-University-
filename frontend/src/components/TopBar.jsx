@@ -128,7 +128,7 @@ export default function TopBar({ onSelectSection, overlayMode = false }) {
                 className="text-white font-medium text-[11.5px] tracking-[0.01em] transition-colors duration-150 whitespace-nowrap hover:text-[#df6500]"
                 onClick={(e) => {
                   e.preventDefault();
-                  onSelectSection(link.href.replace('#', ''));
+                  onSelectSection(link.target || link.href.replace('#', ''), link.subTarget || null);
                 }}
               >
                 {link.label}

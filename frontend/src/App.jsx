@@ -900,7 +900,7 @@ export default function App() {
       )}
       <div
         ref={shellRef}
-        className={`site-shell min-h-screen flex flex-col overflow-x-hidden ${
+        className={`site-shell min-h-screen flex flex-col overflow-x-clip ${
           effectiveCmsMode === 'admin-edit' ? 'site-shell--admin-edit' : ''
         } ${effectiveCmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''}`}
       >
@@ -951,7 +951,7 @@ export default function App() {
           }
         >
           {isHomeOverlay && <AnnouncementBar onNavigate={navigateToPage} />}
-          <TopBar onSelectSection={(id) => navigateToPage(id)} overlayMode={isHomeOverlay} />
+          <TopBar onSelectSection={(id, sub) => navigateToPage(id, sub)} overlayMode={isHomeOverlay} />
           <Header
             onOpenTour={() => navigateToPage('campus-tour')}
             onOpenApply={() => navigateToPage('apply')}
