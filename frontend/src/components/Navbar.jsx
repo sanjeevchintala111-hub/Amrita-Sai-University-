@@ -36,8 +36,8 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
       ref={navRef}
       className={`main-nav relative z-25 border-t border-b ${
         overlayMode
-          ? 'bg-black/25 backdrop-blur-[2px] border-white/15 max-[900px]:bg-black/90'
-          : 'bg-sage-50 border-t-sage-100 border-b-sage-300'
+          ? 'bg-black/25 backdrop-blur-[2px] border-white/15 max-[900px]:bg-black/95 max-[900px]:max-h-[75vh] max-[900px]:overflow-y-auto max-[900px]:shadow-2xl'
+          : 'bg-sage-50 border-t-sage-100 border-b-sage-300 max-[900px]:max-h-[75vh] max-[900px]:overflow-y-auto max-[900px]:shadow-xl'
       } ${
         mobileMenuOpen ? 'block' : 'max-[900px]:hidden'
       }`}
@@ -53,6 +53,9 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
               hasDropdown && item.subItems.some((sub) => Boolean(sub.children?.length));
             const activeSub = hasDropdown ? item.subItems[activeSubIndex] : null;
             const nestedChildren = activeSub?.children || [];
+
+            const showRightColumn =
+              hasNestedColumn && (item.id === 'about' || nestedChildren.length > 0);
 
             return (
               <li
@@ -107,7 +110,7 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
                     className={`absolute top-full z-50 bg-white border border-sage-300 border-t-2 border-t-[#df6500] rounded-none shadow-[0_20px_44px_rgba(0,0,0,0.18)] max-[900px]:static max-[900px]:block max-[900px]:min-w-0 max-[900px]:shadow-none max-[900px]:border-0 max-[900px]:rounded-none max-[900px]:bg-[#eeeeee] max-[900px]:pt-1 max-[900px]:pb-2 max-[900px]:pl-5 ${
                       item.alignRight ? 'left-auto right-0' : 'left-0'
                     } ${
-                      hasNestedColumn
+                      showRightColumn
                         ? 'grid grid-cols-[270px_260px] min-w-[550px] p-3 gap-2'
                         : 'min-w-[240px] p-2.5'
                     }`}
@@ -115,14 +118,17 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
                   >
                     <div
                       className={`flex flex-col gap-1 ${
-                        hasNestedColumn
+                        showRightColumn
                           ? 'pr-2.5 border-r border-sage-100 max-[900px]:pr-0 max-[900px]:border-r-0'
                           : ''
                       }`}
                     >
                       {item.subItems.map((sub, idx) => {
                         const isSubActive = hasNestedColumn && idx === activeSubIndex;
-                        return (
+                        const showRightColumn =
+              hasNestedColumn && (item.id === 'about' || nestedChildren.length > 0);
+
+            return (
                           <button
                             key={sub.label}
                             type="button"
@@ -149,22 +155,63 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
                       })}
                     </div>
 
-                    {hasNestedColumn && (
+                    {showRightColumn && (
                       <div className="flex flex-col gap-1 pl-1.5 max-[900px]:pl-3.5">
-                        {nestedChildren.map((childLabel) => (
-                          <button
-                            key={childLabel}
-                            type="button"
-                            role="menuitem"
-                            className={dropdownItemBase}
-                            onClick={() => {
-                              setOpenMenuId(null);
-                              onSelectTab(item.id, childLabel);
-                            }}
-                          >
-                            <span>{childLabel}</span>
-                          </button>
-                        ))}
+                        {nestedChildren.length > 0 ? (
+                          nestedChildren.map((childLabel) => (
+                            <button
+                              key={childLabel}
+                              type="button"
+                              role="menuitem"
+                              className={dropdownItemBase}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                onSelectTab(item.id, childLabel);
+                              }}
+                            >
+                              <span>{childLabel}</span>
+                            </button>
+                          ))
+                        ) : item.id === 'about' ? (
+                          <div className="flex flex-col gap-2 pt-1">
+                            <p className="m-0 px-3 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#cc0000]">
+                              Campus Highlights
+                            </p>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={dropdownItemBase}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                onSelectTab('gallery');
+                              }}
+                            >
+                              <span>Amrita Sai Gallery</span>
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={dropdownItemBase}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                onSelectTab('home', 'sec-spotlight');
+                              }}
+                            >
+                              <span>Events</span>
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={dropdownItemBase}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                onSelectTab('home', 'sec-news');
+                              }}
+                            >
+                              <span>News</span>
+                            </button>
+                          </div>
+                        ) : null}
                       </div>
                     )}
                   </div>

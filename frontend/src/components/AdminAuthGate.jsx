@@ -1,19 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Lock, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Lock, ShieldAlert } from 'lucide-react';
 import { apiUrl } from '../utils/apiClient';
 
 /**
- * Full-screen Google Sign-In gate for Admin Studio (/admin or #admin).
- * Only opens Admin Studio when the signed-in Google account matches
- * ADMIN_ALLOWED_EMAILS on the backend.
+ * Full-screen Sign-In gate for Admin Studio (/admin or #admin).
+ * Supports Admin Name & Password (ADMIN_USERNAME / ADMIN_PASSWORD)
+ * and/or authorized Google Sign-In (GOOGLE_CLIENT_ID / ADMIN_ALLOWED_EMAILS).
  */
-export default function AdminAuthGate({ clientId, onAuthenticated, onCancel }) {
+export default function AdminAuthGate({
+  clientId,
+  passwordEnabled = false,
+  googleEnabled = false,
+  onAuthenticated,
+  onCancel,
+}) {
   const btnContainerRef = useRef(null);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [verifying, setVerifying] = useState(false);
 
   useEffect(() => {
-    if (!clientId) return undefined;
+    if (!googleEnabled || !clientId) return undefined;
     let cancelled = false;
 
     const initGoogleButton = () => {
@@ -83,14 +92,42 @@ export default function AdminAuthGate({ clientId, onAuthenticated, onCancel }) {
       cancelled = true;
       script.removeEventListener('load', initGoogleButton);
     };
-  }, [clientId, onAuthenticated]);
+  }, [clientId, googleEnabled, onAuthenticated]);
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault();
+    if (!username.trim() || !password) {
+      setErrorMsg('Please enter both admin name and password.');
+      return;
+    }
+    setVerifying(true);
+    setErrorMsg('');
+    try {
+      const res = await fetch(apiUrl('/api/admin-auth'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username: username.trim(), password }),
+      });
+      const json = await res.json();
+      if (res.ok && json?.authenticated) {
+        onAuthenticated(json.email || username.trim());
+      } else {
+        setErrorMsg(json?.error || 'Invalid admin name or password.');
+      }
+    } catch {
+      setErrorMsg('Unable to reach authentication server.');
+    } finally {
+      setVerifying(false);
+    }
+  };
 
   return (
     <div
       className="fixed inset-0 z-[1400] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Admin Google Sign-In Required"
+      aria-label="Admin Studio Sign-In Required"
     >
       <div className="w-full max-w-[440px] bg-white border border-[#cccccc] shadow-[0_24px_60px_rgba(0,0,0,0.4)] p-7 text-center">
         <div className="w-12 h-12 mx-auto mb-4 bg-[#eeeeee] border border-[#cccccc] flex items-center justify-center text-[#cc0000]">
@@ -104,18 +141,81 @@ export default function AdminAuthGate({ clientId, onAuthenticated, onCancel }) {
           Admin Studio Sign-In
         </h2>
         <p className="m-0 mt-2 text-[13.5px] leading-[1.55] text-black">
-          Sign in with the authorized university Google account to open Admin Studio. Other Google
-          accounts will be denied access.
+          Enter your authorized admin credentials to open Admin Studio.
         </p>
 
-        <div className="mt-6 flex flex-col items-center justify-center min-h-[48px]">
-          <div ref={btnContainerRef} />
-          {verifying && (
-            <p className="m-0 mt-2 text-[12px] font-semibold text-[#df6500]">
-              Verifying Google account...
-            </p>
-          )}
-        </div>
+        {passwordEnabled && (
+          <form onSubmit={handlePasswordSubmit} className="mt-5 flex flex-col gap-3 text-left">
+            <div>
+              <label
+                htmlFor="admin-username"
+                className="block text-[11.5px] font-bold uppercase tracking-[0.06em] text-black mb-1"
+              >
+                Admin Name
+              </label>
+              <input
+                id="admin-username"
+                type="text"
+                autoComplete="username"
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter admin name"
+                className="w-full px-3 py-2.5 bg-[#eeeeee] border border-[#cccccc] text-[13.5px] text-black focus:outline-none focus:border-[#cc0000]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="admin-password"
+                className="block text-[11.5px] font-bold uppercase tracking-[0.06em] text-black mb-1"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  className="w-full px-3 py-2.5 pr-10 bg-[#eeeeee] border border-[#cccccc] text-[13.5px] text-black focus:outline-none focus:border-[#cc0000]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 bg-transparent border-0 p-1 text-black/70 hover:text-black"
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={verifying}
+              className="mt-1 w-full py-2.5 bg-[#cc0000] text-white text-[13px] font-bold uppercase tracking-[0.06em] hover:bg-[#df6500] transition-colors disabled:opacity-60"
+            >
+              {verifying ? 'Verifying...' : 'Sign In to Admin Studio'}
+            </button>
+          </form>
+        )}
+
+        {googleEnabled && (
+          <div className="mt-5 flex flex-col items-center justify-center">
+            {passwordEnabled && (
+              <div className="w-full flex items-center gap-2 mb-4 text-[11px] font-bold uppercase text-black/60">
+                <span className="flex-1 h-px bg-[#cccccc]" />
+                <span>or</span>
+                <span className="flex-1 h-px bg-[#cccccc]" />
+              </div>
+            )}
+            <div ref={btnContainerRef} className="min-h-[44px]" />
+          </div>
+        )}
 
         {errorMsg && (
           <div className="mt-4 p-3 bg-[#eeeeee] border border-[#cc0000] text-left flex items-start gap-2 text-[12.5px] font-semibold text-[#cc0000]">

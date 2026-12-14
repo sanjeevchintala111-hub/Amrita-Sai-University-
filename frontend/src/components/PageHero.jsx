@@ -83,10 +83,8 @@ export default function PageHero({
   return (
     <>
       <section
-        className={`relative text-white overflow-hidden border-b-2 border-[#df6500] ${
-          displayHeroImage
-            ? 'bg-black py-[54px]'
-            : 'bg-[#cc0000] py-[54px]'
+        className={`relative text-white overflow-hidden border-b-2 border-[#df6500] min-h-[480px] max-[900px]:min-h-[360px] max-[560px]:min-h-[280px] flex items-center py-[72px] ${
+          displayHeroImage ? 'bg-black' : 'bg-[#cc0000]'
         }`}
         aria-label={title}
         onMouseMove={handleMouseMove}

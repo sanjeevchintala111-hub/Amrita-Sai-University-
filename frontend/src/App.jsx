@@ -170,6 +170,8 @@ export default function App() {
   const [adminAuth, setAdminAuth] = useState({
     checked: false,
     configured: false,
+    passwordEnabled: false,
+    googleEnabled: false,
     authenticated: false,
     clientId: '',
     email: null,
@@ -204,6 +206,8 @@ export default function App() {
         setAdminAuth({
           checked: true,
           configured: Boolean(json?.configured),
+          passwordEnabled: Boolean(json?.passwordEnabled),
+          googleEnabled: Boolean(json?.googleEnabled),
           authenticated: Boolean(json?.authenticated),
           clientId: json?.clientId || '',
           email: json?.email || null,
@@ -789,7 +793,13 @@ export default function App() {
     if (sectionId === 'home') {
       window.location.hash = 'home';
       setActivePage({ id: 'home', title: 'Home', subTitle: null });
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (typeof subTitle === 'string' && subTitle.startsWith('sec-')) {
+        window.setTimeout(() => {
+          document.getElementById(subTitle)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
       return;
     }
 
@@ -880,6 +890,8 @@ export default function App() {
       {cmsMode !== 'user' && adminAuth.checked && adminAuth.configured && !adminAuth.authenticated && (
         <AdminAuthGate
           clientId={adminAuth.clientId}
+          passwordEnabled={adminAuth.passwordEnabled}
+          googleEnabled={adminAuth.googleEnabled}
           onAuthenticated={(email) =>
             setAdminAuth((prev) => ({ ...prev, authenticated: true, email }))
           }
@@ -888,7 +900,7 @@ export default function App() {
       )}
       <div
         ref={shellRef}
-        className={`site-shell min-h-screen flex flex-col ${
+        className={`site-shell min-h-screen flex flex-col overflow-x-hidden ${
           effectiveCmsMode === 'admin-edit' ? 'site-shell--admin-edit' : ''
         } ${effectiveCmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''}`}
       >
@@ -934,7 +946,7 @@ export default function App() {
         <div
           className={
             isHomeOverlay
-              ? 'absolute top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/80 via-black/45 to-transparent'
+              ? 'absolute top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/80 via-black/45 to-transparent max-[900px]:relative max-[900px]:bg-black max-[900px]:bg-none'
               : 'relative z-40'
           }
         >

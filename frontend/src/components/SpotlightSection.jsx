@@ -326,7 +326,7 @@ export default function SpotlightSection({ onSelectSpotlight, onNavigate }) {
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto grid grid-cols-2 max-[960px]:grid-cols-1 items-start">
-        <div className="sticky top-[44px] h-[calc(100vh-44px)] min-h-[520px] max-h-[820px] max-[960px]:static max-[960px]:h-[380px] max-[960px]:min-h-[340px] w-full overflow-hidden bg-black">
+        <div className="sticky top-[44px] h-[calc(100vh-44px)] min-h-[520px] max-h-[820px] max-[960px]:relative max-[960px]:top-0 max-[960px]:h-[280px] max-[960px]:min-h-[240px] w-full overflow-hidden bg-black">
           {items.map((item, idx) => {
             const isCurrent = idx === activeIndex;
             return (
@@ -401,7 +401,7 @@ export default function SpotlightSection({ onSelectSpotlight, onNavigate }) {
           )}
         </div>
 
-        <div className="px-10 max-[1120px]:px-7 max-[560px]:px-5 flex flex-col">
+        <div className="pl-10 pr-16 max-[1120px]:px-7 max-[560px]:px-5 flex flex-col">
           {items.map((item, idx) => {
             const isCurrent = idx === activeIndex;
             const videos = item.videos || [];
@@ -430,34 +430,7 @@ export default function SpotlightSection({ onSelectSpotlight, onNavigate }) {
                   {item.title}
                 </h3>
 
-                <p className="m-0 mt-3 text-[14.5px] leading-[1.68] text-black">
-                  {item.description}
-                </p>
-
-                <div className="mt-4 flex items-center flex-wrap gap-5">
-                  <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-black">
-                    <MapPin size={13} className="text-[#df6500] shrink-0" />
-                    <span>{item.venue}</span>
-                  </span>
-
-                  <button
-                    type="button"
-                    className="group/link inline-flex items-center gap-2 p-0 border-0 bg-transparent text-[13.5px] font-bold text-black transition-colors duration-150 hover:text-[#cc0000]"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectSpotlight(item);
-                    }}
-                  >
-                    <span>{item.meta} &mdash; Full Details</span>
-                    <ArrowRight
-                      size={15}
-                      strokeWidth={2}
-                      className="text-[#df6500] transition-transform duration-180 group-hover/link:translate-x-1"
-                    />
-                  </button>
-                </div>
-
-                <div className="mt-6 pt-3">
+                <div className="mt-5">
                   <div className="flex items-center gap-2 mb-3">
                     <Film size={14} className="text-[#cc0000]" />
                     <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-black">
@@ -465,7 +438,7 @@ export default function SpotlightSection({ onSelectSpotlight, onNavigate }) {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-3 max-[1180px]:grid-cols-2">
+                  <div className="grid grid-cols-2 max-[560px]:grid-cols-1 gap-4">
                     {videos.slice(0, 4).map((clip, vIdx) => (
                       <EventVideoBox
                         key={`${item.id}-${clip.id}`}

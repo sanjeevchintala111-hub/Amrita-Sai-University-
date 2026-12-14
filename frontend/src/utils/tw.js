@@ -12,7 +12,7 @@ export const TW = {
   pageBand: 'bg-white py-12 border-b border-sage-100',
 
   // Typography & headers
-  pill: 'inline-flex items-center gap-[7px] py-1 text-[#cc0000] text-[11.5px] font-bold tracking-[0.08em] uppercase',
+  pill: 'hidden',
   heading: 'mt-3 mb-2.5 font-lato text-[27px] font-black leading-[1.25] text-black',
   subheading: 'mt-3 mb-2.5 font-lato text-[23px] font-bold leading-[1.3] text-black',
   lead: 'm-0 text-[14.5px] leading-[1.68] text-black',

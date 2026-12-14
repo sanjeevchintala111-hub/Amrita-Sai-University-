@@ -34,8 +34,31 @@ function getAllowedAdminEmails() {
     .filter(Boolean);
 }
 
-function isAdminAuthConfigured() {
+function getAdminCredentials() {
+  return {
+    username: (process.env.ADMIN_USERNAME || '').trim(),
+    password: (process.env.ADMIN_PASSWORD || '').trim(),
+  };
+}
+
+function isPasswordAuthConfigured() {
+  const { username, password } = getAdminCredentials();
+  return Boolean(username && password);
+}
+
+function isGoogleAuthConfigured() {
   return Boolean(getAdminClientId() && getAllowedAdminEmails().length > 0);
+}
+
+function isAdminAuthConfigured() {
+  return isPasswordAuthConfigured() || isGoogleAuthConfigured();
+}
+
+function safeTextEqual(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 function getAdminSessionSecret() {
@@ -47,9 +70,9 @@ function getAdminSessionSecret() {
   ).trim();
 }
 
-function signAdminSession(email) {
+function signAdminSession(identity, type = 'google') {
   const payload = Buffer.from(
-    JSON.stringify({ email, exp: Date.now() + 7 * 24 * 60 * 60 * 1000 })
+    JSON.stringify({ email: identity, type, exp: Date.now() + 7 * 24 * 60 * 60 * 1000 })
   ).toString('base64url');
   const sig = crypto
     .createHmac('sha256', getAdminSessionSecret())
@@ -83,6 +106,10 @@ function verifyAdminSession(req) {
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (!parsed?.email || !parsed?.exp || Date.now() > parsed.exp) return null;
+    if (parsed.type === 'password') {
+      const { username } = getAdminCredentials();
+      return username && safeTextEqual(parsed.email, username) ? username : null;
+    }
     const allowed = getAllowedAdminEmails();
     if (!allowed.includes(String(parsed.email).toLowerCase())) return null;
     return String(parsed.email).toLowerCase();
@@ -199,12 +226,16 @@ export async function handleApiRequest(req, res) {
   try {
     if (pathname === '/api/admin-auth') {
       const clientId = getAdminClientId();
-      const configured = isAdminAuthConfigured();
+      const passwordEnabled = isPasswordAuthConfigured();
+      const googleEnabled = isGoogleAuthConfigured();
+      const configured = passwordEnabled || googleEnabled;
 
       if (method === 'GET') {
         if (!configured) {
           sendJson(res, 200, {
             configured: false,
+            passwordEnabled: false,
+            googleEnabled: false,
             authenticated: false,
             clientId,
           });
@@ -213,6 +244,8 @@ export async function handleApiRequest(req, res) {
         const email = verifyAdminSession(req);
         sendJson(res, 200, {
           configured: true,
+          passwordEnabled,
+          googleEnabled,
           authenticated: Boolean(email),
           email: email || null,
           clientId,
@@ -225,14 +258,47 @@ export async function handleApiRequest(req, res) {
           sendJson(res, 503, {
             ok: false,
             authenticated: false,
-            error: 'Google Admin Auth is not configured on the server.',
+            error: 'Admin authentication is not configured on the server.',
           });
           return true;
         }
         const body = await readJsonBody(req);
+
+        if (body?.username !== undefined || body?.password !== undefined) {
+          if (!passwordEnabled) {
+            sendJson(res, 400, { ok: false, error: 'Password login is not configured.' });
+            return true;
+          }
+          const creds = getAdminCredentials();
+          const okUser = safeTextEqual(String(body?.username || '').trim(), creds.username);
+          const okPass = safeTextEqual(String(body?.password || '').trim(), creds.password);
+          if (!okUser || !okPass) {
+            sendJson(res, 401, {
+              ok: false,
+              authenticated: false,
+              error: 'Invalid admin name or password.',
+            });
+            return true;
+          }
+          const sessionValue = signAdminSession(creds.username, 'password');
+          const cookieFlags = [
+            `${ADMIN_COOKIE_NAME}=${encodeURIComponent(sessionValue)}`,
+            'Path=/',
+            'HttpOnly',
+            'SameSite=Lax',
+            'Max-Age=604800',
+            IS_VERCEL ? 'Secure' : '',
+          ]
+            .filter(Boolean)
+            .join('; ');
+          res.setHeader('Set-Cookie', cookieFlags);
+          sendJson(res, 200, { ok: true, authenticated: true, email: creds.username });
+          return true;
+        }
+
         const idToken = String(body?.idToken || '').trim();
-        if (!idToken) {
-          sendJson(res, 400, { ok: false, error: 'Missing Google ID token' });
+        if (!idToken || !googleEnabled) {
+          sendJson(res, 400, { ok: false, error: 'Missing credentials' });
           return true;
         }
         const verifyRes = await fetch(

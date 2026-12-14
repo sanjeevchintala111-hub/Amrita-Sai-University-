@@ -218,6 +218,37 @@
   }
 }
 
+@keyframes galleryScrollDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes galleryScrollUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-gallery-down {
+  animation: galleryScrollDown 28s linear infinite;
+}
+
+.animate-gallery-up {
+  animation: galleryScrollUp 28s linear infinite;
+}
+
+.gallery-wall:hover .animate-gallery-down,
+.gallery-wall:hover .animate-gallery-up {
+  animation-play-state: paused;
+}
+
 /* ==================== ADMIN EDIT MODE HOVER / ACTIVE OUTLINES ==================== */
 .site-shell--admin-edit
   :is(h1, h2, h3, h4, h5, h6, p, li, td, th, label, blockquote, strong, em, span, a, button):not(

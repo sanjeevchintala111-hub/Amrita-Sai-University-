@@ -161,7 +161,7 @@ export default function HeroSection({
   return (
     <section id="sec-hero" className="relative w-full bg-black" aria-label="Campus spotlight">
       <div
-        className="relative w-full h-[100vh] min-h-[640px] max-h-[1000px] max-[900px]:h-[85vh] max-[900px]:min-h-[540px] max-[560px]:h-[78vh] max-[560px]:min-h-[480px] overflow-hidden bg-black"
+        className="relative w-full h-[100vh] min-h-[640px] max-h-[1000px] max-[900px]:h-[340px] max-[900px]:min-h-[300px] max-[560px]:h-[250px] max-[560px]:min-h-[230px] overflow-hidden bg-black"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={resetParallax}
       >
@@ -197,7 +197,7 @@ export default function HeroSection({
                 <img
                   src={displayImg}
                   alt={slide.badge}
-                  className="absolute inset-0 w-full h-full object-cover object-[center_42%] transition-transform duration-300 ease-out"
+                  className="absolute inset-0 w-full h-full object-cover object-[center_42%] transition-transform duration-300 ease-out max-[900px]:!transform-none"
                   style={{
                     objectPosition: slide.imagePosition,
                     transform: isAdminEdit
@@ -210,9 +210,9 @@ export default function HeroSection({
                   aria-hidden="true"
                 />
 
-                <div className={`${TW.container} relative z-10 h-full flex items-end pb-14 max-[900px]:pb-10`}>
+                <div className={`${TW.container} relative z-10 h-full flex items-end pb-14 max-[900px]:pt-6 max-[900px]:pb-8 max-[560px]:pb-7`}>
                   <div
-                    className="max-w-[520px] pl-6 max-[900px]:px-6 transition-transform duration-250 ease-out"
+                    className="max-w-[520px] pl-6 max-[900px]:pl-0 max-[900px]:pr-4 transition-transform duration-250 ease-out max-[900px]:!transform-none"
                     style={
                       isAdminEdit
                         ? undefined
@@ -317,7 +317,7 @@ export default function HeroSection({
             </div>
           )}
 
-          <div className="inline-flex items-center gap-[7px] bg-black/85 border border-white/25 text-white text-[11.5px] font-medium px-[13px] py-[7px] backdrop-blur-[6px]">
+          <div className="inline-flex max-[560px]:hidden items-center gap-[7px] bg-black/85 border border-white/25 text-white text-[11.5px] font-medium px-[13px] py-[7px] backdrop-blur-[6px]">
             <MapPin size={13} className="text-[#df6500]" />
             <span>{currentSlide.badge}</span>
           </div>
