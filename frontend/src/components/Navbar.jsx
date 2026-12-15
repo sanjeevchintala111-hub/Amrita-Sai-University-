@@ -210,6 +210,17 @@ export default function Navbar({ activeTab, onSelectTab, mobileMenuOpen, overlay
                             >
                               <span>News</span>
                             </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={dropdownItemBase}
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                onSelectTab('daily-news');
+                              }}
+                            >
+                              <span>Daily News</span>
+                            </button>
                           </div>
                         ) : null}
                       </div>

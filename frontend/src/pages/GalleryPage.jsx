@@ -90,59 +90,76 @@ export default function GalleryPage() {
             </span>
           </div>
 
-          {/* Single outer frame containing 5x4 vertically scrolling photo grid */}
+          {/* Single outer frame containing 5x4 vertically scrolling photo grid (or full 40-photo grid in Admin) */}
           <div className="gallery-wall border-2 border-black bg-[#eeeeee] p-3.5 shadow-[0_18px_42px_rgba(0,0,0,0.08)]">
-            <div className="grid grid-cols-5 gap-3.5 max-[1024px]:grid-cols-3 max-[640px]:grid-cols-2 h-[660px] max-[900px]:h-[540px] max-[560px]:h-[460px] overflow-hidden">
-              {GALLERY_COLUMNS.map((colItems, colIdx) => {
-                const isDown = colIdx % 2 === 0;
-                const trackClass = isAdminEdit
-                  ? 'flex flex-col gap-3.5'
-                  : `flex flex-col gap-3.5 will-change-transform ${
-                      isDown ? 'animate-gallery-down' : 'animate-gallery-up'
-                    }`;
-                const loopItems = isAdminEdit ? colItems : [...colItems, ...colItems];
-
-                return (
+            {isAdminEdit ? (
+              <div className="grid grid-cols-5 max-[1024px]:grid-cols-3 max-[640px]:grid-cols-2 gap-3.5">
+                {ALL_GALLERY_PHOTOS.map((photo) => (
                   <div
-                    key={`gallery-col-${colIdx}`}
-                    className={`h-full overflow-hidden ${
-                      colIdx === 4 ? 'max-[1024px]:hidden' : ''
-                    } ${colIdx >= 2 ? 'max-[640px]:hidden' : ''}`}
+                    key={photo.id}
+                    className="photo-frame-3d relative w-full aspect-[4/3] overflow-hidden bg-black group"
+                    aria-label={`Upload ${photo.title}`}
                   >
-                    <div className={trackClass}>
-                      {loopItems.map((photo, copyIdx) => (
-                        <div
-                          key={`${photo.id}-${copyIdx}`}
-                          role={isAdminEdit ? undefined : 'button'}
-                          tabIndex={isAdminEdit ? undefined : 0}
-                          onClick={() => {
-                            if (!isAdminEdit) setLightboxIdx(photo.index);
-                          }}
-                          onKeyDown={(e) => {
-                            if (!isAdminEdit && (e.key === 'Enter' || e.key === ' ')) {
-                              e.preventDefault();
-                              setLightboxIdx(photo.index);
-                            }
-                          }}
-                          className={`photo-frame-3d relative w-full aspect-[4/3] shrink-0 overflow-hidden bg-black group ${
-                            isAdminEdit ? '' : 'cursor-pointer'
-                          }`}
-                          aria-label={`View ${photo.title}`}
-                        >
-                          <AdminHomeImage
-                            slotKey={photo.slotKey}
-                            defaultSrc={photo.src}
-                            alt={photo.title}
-                            className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        </div>
-                      ))}
-                    </div>
+                    <AdminHomeImage
+                      slotKey={photo.slotKey}
+                      defaultSrc={photo.src}
+                      alt={photo.title}
+                      className="w-full h-full object-cover block"
+                      loading="lazy"
+                    />
+                    <span className="pointer-events-none absolute top-2 left-2 z-[22] px-2 py-0.5 bg-black/85 border border-white/40 text-white text-[10px] font-extrabold tracking-[0.06em]">
+                      Photo #{photo.index + 1} / 40
+                    </span>
                   </div>
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-5 gap-3.5 max-[1024px]:grid-cols-3 max-[640px]:grid-cols-2 h-[660px] max-[900px]:h-[540px] max-[560px]:h-[460px] overflow-hidden">
+                {GALLERY_COLUMNS.map((colItems, colIdx) => {
+                  const isDown = colIdx % 2 === 0;
+                  const trackClass = `flex flex-col gap-3.5 will-change-transform ${
+                    isDown ? 'animate-gallery-down' : 'animate-gallery-up'
+                  }`;
+                  const loopItems = [...colItems, ...colItems];
+
+                  return (
+                    <div
+                      key={`gallery-col-${colIdx}`}
+                      className={`h-full overflow-hidden ${
+                        colIdx === 4 ? 'max-[1024px]:hidden' : ''
+                      } ${colIdx >= 2 ? 'max-[640px]:hidden' : ''}`}
+                    >
+                      <div className={trackClass}>
+                        {loopItems.map((photo, copyIdx) => (
+                          <div
+                            key={`${photo.id}-${copyIdx}`}
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => setLightboxIdx(photo.index)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setLightboxIdx(photo.index);
+                              }
+                            }}
+                            className="photo-frame-3d relative w-full aspect-[4/3] shrink-0 overflow-hidden bg-black group cursor-pointer"
+                            aria-label={`View ${photo.title}`}
+                          >
+                            <AdminHomeImage
+                              slotKey={photo.slotKey}
+                              defaultSrc={photo.src}
+                              alt={photo.title}
+                              className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-105"
+                              loading="lazy"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </section>

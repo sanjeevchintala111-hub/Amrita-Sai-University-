@@ -16,6 +16,7 @@ import NaacPage from './NaacPage';
 import NirfPage from './NirfPage';
 import FeeStructurePage from './FeeStructurePage';
 import ErpPage from './ErpPage';
+import DailyNewsPage from './DailyNewsPage';
 import GalleryPage from './GalleryPage';
 import SpotlightDetailPage from './SpotlightDetailPage';
 
@@ -38,6 +39,7 @@ export const PAGE_COMPONENTS = {
   nirf: NirfPage,
   'fee-structure': FeeStructurePage,
   erp: ErpPage,
+  'daily-news': DailyNewsPage,
   gallery: GalleryPage,
   spotlight: SpotlightDetailPage,
 };

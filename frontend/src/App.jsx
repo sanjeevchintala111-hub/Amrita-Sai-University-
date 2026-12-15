@@ -13,6 +13,7 @@ import ScrollProgressRail from './components/ScrollProgressRail';
 import Footer from './components/Footer';
 import AdminStudio from './components/AdminStudio';
 import AdminAuthGate from './components/AdminAuthGate';
+import CookieBanner from './components/CookieBanner';
 import CustomTextBoxesLayer from './components/CustomTextBoxesLayer';
 import ImageCropModal from './components/ImageCropModal';
 import SplashScreen from './components/SplashScreen';
@@ -304,14 +305,14 @@ export default function App() {
 
   // Refresh draft from published whenever entering admin from user mode
   useEffect(() => {
-    if (cmsMode === 'admin-edit') {
-      document.title = 'Admin Studio — Amrita Sai Institute of Science & Technology';
-    } else if (cmsMode === 'admin-view') {
-      document.title = 'Preview View (Admin) — Amrita Sai Institute of Science & Technology';
+    if (effectiveCmsMode === 'admin-edit') {
+      document.title = 'Admin Studio — Amrita Sai University';
+    } else if (effectiveCmsMode === 'admin-view') {
+      document.title = 'Preview View (Admin) — Amrita Sai University';
     } else {
-      document.title = 'Amrita Sai Institute of Science & Technology (Autonomous)';
+      document.title = 'Amrita Sai University';
     }
-  }, [cmsMode]);
+  }, [effectiveCmsMode]);
 
   // Hero 4.2-second carousel (pauses while actively editing in admin-edit so text/image edits don't jump)
   useEffect(() => {
@@ -1018,6 +1019,7 @@ export default function App() {
       </div>
 
       <Footer onNavigate={navigateToPage} />
+      {effectiveCmsMode === 'user' && <CookieBanner />}
 
       <ImageCropModal
         open={Boolean(pendingAdminCrop)}
