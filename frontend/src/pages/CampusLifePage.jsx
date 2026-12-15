@@ -7,11 +7,11 @@ import { CAMPUS_LIFE_DATA, CAMPUS_LIFE_TABS } from '../data/pagesPart2';
 import { TW } from '../utils/tw';
 
 const CAMPUS_HERO_IMAGES = {
-  'Student Activities': '/images/campus-hero-3.jpg',
-  'Project Expo': '/images/dept/dept-cse.jpg',
-  'Clubs & Societies': '/images/campus-hero-4.jpg',
-  'NCC / NSS': '/images/campus-hero-2.jpg',
-  'Sports & Events': '/images/campus-hero-5.jpg',
+  'Student Activities': '/images/campus-hero-3.webp',
+  'Project Expo': '/images/dept/dept-cse.webp',
+  'Clubs & Societies': '/images/campus-hero-4.webp',
+  'NCC / NSS': '/images/campus-hero-2.webp',
+  'Sports & Events': '/images/campus-hero-5.webp',
 };
 
 function normalizeCampusTab(subTitle) {
@@ -27,7 +27,7 @@ export default function CampusLifePage({ page, onBackHome }) {
     setActiveTab(normalizeCampusTab(page.subTitle));
   }, [page.subTitle]);
 
-  const heroImage = CAMPUS_HERO_IMAGES[activeTab] || '/images/campus-hero-3.jpg';
+  const heroImage = CAMPUS_HERO_IMAGES[activeTab] || '/images/campus-hero-3.webp';
 
   return (
     <div className={TW.innerPage}>

@@ -178,7 +178,7 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [autoSpin, setAutoSpin] = useState(true);
   const [custom3dVideoUrl, setCustom3dVideoUrl] = useState('');
-  const [videoResolved, setVideoResolved] = useState(false);
+  const [videoResolved, setVideoResolved] = useState(true);
   const [videoSyncStatus, setVideoSyncStatus] = useState('');
 
   useEffect(() => {
@@ -254,17 +254,33 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
     if (!ctx) return undefined;
 
     let rafId = 0;
+    let isVisible = true;
+    const sizeRef = { width: Math.max(320, canvas.clientWidth || 640), height: Math.max(320, canvas.clientHeight || 430) };
 
-    const render = () => {
-      const rect = canvas.getBoundingClientRect();
+    const updateCanvasSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.max(320, Math.round(rect.width));
-      const height = Math.max(320, Math.round(rect.height));
-
+      const width = Math.max(320, Math.round(canvas.clientWidth || sizeRef.width));
+      const height = Math.max(320, Math.round(canvas.clientHeight || sizeRef.height));
+      sizeRef.width = width;
+      sizeRef.height = height;
       if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
         canvas.width = width * dpr;
         canvas.height = height * dpr;
       }
+    };
+
+    updateCanvasSize();
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateCanvasSize) : null;
+    resizeObserver?.observe(canvas);
+
+    const render = () => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const { width, height } = sizeRef;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -538,8 +554,36 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
       rafId = window.requestAnimationFrame(render);
     };
 
+    const startRender = () => {
+      if (!rafId && isVisible && !document.hidden) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+
+    const intObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible) startRender();
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    intObserver?.observe(canvas);
+
+    const onVisibility = () => {
+      if (!document.hidden) startRender();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     rafId = window.requestAnimationFrame(render);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      resizeObserver?.disconnect();
+      intObserver?.disconnect();
+    };
   }, [selectedId, hoveredId, custom3dVideoUrl, videoResolved]);
 
   const pointInPoly = (x, y, pts) => {

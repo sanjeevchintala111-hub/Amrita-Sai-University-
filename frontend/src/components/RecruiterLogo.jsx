@@ -206,10 +206,14 @@ export default function RecruiterLogo({ name }) {
     );
   }
 
+  const isWide = info.wide && stage === 0;
+
   return (
     <img
       src={src}
       alt={`${name} logo`}
+      width={isWide ? 92 : 36}
+      height={isWide ? 32 : 36}
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => {
@@ -220,7 +224,7 @@ export default function RecruiterLogo({ name }) {
         }
       }}
       className={`shrink-0 object-contain block ${
-        info.wide && stage === 0 ? 'h-8 w-auto max-w-[92px]' : 'w-9 h-9'
+        isWide ? 'h-8 w-auto max-w-[92px]' : 'w-9 h-9'
       }`}
     />
   );

@@ -21,7 +21,12 @@ export default function ScrollProgressRail() {
   const [activeId, setActiveId] = useState('sec-hero');
 
   useEffect(() => {
+    const mqXl = window.matchMedia('(min-width: 1280px)');
+    let rafId = 0;
+
     const updateScroll = () => {
+      rafId = 0;
+      if (!mqXl.matches) return;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -39,12 +44,22 @@ export default function ScrollProgressRail() {
       setActiveId(current);
     };
 
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    window.addEventListener('resize', updateScroll, { passive: true });
+    const scheduleUpdate = () => {
+      if (!mqXl.matches || rafId) return;
+      rafId = window.requestAnimationFrame(updateScroll);
+    };
+
+    if (mqXl.matches) {
+      scheduleUpdate();
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    mqXl.addEventListener?.('change', scheduleUpdate);
     return () => {
-      window.removeEventListener('scroll', updateScroll);
-      window.removeEventListener('resize', updateScroll);
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      mqXl.removeEventListener?.('change', scheduleUpdate);
     };
   }, []);
 
@@ -59,10 +74,10 @@ export default function ScrollProgressRail() {
       className="fixed right-4 top-1/2 -translate-y-1/2 z-[45] hidden xl:flex flex-col items-end gap-1.5"
       aria-label="Homepage section scroll guide"
     >
-      <div className="bg-white/85 backdrop-blur-xs px-2.5 py-2.5 flex flex-col gap-2">
+      <div className="bg-white/90 backdrop-blur-xs px-2.5 py-2 flex flex-col gap-0.5">
         <div className="w-full h-0.5 bg-[#eeeeee] overflow-hidden mb-1" aria-hidden="true">
           <div
-            className="h-full bg-[#df6500] transition-[width] duration-150"
+            className="h-full bg-[#b84800] transition-[width] duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -73,8 +88,8 @@ export default function ScrollProgressRail() {
               key={wp.id}
               type="button"
               onClick={() => jumpTo(wp.id)}
-              className={`group flex items-center justify-end gap-2 bg-transparent border-0 p-0 text-[10.5px] font-semibold transition-colors ${
-                isActive ? 'text-black font-bold' : 'text-black/60 hover:text-black'
+              className={`group min-h-[24px] py-0.5 px-1 flex items-center justify-end gap-2 bg-transparent border-0 text-[10.5px] font-semibold transition-colors ${
+                isActive ? 'text-black font-bold' : 'text-black/80 hover:text-black'
               }`}
             >
               <span className="tracking-[0.02em]">{wp.label}</span>

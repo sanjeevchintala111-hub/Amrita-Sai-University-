@@ -21,9 +21,9 @@ const EXAM_TABS = ['COE', 'Academic Calendar', 'Examination Rules'];
 const CALENDAR_FILTERS = ['All', 'B.Tech', 'M.Tech', 'MBA', 'MCA'];
 
 const EXAM_HERO_IMAGES = {
-  COE: '/images/campus-hero-2.jpg',
-  'Academic Calendar': '/images/campus-hero-4.jpg',
-  'Examination Rules': '/images/dept/dept-obe-photo.jpg',
+  COE: '/images/campus-hero-2.webp',
+  'Academic Calendar': '/images/campus-hero-4.webp',
+  'Examination Rules': '/images/dept/dept-obe-photo.webp',
 };
 
 function normalizeExamTab(subTitle) {
@@ -39,7 +39,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
     setActiveTab(normalizeExamTab(page.subTitle));
   }, [page.subTitle]);
 
-  const heroImage = EXAM_HERO_IMAGES[activeTab] || '/images/campus-hero-2.jpg';
+  const heroImage = EXAM_HERO_IMAGES[activeTab] || '/images/campus-hero-2.webp';
 
   const visibleCalendars = EXAMINATIONS_DATA.calendars.filter(
     (item) => calendarFilter === 'All' || item.programme === calendarFilter
@@ -413,7 +413,7 @@ export default function ExaminationsPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="exam-rules-photo"
                       label="Autonomous Examination Cell & Regulations Photo"
-                      defaultSrc="/images/dept/dept-obe-photo.jpg"
+                      defaultSrc="/images/dept/dept-obe-photo.webp"
                       aspectRatio="16 / 10"
                       minHeight={240}
                     />

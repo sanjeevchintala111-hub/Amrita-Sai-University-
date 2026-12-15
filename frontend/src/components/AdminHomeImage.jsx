@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Crop, RotateCcw, Upload } from 'lucide-react';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
-import ImageCropModal from './ImageCropModal';
+
+const ImageCropModal = lazy(() => import('./ImageCropModal'));
 
 const HOME_IMG_PREFIX = 'asist_home_img_v1_';
 
@@ -134,14 +135,18 @@ export default function AdminHomeImage({
         </div>
       )}
 
-      <ImageCropModal
-        open={Boolean(cropSrc)}
-        src={cropSrc}
-        title={`Crop & Fit — ${alt}`}
-        defaultAspect={aspectRatio}
-        onApply={applyCropped}
-        onCancel={() => setCropSrc('')}
-      />
+      {cropSrc && (
+        <Suspense fallback={null}>
+          <ImageCropModal
+            open={Boolean(cropSrc)}
+            src={cropSrc}
+            title={`Crop & Fit — ${alt}`}
+            defaultAspect={aspectRatio}
+            onApply={applyCropped}
+            onCancel={() => setCropSrc('')}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

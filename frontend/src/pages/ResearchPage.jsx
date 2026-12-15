@@ -19,13 +19,13 @@ import { RESEARCH_DATA, RESEARCH_TABS } from '../data/pagesPart2';
 import { TW } from '../utils/tw';
 
 const RESEARCH_HERO_IMAGES = {
-  'Research Policy': '/images/dept/dept-aiml-photo.jpg',
-  'Article/Paper Publication': '/images/dept/dept-cse.jpg',
-  Patents: '/images/dept/dept-ece-photo.jpg',
-  Domains: '/images/dept/dept-obe-photo.jpg',
-  'Book Publication': '/images/campus-hero-2.jpg',
-  'Sponsored Projects': '/images/campus-hero-4.jpg',
-  'Faculty Awards': '/images/campus-hero-3.jpg',
+  'Research Policy': '/images/dept/dept-aiml-photo.webp',
+  'Article/Paper Publication': '/images/dept/dept-cse.webp',
+  Patents: '/images/dept/dept-ece-photo.webp',
+  Domains: '/images/dept/dept-obe-photo.webp',
+  'Book Publication': '/images/campus-hero-2.webp',
+  'Sponsored Projects': '/images/campus-hero-4.webp',
+  'Faculty Awards': '/images/campus-hero-3.webp',
 };
 
 const RESEARCH_TAB_ICONS = {
@@ -50,7 +50,7 @@ export default function ResearchPage({ page, onBackHome }) {
     setActiveTab(normalizeResearchTab(page.subTitle));
   }, [page.subTitle]);
 
-  const heroImage = RESEARCH_HERO_IMAGES[activeTab] || '/images/dept/dept-aiml-photo.jpg';
+  const heroImage = RESEARCH_HERO_IMAGES[activeTab] || '/images/dept/dept-aiml-photo.webp';
   const docConfig = RESEARCH_DATA.docPages[activeTab];
   const TabIcon = RESEARCH_TAB_ICONS[activeTab] || FlaskConical;
 
@@ -375,7 +375,7 @@ export default function ResearchPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="research-sponsored-photo"
                       label="AICTE IDEA Lab & Funded Research Facility Photo"
-                      defaultSrc="/images/campus-hero-4.jpg"
+                      defaultSrc="/images/campus-hero-4.webp"
                       aspectRatio="16 / 10"
                       minHeight={240}
                     />

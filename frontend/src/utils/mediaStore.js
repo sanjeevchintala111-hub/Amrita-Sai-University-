@@ -1,9 +1,40 @@
-import { upload } from '@vercel/blob/client';
 import { apiUrl } from './apiClient';
 
 const DB_NAME = 'asist_cms_media_db';
 const STORE_NAME = 'media_blobs';
 const DB_VERSION = 1;
+
+// Single-flight index cache so initial page load sends at most ONE /api/media check
+// instead of ~45 separate requests for default unedited slots.
+let mediaIndexPromise = null;
+let mediaIndexLoadedAt = 0;
+const MEDIA_INDEX_TTL_MS = 30_000;
+
+function invalidateMediaIndex() {
+  mediaIndexPromise = null;
+  mediaIndexLoadedAt = 0;
+}
+
+async function getRemoteMediaIndex() {
+  const now = Date.now();
+  if (mediaIndexPromise && now - mediaIndexLoadedAt < MEDIA_INDEX_TTL_MS) {
+    return mediaIndexPromise;
+  }
+  mediaIndexLoadedAt = now;
+  mediaIndexPromise = fetch(apiUrl('/api/media'))
+    .then(async (res) => {
+      if (!res.ok) return { connected: false, keys: null };
+      const json = await res.json();
+      if (!json?.connected) return { connected: false, keys: null };
+      const items = Array.isArray(json.items) ? json.items : [];
+      const keys = new Set(
+        items.map((row) => row?.slot_key || row?.key).filter(Boolean)
+      );
+      return { connected: true, keys };
+    })
+    .catch(() => ({ connected: false, keys: null }));
+  return mediaIndexPromise;
+}
 
 function openDb() {
   return new Promise((resolve, reject) => {
@@ -143,6 +174,7 @@ async function tryUploadToVercelBlob(key, meta) {
     const safeKey = String(key).replace(/[^a-zA-Z0-9._-]/g, '_');
     const safeName = String(meta.name || 'media').replace(/[^a-zA-Z0-9._-]/g, '_');
     const pathname = `asist-media/${safeKey}-${safeName}`;
+    const { upload } = await import('@vercel/blob/client');
     const blob = await upload(pathname, meta.rawBlob, {
       access: 'public',
       handleUploadUrl: apiUrl('/api/blob-upload'),
@@ -208,6 +240,7 @@ async function saveChunkedToDb(body) {
 
 export async function saveMediaItem(key, payload) {
   await idbPut(key, payload);
+  invalidateMediaIndex();
 
   try {
     let body = null;
@@ -311,6 +344,10 @@ export async function getCachedMediaItem(key) {
 
 export async function getMediaItem(key) {
   try {
+    const index = await getRemoteMediaIndex();
+    if (!index.connected || (index.keys && !index.keys.has(key))) {
+      return idbGet(key);
+    }
     const res = await fetch(apiUrl(`/api/media?key=${encodeURIComponent(key)}`));
     if (res.ok) {
       const json = await res.json();
@@ -379,6 +416,7 @@ export async function getMediaItem(key) {
 
 export async function deleteMediaItem(key) {
   await idbDelete(key);
+  invalidateMediaIndex();
   try {
     await fetch(apiUrl(`/api/media?key=${encodeURIComponent(key)}`), { method: 'DELETE' });
   } catch {

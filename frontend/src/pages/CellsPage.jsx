@@ -9,14 +9,14 @@ import { CELLS_DATA, CELLS_TABS } from '../data/pagesPart2';
 import { TW } from '../utils/tw';
 
 const CELLS_HERO_IMAGES = {
-  IQAC: '/images/dept/dept-obe-photo.jpg',
-  'ICC Cell': '/images/campus-hero-1.jpg',
-  'SC/ST Cell': '/images/campus-hero-2.jpg',
-  'Grievance Committee': '/images/campus-hero-3.jpg',
-  'Anti-Ragging Cell': '/images/campus-hero-4.jpg',
-  'Mandatory Disclosure': '/images/campus-hero-1.jpg',
-  IIC: '/images/dept/dept-aiml-photo.jpg',
-  'Entrepreneurship And Start-up support': '/images/dept/dept-cse.jpg',
+  IQAC: '/images/dept/dept-obe-photo.webp',
+  'ICC Cell': '/images/campus-hero-1.webp',
+  'SC/ST Cell': '/images/campus-hero-2.webp',
+  'Grievance Committee': '/images/campus-hero-3.webp',
+  'Anti-Ragging Cell': '/images/campus-hero-4.webp',
+  'Mandatory Disclosure': '/images/campus-hero-1.webp',
+  IIC: '/images/dept/dept-aiml-photo.webp',
+  'Entrepreneurship And Start-up support': '/images/dept/dept-cse.webp',
 };
 
 function resolveTab(subTitle) {
@@ -47,7 +47,7 @@ export default function CellsPage({ page, onBackHome }) {
     setGrievanceSubmitted(true);
   };
 
-  const heroImage = CELLS_HERO_IMAGES[activeTab] || '/images/dept/dept-obe-photo.jpg';
+  const heroImage = CELLS_HERO_IMAGES[activeTab] || '/images/dept/dept-obe-photo.webp';
 
   return (
     <div className={TW.innerPage}>

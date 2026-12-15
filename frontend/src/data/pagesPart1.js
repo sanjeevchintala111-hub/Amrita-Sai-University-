@@ -67,31 +67,31 @@ export const ABOUT_DATA = {
     layoutPdf: 'Campus-Land-and-Buildings.pdf',
     gallery: [
       {
-        image: '/images/campus-hero-1.jpg',
+        image: '/images/campus-hero-1.webp',
         title: 'Main Campus & Central Courtyard, Paritala',
         caption:
           'Spanning 10.39 acres within the CRDA limits of Andhra Pradesh, the main campus integrates academic blocks, green lawns, and student transport bays.',
       },
       {
-        image: '/images/campus-hero-2.jpg',
+        image: '/images/campus-hero-2.webp',
         title: 'Academic Wing & Landscaped Gardens',
         caption:
           'Spacious lecture halls, smart classrooms, and well-maintained gardens creating a calm and focused environment for engineering and management studies.',
       },
       {
-        image: '/images/campus-hero-3.jpg',
+        image: '/images/campus-hero-3.webp',
         title: 'National Cyber Fest & Student Recognition',
         caption:
           'Vibrant campus fests, hackathons, and technical symposia where students showcase innovation and earn national-level recognition.',
       },
       {
-        image: '/images/campus-hero-4.jpg',
+        image: '/images/campus-hero-4.webp',
         title: 'Annual Convocation & Academic Distinctions',
         caption:
           'Celebrating Autonomous graduates alongside institutional leadership, faculty mentors, and proud families at our annual convocation.',
       },
       {
-        image: '/images/campus-hero-5.jpg',
+        image: '/images/campus-hero-5.webp',
         title: 'Applied Science & Engineering Laboratories',
         caption:
           'Modern laboratories equipped for hands-on experimentation, analytical testing, VLSI design, and collaborative faculty-guided research.',
@@ -135,22 +135,22 @@ export const ACADEMICS_TABS = [
 ];
 
 export const ACADEMICS_HERO_IMAGES = {
-  'CSE Department': '/images/dept/dept-cse.jpg',
-  'CSE – IOT & Cyber Security': '/images/dept/dept-cse-iot.jpg',
-  'CSE – AI & ML': '/images/dept/dept-aiml-photo.jpg',
-  'CSE – Big Data Analytics': '/images/dept/dept-cse.jpg',
-  'CSE – Data Science': '/images/dept/dept-datascience.jpg',
-  'Artificial Intelligence & Machine Learning': '/images/dept/dept-aiml-photo.jpg',
-  'Artificial Intelligence & Data Science': '/images/dept/dept-aiml-photo.jpg',
-  'Quantum Computing': '/images/dept/dept-quantum.jpg',
-  'ECE Department': '/images/dept/dept-ece-photo.jpg',
-  'EEE Department': '/images/dept/dept-eee.jpg',
-  'Civil Department': '/images/dept/dept-mech-civil-photo.jpg',
-  'Mechanical Department': '/images/dept/dept-mech-civil-photo.jpg',
-  Management: '/images/dept/dept-obe-photo.jpg',
-  MCA: '/images/dept/dept-cse.jpg',
-  'Outcome-Based Education': '/images/dept/dept-obe-photo.jpg',
-  Faculty: '/images/campus-hero-4.jpg',
+  'CSE Department': '/images/dept/dept-cse.webp',
+  'CSE – IOT & Cyber Security': '/images/dept/dept-cse-iot.webp',
+  'CSE – AI & ML': '/images/dept/dept-aiml-photo.webp',
+  'CSE – Big Data Analytics': '/images/dept/dept-cse.webp',
+  'CSE – Data Science': '/images/dept/dept-datascience.webp',
+  'Artificial Intelligence & Machine Learning': '/images/dept/dept-aiml-photo.webp',
+  'Artificial Intelligence & Data Science': '/images/dept/dept-aiml-photo.webp',
+  'Quantum Computing': '/images/dept/dept-quantum.webp',
+  'ECE Department': '/images/dept/dept-ece-photo.webp',
+  'EEE Department': '/images/dept/dept-eee.webp',
+  'Civil Department': '/images/dept/dept-mech-civil-photo.webp',
+  'Mechanical Department': '/images/dept/dept-mech-civil-photo.webp',
+  Management: '/images/dept/dept-obe-photo.webp',
+  MCA: '/images/dept/dept-cse.webp',
+  'Outcome-Based Education': '/images/dept/dept-obe-photo.webp',
+  Faculty: '/images/campus-hero-4.webp',
 };
 
 export const CSE_SPECIALIZATIONS = {
@@ -161,7 +161,7 @@ export const CSE_SPECIALIZATIONS = {
     labLabel: 'Ethical Hacking Lab photo',
     heroSlot: 'CSE IoT & Cyber Security hero banner',
     overviewSlot: 'Ethical Hacking Lab photo',
-    bottomImage: '/images/spotlight-1.jpg',
+    bottomImage: '/images/spotlight-1.webp',
     vision:
       'To produce skilled cybersecurity, IoT, and blockchain engineers capable of securing connected digital ecosystems.',
     mission:
@@ -211,7 +211,7 @@ export const CSE_SPECIALIZATIONS = {
     labLabel: 'AI presentation photo',
     heroSlot: 'CSE AI & ML hero banner',
     overviewSlot: 'AI presentation photo',
-    bottomImage: '/images/dept/dept-cse.jpg',
+    bottomImage: '/images/dept/dept-cse.webp',
     vision:
       'To build innovators proficient in intelligent algorithms, machine learning systems, and ethical AI engineering.',
     mission:
@@ -261,7 +261,7 @@ export const CSE_SPECIALIZATIONS = {
     labLabel: 'Students with laptops photo',
     heroSlot: 'CSE Big Data Analytics hero banner',
     overviewSlot: 'Students with laptops photo',
-    bottomImage: '/images/dept/dept-bigdata.jpg',
+    bottomImage: '/images/dept/dept-bigdata.webp',
     vision:
       'To advance expertise in distributed computing, high-volume data pipelines, and real-time enterprise analytics.',
     mission:
@@ -311,7 +311,7 @@ export const CSE_SPECIALIZATIONS = {
     labLabel: 'Data Science presentation photo',
     heroSlot: 'CSE Data Science hero banner',
     overviewSlot: 'Data Science presentation photo',
-    bottomImage: '/images/dept/dept-datascience.jpg',
+    bottomImage: '/images/dept/dept-datascience.webp',
     vision:
       'To empower analytical thinkers who convert complex data into actionable scientific and business intelligence.',
     mission:
@@ -381,7 +381,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Cybersecurity & Ethical Practice', detail: 'Apply secure coding, cryptographic defense, and professional engineering ethics in system design.' },
       { code: 'Outcome 04', title: 'Lifelong Learning & Leadership', detail: 'Collaborate in agile teams, lead technical projects, and adapt rapidly to emerging computing paradigms.' },
     ],
-    bottomImage: '/images/dept/dept-cse.jpg',
+    bottomImage: '/images/dept/dept-cse.webp',
     labs: [
       'Programming & Data Structures Labs',
       '1:20 Node Big Data Cluster',
@@ -437,7 +437,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Research & Patent Innovation', detail: 'Formulate novel experiments leading to peer-reviewed publications, patents, and IDEA Lab prototypes.' },
       { code: 'Outcome 04', title: 'Responsible AI Deployment', detail: 'Evaluate fairness, interpretability, and societal impact when deploying automated decision systems.' },
     ],
-    bottomImage: '/images/dept/dept-aiml-photo.jpg',
+    bottomImage: '/images/dept/dept-aiml-photo.webp',
     stats: [
       { label: 'Sponsored Research Projects', value: '02' },
       { label: 'Ph.D. Scholars Guided', value: '06' },
@@ -470,7 +470,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Intelligent Automation', detail: 'Combine AI reasoning with business rules to optimize operational workflows.' },
       { code: 'Outcome 04', title: 'Decision Communication', detail: 'Present clear, data-backed narratives through modern visualization and reporting platforms.' },
     ],
-    bottomImage: '/images/dept/dept-datascience.jpg',
+    bottomImage: '/images/dept/dept-datascience.webp',
   },
   'Quantum Computing': {
     heading: 'Quantum Computing Department',
@@ -496,7 +496,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Post-Quantum Cryptography', detail: 'Analyze quantum threats to classical encryption and evaluate lattice-based secure protocols.' },
       { code: 'Outcome 04', title: 'Frontier R&D Readiness', detail: 'Prepare for specialized postgraduate research fellowships and high-performance computing roles.' },
     ],
-    bottomImage: '/images/spotlight-2.jpg',
+    bottomImage: '/images/spotlight-2.webp',
   },
   'ECE Department': {
     heading: 'Electronics & Communications Engineering Department',
@@ -522,7 +522,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Signal Processing & Telecom', detail: 'Analyze wireless communication links, DSP algorithms, and antenna/RF propagation networks.' },
       { code: 'Outcome 04', title: 'NBA Tier-1 Engineering Practice', detail: 'Demonstrate teamwork, instrumentation accuracy, and standards-compliant hardware testing.' },
     ],
-    bottomImage: '/images/dept/dept-ece-photo.jpg',
+    bottomImage: '/images/dept/dept-ece-photo.webp',
   },
   'EEE Department': {
     heading: 'Electrical & Electronics Engineering Department',
@@ -548,7 +548,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Control & PLC Automation', detail: 'Implement feedback control systems and industrial automation sequences with precision instrumentation.' },
       { code: 'Outcome 04', title: 'Renewable Energy Integration', detail: 'Engineer solar, wind, and battery microgrid solutions advancing sustainable electrical infrastructure.' },
     ],
-    bottomImage: '/images/dept/dept-eee.jpg',
+    bottomImage: '/images/dept/dept-eee.webp',
   },
   'Civil Department': {
     heading: 'Civil Engineering Department',
@@ -574,7 +574,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'CAD, BIM & Urban Planning', detail: 'Produce digital structural drawings, estimation schedules, and sustainable water/transport layouts.' },
       { code: 'Outcome 04', title: 'Environmental Stewardship', detail: 'Integrate green materials, stormwater management, and safe site engineering practices.' },
     ],
-    bottomImage: '/images/dept/dept-mech-civil-photo.jpg',
+    bottomImage: '/images/dept/dept-mech-civil-photo.webp',
   },
   'Mechanical Department': {
     heading: 'Mechanical Engineering Department',
@@ -600,7 +600,7 @@ export const DEPARTMENT_PROFILES = {
       { code: 'Outcome 03', title: 'Mechatronics & Automation', detail: 'Integrate sensors, actuators, and robotic manipulators for smart manufacturing lines.' },
       { code: 'Outcome 04', title: 'Industrial Quality & Safety', detail: 'Apply lean manufacturing, metrology inspection, and sustainable engineering operations.' },
     ],
-    bottomImage: '/images/dept/dept-mech-civil-photo.jpg',
+    bottomImage: '/images/dept/dept-mech-civil-photo.webp',
   },
 };
 

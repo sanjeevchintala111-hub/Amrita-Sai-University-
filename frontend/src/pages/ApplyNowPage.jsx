@@ -19,7 +19,7 @@ export default function ApplyNowPage({ onBackHome }) {
         eyebrow="ADMISSIONS 2026–27 • COUNSELLING CODE: ASIP"
         title="Apply Now"
         subtitle="Admissions open for 2026–27 Academic Year — B.Tech, M.Tech, MBA, MCA & Diploma"
-        heroImage="/images/campus-hero-1.jpg"
+        heroImage="/images/campus-hero-1.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />

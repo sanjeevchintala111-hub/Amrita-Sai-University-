@@ -86,27 +86,40 @@ export default function NewsSection3D({ onNavigate }) {
   const isListHoveredRef = useRef(false);
 
   useEffect(() => {
+    const el = listScrollRef.current;
+    if (!el || isAdminEdit) return undefined;
+
     let rafId = 0;
     let lastTs = performance.now();
     let carry = 0;
+    let isVisible = false;
+    let cachedMaxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+
+    const updateBounds = () => {
+      cachedMaxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateBounds) : null;
+    resizeObserver?.observe(el);
 
     const tick = (now) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min(now - lastTs, 100);
       lastTs = now;
-      const el = listScrollRef.current;
 
-      if (el && !isAdminEdit && !isListHoveredRef.current) {
-        const maxScroll = el.scrollHeight - el.clientHeight;
-        if (maxScroll > 4) {
-          carry += (dt / 1000) * 28;
-          if (carry >= 1) {
-            const step = Math.floor(carry);
-            carry -= step;
-            if (el.scrollTop + step >= maxScroll) {
-              el.scrollTop = 0;
-            } else {
-              el.scrollTop += step;
-            }
+      if (!isListHoveredRef.current && cachedMaxScroll > 4) {
+        carry += (dt / 1000) * 28;
+        if (carry >= 1) {
+          const step = Math.floor(carry);
+          carry -= step;
+          if (el.scrollTop + step >= cachedMaxScroll) {
+            el.scrollTop = 0;
+          } else {
+            el.scrollTop += step;
           }
         }
       }
@@ -114,8 +127,39 @@ export default function NewsSection3D({ onNavigate }) {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    const startScroll = () => {
+      if (!rafId && isVisible && !document.hidden) {
+        lastTs = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const intObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible) {
+                updateBounds();
+                startScroll();
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    intObserver?.observe(el);
+
+    const onVisibility = () => {
+      if (!document.hidden) startScroll();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      resizeObserver?.disconnect();
+      intObserver?.disconnect();
+    };
   }, [isAdminEdit, videos.length]);
 
   useEffect(() => {
@@ -385,7 +429,7 @@ export default function NewsSection3D({ onNavigate }) {
                 <div>
                   <div className="flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.1em]">
                     <span className="text-[#cc0000]">{activeVideo.category}</span>
-                    <span className="text-[#df6500]">{activeVideo.date}</span>
+                    <span className="text-[#b84800]">{activeVideo.date}</span>
                   </div>
                   <h3 className="m-0 mt-1.5 font-serif text-[23px] font-bold text-black leading-[1.28]">
                     {activeVideo.title}
@@ -418,19 +462,12 @@ export default function NewsSection3D({ onNavigate }) {
               const isActive = item.id === activeVideo?.id;
 
               return (
-                <div key={item.id} className="flex flex-col gap-2">
-                  <article
-                    role="button"
-                    tabIndex={0}
+                <article key={item.id} className="flex flex-col gap-2">
+                  <button
+                    type="button"
                     onClick={() => handleSelectVideo(item.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleSelectVideo(item.id);
-                      }
-                    }}
-                    className={`group grid grid-cols-[156px_minmax(0,1fr)] max-[540px]:grid-cols-1 gap-4 items-center cursor-pointer transition-opacity ${
-                      isActive ? 'opacity-100' : 'opacity-90 hover:opacity-100'
+                    className={`w-full text-left bg-transparent border-0 p-0 group grid grid-cols-[156px_minmax(0,1fr)] max-[540px]:grid-cols-1 gap-4 items-center cursor-pointer transition-opacity ${
+                      isActive ? 'opacity-100' : 'opacity-95 hover:opacity-100'
                     }`}
                   >
                     <Card3D
@@ -453,7 +490,7 @@ export default function NewsSection3D({ onNavigate }) {
                       >
                         <span
                           className={`w-9 h-9 rounded-full flex items-center justify-center text-white shadow-md ${
-                            isActive ? 'bg-[#cc0000]' : 'bg-black/80 group-hover:bg-[#df6500]'
+                            isActive ? 'bg-[#cc0000]' : 'bg-black/80 group-hover:bg-[#b84800]'
                           }`}
                         >
                           <Play size={15} className="ml-0.5" />
@@ -471,18 +508,18 @@ export default function NewsSection3D({ onNavigate }) {
                         <span className="text-[#cc0000] truncate">{item.category}</span>
                         <span className="text-black shrink-0">{item.date}</span>
                       </div>
-                      <h3
-                        className={`m-0 mt-1 font-serif text-[15.5px] font-bold leading-[1.3] transition-colors line-clamp-2 ${
+                      <span
+                        className={`block m-0 mt-1 font-serif text-[15.5px] font-bold leading-[1.3] transition-colors line-clamp-2 ${
                           isActive ? 'text-[#cc0000]' : 'text-black group-hover:text-[#cc0000]'
                         }`}
                       >
                         {item.title}
-                      </h3>
-                      <p className="m-0 mt-1 text-[12.5px] leading-[1.45] text-black line-clamp-2">
+                      </span>
+                      <span className="block m-0 mt-1 text-[12.5px] leading-[1.45] text-black line-clamp-2 font-normal">
                         {item.excerpt}
-                      </p>
+                      </span>
                     </div>
-                  </article>
+                  </button>
 
                   {isAdminEdit && (
                     <div className="flex items-center gap-2 flex-wrap pl-1">
@@ -540,7 +577,7 @@ export default function NewsSection3D({ onNavigate }) {
                       )}
                     </div>
                   )}
-                </div>
+                </article>
               );
             })}
           </div>

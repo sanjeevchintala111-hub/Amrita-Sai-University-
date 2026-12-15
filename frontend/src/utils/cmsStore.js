@@ -3,6 +3,7 @@ import { deleteMediaItem, getMediaItem, saveMediaItem } from './mediaStore';
 
 export const PUBLISHED_TEXT_KEY = 'asist_cms_published_text_v1';
 export const PUBLISHED_MEDIA_KEY = 'asist_cms_published_media_v1';
+export const DAILY_NEWS_STORAGE_KEY = 'asist_daily_news_v1';
 const TEXT_SKIP_SELECTOR =
   '.admin-bar, .admin-view-pill, .admin-modal-backdrop, .admin-toast, .image-slot, .doc-slot, .doc-inline-slot, .custom-text-box, svg, script, style, input, textarea, select, option';
 
@@ -371,7 +372,7 @@ export function isEditableLeafElement(el) {
     }
   }
 
-  const txt = (el.innerText || el.textContent || '').trim();
+  const txt = (el.textContent || '').trim();
   if (!txt) return false;
 
   return true;
@@ -399,7 +400,7 @@ export function applyCmsOverrides(rootEl, textMap, imageMap, pageScope) {
     if (!key) return;
 
     if (el.dataset.cmsOrig === undefined) {
-      el.dataset.cmsOrig = el.innerText;
+      el.dataset.cmsOrig = el.textContent;
     }
     if (el.dataset.cmsOrigHtml === undefined) {
       el.dataset.cmsOrigHtml = el.innerHTML;
@@ -421,8 +422,8 @@ export function applyCmsOverrides(rootEl, textMap, imageMap, pageScope) {
           delete el.dataset.cmsRich;
         }
         const nextText = typeof entry === 'string' ? entry : entry.value;
-        if (nextText !== undefined && el.innerText !== nextText) {
-          el.innerText = nextText;
+        if (nextText !== undefined && el.textContent !== nextText) {
+          el.textContent = nextText;
         }
       }
 
@@ -441,8 +442,8 @@ export function applyCmsOverrides(rootEl, textMap, imageMap, pageScope) {
             el.innerHTML = el.dataset.cmsOrigHtml;
           }
           delete el.dataset.cmsRich;
-        } else if (el.dataset.cmsOrig !== undefined && el.innerText !== el.dataset.cmsOrig) {
-          el.innerText = el.dataset.cmsOrig;
+        } else if (el.dataset.cmsOrig !== undefined && el.textContent !== el.dataset.cmsOrig) {
+          el.textContent = el.dataset.cmsOrig;
         }
 
         if (el.dataset.cmsAppliedStyle) {

@@ -12,7 +12,7 @@ export default function ErpPage({ onBackHome }) {
         eyebrow="DIGITAL CAMPUS"
         title="Campus ERP Portal"
         subtitle="Student, Parent & Faculty Academic Management System"
-        heroImage="/images/dept/dept-cse.jpg"
+        heroImage="/images/dept/dept-cse.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />

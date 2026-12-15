@@ -4,10 +4,10 @@ import { TOP_UTILITY_LINKS, SEARCHABLE_PAGES } from '../data/siteData';
 
 function SocialIcons({ onOpenMap }) {
   const linkClass =
-    'inline-flex items-center justify-center text-sage-100 transition-colors duration-150 hover:text-white';
+    'inline-flex items-center justify-center w-6 h-6 text-sage-100 transition-colors duration-150 hover:text-white';
   return (
     <div
-      className="inline-flex items-center gap-2.5 max-[560px]:hidden"
+      className="inline-flex items-center gap-1 max-[560px]:hidden"
       aria-label="Social media and location"
     >
       <a

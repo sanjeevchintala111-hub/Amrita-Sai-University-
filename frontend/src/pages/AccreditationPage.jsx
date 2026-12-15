@@ -7,9 +7,9 @@ import { ACCREDITATION_DATA, ACCREDITATION_TABS } from '../data/pagesPart2';
 import { TW } from '../utils/tw';
 
 const ACCREDITATION_HERO_IMAGES = {
-  NAAC: '/images/campus-hero-1.jpg',
-  NBA: '/images/dept/dept-cse.jpg',
-  NIRF: '/images/campus-hero-2.jpg',
+  NAAC: '/images/campus-hero-1.webp',
+  NBA: '/images/dept/dept-cse.webp',
+  NIRF: '/images/campus-hero-2.webp',
 };
 
 function resolveTab(subTitle) {
@@ -25,7 +25,7 @@ export default function AccreditationPage({ page, onBackHome }) {
     setActiveTab(resolveTab(page.subTitle));
   }, [page.subTitle]);
 
-  const heroImage = ACCREDITATION_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
+  const heroImage = ACCREDITATION_HERO_IMAGES[activeTab] || '/images/campus-hero-1.webp';
 
   return (
     <div className={TW.innerPage}>

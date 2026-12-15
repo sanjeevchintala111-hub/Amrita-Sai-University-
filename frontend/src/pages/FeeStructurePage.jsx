@@ -9,7 +9,7 @@ export default function FeeStructurePage({ onBackHome }) {
         eyebrow="ADMISSIONS & FEE PORTAL"
         title="Fee Structure"
         subtitle="Approved Annual Tuition Fees for 2026–27 Academic Year"
-        heroImage="/images/campus-hero-4.jpg"
+        heroImage="/images/campus-hero-4.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />

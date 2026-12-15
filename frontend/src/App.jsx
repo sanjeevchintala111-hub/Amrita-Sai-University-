@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import TopBar from './components/TopBar';
 import Header from './components/Header';
 import Navbar from './components/Navbar';
@@ -11,12 +11,12 @@ import NewsSection3D from './components/NewsSection3D';
 import ResearchPlacements3D from './components/ResearchPlacements3D';
 import ScrollProgressRail from './components/ScrollProgressRail';
 import Footer from './components/Footer';
-import AdminStudio from './components/AdminStudio';
-import AdminAuthGate from './components/AdminAuthGate';
 import CookieBanner from './components/CookieBanner';
-import CustomTextBoxesLayer from './components/CustomTextBoxesLayer';
-import ImageCropModal from './components/ImageCropModal';
-import SplashScreen from './components/SplashScreen';
+
+const AdminStudio = lazy(() => import('./components/AdminStudio'));
+const AdminAuthGate = lazy(() => import('./components/AdminAuthGate'));
+const CustomTextBoxesLayer = lazy(() => import('./components/CustomTextBoxesLayer'));
+const ImageCropModal = lazy(() => import('./components/ImageCropModal'));
 import { apiUrl } from './utils/apiClient';
 import { CmsContext } from './utils/CmsContext';
 import { PAGE_COMPONENTS } from './pages';
@@ -163,7 +163,6 @@ function readActiveFormatState(el) {
 
 export default function App() {
   const [activePage, setActivePage] = useState(resolvePageFromHash);
-  const [showSplash, setShowSplash] = useState(() => !isAdminUrl());
   const [activeSlide, setActiveSlide] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -199,6 +198,7 @@ export default function App() {
   const draftTextRef = useRef(draftText);
 
   useEffect(() => {
+    if (cmsMode === 'user') return undefined;
     let active = true;
     fetch(apiUrl('/api/admin-auth'), { credentials: 'include' })
       .then((res) => res.json())
@@ -218,9 +218,8 @@ export default function App() {
         if (!active) return;
         setAdminAuth((prev) => ({ ...prev, checked: true }));
       });
-    const isHomeOverlay = activePage.id === 'home';
 
-  return () => {
+    return () => {
       active = false;
     };
   }, [cmsMode]);
@@ -252,14 +251,16 @@ export default function App() {
       setDraftImages((prev) => (Object.keys(prev).length ? prev : imgMap));
     });
 
-    checkDbHealth().then((health) => {
-      if (!active) return;
-      setDbStatus({
-        checked: true,
-        connected: Boolean(health?.connected),
-        reason: health?.reason || health?.error || '',
+    if (cmsMode !== 'user') {
+      checkDbHealth().then((health) => {
+        if (!active) return;
+        setDbStatus({
+          checked: true,
+          connected: Boolean(health?.connected),
+          reason: health?.reason || health?.error || '',
+        });
       });
-    });
+    }
 
     fetchPublishedFromDb().then((remote) => {
       if (!active || !remote?.connected) return;
@@ -273,12 +274,26 @@ export default function App() {
       }
     });
 
-    const isHomeOverlay = activePage.id === 'home';
-
-  return () => {
+    return () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (cmsMode === 'user' || dbStatus.checked) return undefined;
+    let active = true;
+    checkDbHealth().then((health) => {
+      if (!active) return;
+      setDbStatus({
+        checked: true,
+        connected: Boolean(health?.connected),
+        reason: health?.reason || health?.error || '',
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [cmsMode, dbStatus.checked]);
 
   // Sync URL navigation (/admin, popstate, hashchange)
   useEffect(() => {
@@ -295,9 +310,8 @@ export default function App() {
     }
     window.addEventListener('hashchange', syncRouteState);
     window.addEventListener('popstate', syncRouteState);
-    const isHomeOverlay = activePage.id === 'home';
 
-  return () => {
+    return () => {
       window.removeEventListener('hashchange', syncRouteState);
       window.removeEventListener('popstate', syncRouteState);
     };
@@ -320,9 +334,8 @@ export default function App() {
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 4200);
-    const isHomeOverlay = activePage.id === 'home';
 
-  return () => window.clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, [activePage.id, activeSlide, cmsMode]);
 
   // Apply CMS text & image overrides cleanly + watch DOM mutations
@@ -338,9 +351,18 @@ export default function App() {
     }
   }, [activeTextMap, activeImageMap, pageScope]);
 
+  const hasActiveOverrides =
+    Object.keys(activeTextMap || {}).length > 0 ||
+    Object.keys(activeImageMap || {}).length > 0;
+
   useEffect(() => {
-    runApplyOverrides();
     if (!shellRef.current) return undefined;
+    if (effectiveCmsMode === 'user' && !hasActiveOverrides) {
+      const hasEdited = shellRef.current.querySelector('[data-cms-edited="true"], [data-cms-img-edited="true"]');
+      if (!hasEdited) return undefined;
+    }
+
+    runApplyOverrides();
 
     let rafId = 0;
     const observer = new MutationObserver(() => {
@@ -354,13 +376,11 @@ export default function App() {
       subtree: true,
     });
 
-    const isHomeOverlay = activePage.id === 'home';
-
-  return () => {
+    return () => {
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [runApplyOverrides, activePage, activeSlide, cmsMode]);
+  }, [runApplyOverrides, activePage, activeSlide, cmsMode, effectiveCmsMode, hasActiveOverrides]);
 
   const syncElementDraft = useCallback(
     (el, key) => {
@@ -875,10 +895,6 @@ export default function App() {
     setPublishedImages({});
   };
 
-  const handleSplashComplete = useCallback(() => {
-    setShowSplash(false);
-  }, []);
-
   const changeCount = Object.keys(draftText).length + Object.keys(draftImages).length;
   const activeNavTab = NAV_TAB_IDS.has(activePage.id) ? activePage.id : 'home';
   const ActivePageComponent = PAGE_COMPONENTS[activePage.id] || null;
@@ -887,17 +903,18 @@ export default function App() {
 
   return (
     <CmsContext.Provider value={{ cmsMode: effectiveCmsMode, isAdminEdit: effectiveCmsMode === 'admin-edit' }}>
-      {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
       {cmsMode !== 'user' && adminAuth.checked && adminAuth.configured && !adminAuth.authenticated && (
-        <AdminAuthGate
-          clientId={adminAuth.clientId}
-          passwordEnabled={adminAuth.passwordEnabled}
-          googleEnabled={adminAuth.googleEnabled}
-          onAuthenticated={(email) =>
-            setAdminAuth((prev) => ({ ...prev, authenticated: true, email }))
-          }
-          onCancel={() => leaveAdminToNormalUrl('')}
-        />
+        <Suspense fallback={null}>
+          <AdminAuthGate
+            clientId={adminAuth.clientId}
+            passwordEnabled={adminAuth.passwordEnabled}
+            googleEnabled={adminAuth.googleEnabled}
+            onAuthenticated={(email) =>
+              setAdminAuth((prev) => ({ ...prev, authenticated: true, email }))
+            }
+            onCancel={() => leaveAdminToNormalUrl('')}
+          />
+        </Suspense>
       )}
       <div
         ref={shellRef}
@@ -906,23 +923,25 @@ export default function App() {
         } ${effectiveCmsMode === 'admin-edit' && editNavLinks ? 'site-shell--edit-nav' : ''}`}
       >
       {effectiveCmsMode !== 'user' && (
-        <AdminStudio
-          cmsMode={effectiveCmsMode}
-          activePage={activePage}
-          editNavLinks={editNavLinks}
-          onToggleEditNavLinks={() => setEditNavLinks((prev) => !prev)}
-          placingTextBox={placingTextBox}
-          onTogglePlaceTextBox={() => setPlacingTextBox((prev) => !prev)}
-          changeCount={changeCount}
-          dbStatus={dbStatus}
-          activeFormatState={activeFormatState}
-          onApplyTextFormat={handleApplyTextFormat}
-          onNavigate={navigateToPage}
-          onSwitchMode={setCmsMode}
-          onSaveAndExit={handleSaveAndExit}
-          onExitWithoutSave={handleExitWithoutSave}
-          onResetAll={handleResetAll}
-        />
+        <Suspense fallback={null}>
+          <AdminStudio
+            cmsMode={effectiveCmsMode}
+            activePage={activePage}
+            editNavLinks={editNavLinks}
+            onToggleEditNavLinks={() => setEditNavLinks((prev) => !prev)}
+            placingTextBox={placingTextBox}
+            onTogglePlaceTextBox={() => setPlacingTextBox((prev) => !prev)}
+            changeCount={changeCount}
+            dbStatus={dbStatus}
+            activeFormatState={activeFormatState}
+            onApplyTextFormat={handleApplyTextFormat}
+            onNavigate={navigateToPage}
+            onSwitchMode={setCmsMode}
+            onSaveAndExit={handleSaveAndExit}
+            onExitWithoutSave={handleExitWithoutSave}
+            onResetAll={handleResetAll}
+          />
+        </Suspense>
       )}
 
       {saveToast && (
@@ -976,20 +995,24 @@ export default function App() {
           placingTextBox ? 'cursor-crosshair' : ''
         }`}
       >
-        <CustomTextBoxesLayer
-          boxes={activeCustomBoxes}
-          isAdminEdit={cmsMode === 'admin-edit'}
-          activeBoxId={activeCustomBoxId}
-          pendingFocusBoxId={pendingFocusBoxId}
-          containerRef={mainShellRef}
-          onClearPendingFocus={() => setPendingFocusBoxId(null)}
-          onFocusBox={handleFocusCustomBox}
-          onBlurBox={handleBlurCustomBox}
-          onChangeBoxContent={handleChangeCustomBoxContent}
-          onMoveBox={handleMoveCustomBox}
-          onResizeBox={handleResizeCustomBox}
-          onDeleteBox={handleDeleteCustomBox}
-        />
+        {(activeCustomBoxes.length > 0 || cmsMode === 'admin-edit') && (
+          <Suspense fallback={null}>
+            <CustomTextBoxesLayer
+              boxes={activeCustomBoxes}
+              isAdminEdit={cmsMode === 'admin-edit'}
+              activeBoxId={activeCustomBoxId}
+              pendingFocusBoxId={pendingFocusBoxId}
+              containerRef={mainShellRef}
+              onClearPendingFocus={() => setPendingFocusBoxId(null)}
+              onFocusBox={handleFocusCustomBox}
+              onBlurBox={handleBlurCustomBox}
+              onChangeBoxContent={handleChangeCustomBoxContent}
+              onMoveBox={handleMoveCustomBox}
+              onResizeBox={handleResizeCustomBox}
+              onDeleteBox={handleDeleteCustomBox}
+            />
+          </Suspense>
+        )}
         {activePage.id === 'home' ? (
           <>
             {cmsMode !== 'admin-edit' && <ScrollProgressRail />}
@@ -1010,10 +1033,18 @@ export default function App() {
             <ResearchPlacements3D onNavigate={navigateToPage} />
           </>
         ) : ActivePageComponent ? (
-          <ActivePageComponent
-            page={activePage}
-            onBackHome={() => navigateToPage('home')}
-          />
+          <Suspense
+            fallback={
+              <div className="py-20 text-center text-[14px] font-semibold text-black">
+                Loading page...
+              </div>
+            }
+          >
+            <ActivePageComponent
+              page={activePage}
+              onBackHome={() => navigateToPage('home')}
+            />
+          </Suspense>
         ) : null}
       </main>
       </div>
@@ -1021,19 +1052,23 @@ export default function App() {
       <Footer onNavigate={navigateToPage} />
       {effectiveCmsMode === 'user' && <CookieBanner />}
 
-      <ImageCropModal
-        open={Boolean(pendingAdminCrop)}
-        src={pendingAdminCrop?.src || ''}
-        title="Crop & Fit Uploaded Image"
-        defaultAspect="4 / 3"
-        onApply={(cropped) => {
-          if (pendingAdminCrop?.key && cropped) {
-            setDraftImages((prev) => ({ ...prev, [pendingAdminCrop.key]: cropped }));
-          }
-          setPendingAdminCrop(null);
-        }}
-        onCancel={() => setPendingAdminCrop(null)}
-      />
+      {pendingAdminCrop && (
+        <Suspense fallback={null}>
+          <ImageCropModal
+            open={Boolean(pendingAdminCrop)}
+            src={pendingAdminCrop?.src || ''}
+            title="Crop & Fit Uploaded Image"
+            defaultAspect="4 / 3"
+            onApply={(cropped) => {
+              if (pendingAdminCrop?.key && cropped) {
+                setDraftImages((prev) => ({ ...prev, [pendingAdminCrop.key]: cropped }));
+              }
+              setPendingAdminCrop(null);
+            }}
+            onCancel={() => setPendingAdminCrop(null)}
+          />
+        </Suspense>
+      )}
       </div>
     </CmsContext.Provider>
   );

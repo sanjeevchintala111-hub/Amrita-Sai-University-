@@ -32,11 +32,11 @@ const PLACEMENT_TABS = [
 ];
 
 const PLACEMENT_HERO_IMAGES = {
-  'Placements Overview': '/images/campus-hero-1.jpg',
-  'Training & Placement Cell': '/images/campus-hero-3.jpg',
-  'Internship / Placements': '/images/campus-hero-4.jpg',
-  'Recruiters / Industry Tie-Ups': '/images/campus-hero-2.jpg',
-  'Skill Development Initiatives': '/images/dept/dept-cse.jpg',
+  'Placements Overview': '/images/campus-hero-1.webp',
+  'Training & Placement Cell': '/images/campus-hero-3.webp',
+  'Internship / Placements': '/images/campus-hero-4.webp',
+  'Recruiters / Industry Tie-Ups': '/images/campus-hero-2.webp',
+  'Skill Development Initiatives': '/images/dept/dept-cse.webp',
 };
 
 const TRAINING_AREA_ICONS = [
@@ -60,7 +60,7 @@ export default function PlacementsPage({ page, onBackHome }) {
     setActiveTab(normalizePlacementTab(page.subTitle));
   }, [page.subTitle]);
 
-  const heroImage = PLACEMENT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
+  const heroImage = PLACEMENT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.webp';
 
   const navigateHash = (e, target) => {
     e.preventDefault();
@@ -694,7 +694,7 @@ export default function PlacementsPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="place-skill-dev-photo"
                       label="Skill Development & Coding Training Session Photo"
-                      defaultSrc="/images/dept/dept-cse.jpg"
+                      defaultSrc="/images/dept/dept-cse.webp"
                       aspectRatio="16 / 10"
                       minHeight={240}
                     />

@@ -129,26 +129,27 @@ async function cleanupBlobUrl(maybeUrl) {
 }
 
 let neonOfflineUntil = 0;
+let lastNeonError = '';
 
 async function resolveStorageMode() {
   if (!isDatabaseConfigured()) {
+    lastNeonError = 'DATABASE_URL not set';
     return IS_VERCEL ? 'none' : 'local';
   }
-  if (Date.now() < neonOfflineUntil && !IS_VERCEL) {
-    return 'local';
+  if (Date.now() < neonOfflineUntil) {
+    return IS_VERCEL ? 'none' : 'local';
   }
   try {
     await ensureSchema();
     const sql = getSql();
     await sql`SELECT 1`;
     neonOfflineUntil = 0;
+    lastNeonError = '';
     return 'neon';
   } catch (err) {
-    if (!IS_VERCEL) {
-      neonOfflineUntil = Date.now() + 60_000;
-      return 'local';
-    }
-    throw err;
+    neonOfflineUntil = Date.now() + 60_000;
+    lastNeonError = err?.message || 'Database unavailable';
+    return IS_VERCEL ? 'none' : 'local';
   }
 }
 
@@ -357,7 +358,7 @@ export async function handleApiRequest(req, res) {
           ok: true,
           connected: false,
           blobEnabled: isBlobConfigured(),
-          reason: 'DATABASE_URL not set',
+          reason: lastNeonError || 'DATABASE_URL not set',
         });
         return true;
       }
@@ -475,7 +476,7 @@ export async function handleApiRequest(req, res) {
     if (pathname === '/api/media') {
       const mode = await resolveStorageMode();
       if (mode === 'none') {
-        sendJson(res, 200, { connected: false, found: false });
+        sendJson(res, 200, { connected: false, found: false, items: [] });
         return true;
       }
 
@@ -691,10 +692,25 @@ export async function handleApiRequest(req, res) {
     return true;
   } catch (err) {
     console.error('[Database API Error]', err);
-    sendJson(res, 500, {
+    neonOfflineUntil = Date.now() + 60_000;
+    lastNeonError = err?.message || 'Database error';
+    if (method === 'GET') {
+      sendJson(res, 200, {
+        ok: true,
+        connected: false,
+        found: false,
+        items: [],
+        textOverrides: {},
+        imageOverrides: {},
+        submissions: [],
+        reason: lastNeonError,
+      });
+      return true;
+    }
+    sendJson(res, 503, {
       ok: false,
       connected: false,
-      error: err?.message || 'Database error',
+      error: lastNeonError,
     });
     return true;
   }

@@ -25,13 +25,13 @@ import { FACILITIES_DATA, FACILITIES_TABS } from '../data/pagesPart2';
 import { TW } from '../utils/tw';
 
 const FACILITY_HERO_IMAGES = {
-  Overview: '/images/campus-hero-1.jpg',
-  Library: '/images/dept/dept-obe-photo.jpg',
-  Hostels: '/images/campus-hero-2.jpg',
-  Transport: '/images/spotlight-2.jpg',
-  'Sports & Gym': '/images/spotlight-4.jpg',
-  'Wi-Fi / Internet': '/images/dept/dept-cse-iot.jpg',
-  Cafeteria: '/images/campus-hero-3.jpg',
+  Overview: '/images/campus-hero-1.webp',
+  Library: '/images/dept/dept-obe-photo.webp',
+  Hostels: '/images/campus-hero-2.webp',
+  Transport: '/images/spotlight-2.webp',
+  'Sports & Gym': '/images/spotlight-4.webp',
+  'Wi-Fi / Internet': '/images/dept/dept-cse-iot.webp',
+  Cafeteria: '/images/campus-hero-3.webp',
 };
 
 function normalizeFacilityTab(subTitle) {
@@ -46,7 +46,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
     setActiveTab(normalizeFacilityTab(page.subTitle));
   }, [page.subTitle]);
 
-  const heroImage = FACILITY_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
+  const heroImage = FACILITY_HERO_IMAGES[activeTab] || '/images/campus-hero-1.webp';
 
   const navigateHash = (e, target) => {
     e.preventDefault();
@@ -122,7 +122,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="facilities-campus-aerial"
                       label="Campus Infrastructure Overview Photo"
-                      defaultSrc="/images/campus-hero-1.jpg"
+                      defaultSrc="/images/campus-hero-1.webp"
                       aspectRatio="16 / 10"
                       minHeight={250}
                     />
@@ -315,7 +315,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                   <ImageSlot
                     slotId="facility-library"
                     label="Central Library Reading Hall & Book Stacks Photo"
-                    defaultSrc="/images/dept/dept-obe-photo.jpg"
+                    defaultSrc="/images/dept/dept-obe-photo.webp"
                     aspectRatio="21 / 9"
                     minHeight={280}
                   />
@@ -422,7 +422,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="facility-hostel"
                       label="Student Hostel Block Building Photo"
-                      defaultSrc="/images/campus-hero-2.jpg"
+                      defaultSrc="/images/campus-hero-2.webp"
                       aspectRatio="16 / 10"
                       minHeight={240}
                     />
@@ -445,7 +445,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                   <ImageSlot
                     slotId="facility-hostel-gallery"
                     label="Hostel Dining Hall, Rooms & Solar Water Gallery Photo"
-                    defaultSrc="/images/campus-hero-3.jpg"
+                    defaultSrc="/images/campus-hero-3.webp"
                     aspectRatio="21 / 9"
                     minHeight={240}
                   />
@@ -693,7 +693,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                   <ImageSlot
                     slotId="facility-transport"
                     label="Amrita Sai Campus Bus Fleet Photo"
-                    defaultSrc="/images/spotlight-2.jpg"
+                    defaultSrc="/images/spotlight-2.webp"
                     aspectRatio="21 / 9"
                     minHeight={260}
                   />
@@ -869,7 +869,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                   <ImageSlot
                     slotId="facility-sports"
                     label="Campus Gymnasium & Fitness Centre Photo"
-                    defaultSrc="/images/spotlight-4.jpg"
+                    defaultSrc="/images/spotlight-4.webp"
                     aspectRatio="21 / 9"
                     minHeight={280}
                   />
@@ -902,7 +902,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="facility-sports-team"
                       label="Student Sports Team & Tournament Photo"
-                      defaultSrc="/images/campus-hero-5.jpg"
+                      defaultSrc="/images/campus-hero-5.webp"
                       aspectRatio="16 / 10"
                       minHeight={240}
                     />
@@ -960,7 +960,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="facility-wifi"
                       label="Network Operations & High-Speed Lab Photo"
-                      defaultSrc="/images/dept/dept-cse-iot.jpg"
+                      defaultSrc="/images/dept/dept-cse-iot.webp"
                       aspectRatio="16 / 10"
                       minHeight={240}
                     />
@@ -1056,7 +1056,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="cafeteria-photo-1"
                       label="Campus Cafeteria Seating Area"
-                      defaultSrc="/images/campus-hero-3.jpg"
+                      defaultSrc="/images/campus-hero-3.webp"
                       aspectRatio="4 / 3"
                       minHeight={210}
                     />
@@ -1067,7 +1067,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="cafeteria-photo-2"
                       label="Cafeteria Dining & Counters Photo"
-                      defaultSrc="/images/spotlight-3.jpg"
+                      defaultSrc="/images/spotlight-3.webp"
                       aspectRatio="4 / 3"
                       minHeight={210}
                     />
@@ -1078,7 +1078,7 @@ export default function FacilitiesPage({ page, onBackHome }) {
                     <ImageSlot
                       slotId="cafeteria-photo-3"
                       label="Canteen Refreshment Zone Photo"
-                      defaultSrc="/images/campus-hero-2.jpg"
+                      defaultSrc="/images/campus-hero-2.webp"
                       aspectRatio="4 / 3"
                       minHeight={210}
                     />

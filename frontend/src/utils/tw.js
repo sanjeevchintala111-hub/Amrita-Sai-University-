@@ -59,10 +59,10 @@ export const TW = {
   dataTable: 'w-full border-collapse text-[13.5px] text-left [&_th]:bg-sage-700 [&_th]:text-white [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold [&_td]:px-4 [&_td]:py-3 [&_td]:border-t [&_td]:border-sage-100 [&_td]:text-ink-900',
 
   // Buttons & tabs
-  btnPrimary: 'self-start px-5 py-2.5 border-none rounded-none bg-[#df6500] text-white text-[13.5px] font-semibold transition-colors duration-150 hover:bg-[#cc0000]',
-  actionBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#df6500] border border-[#df6500] text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#cc0000] hover:border-[#cc0000]',
+  btnPrimary: 'self-start px-5 py-2.5 border-none rounded-none bg-[#b84800] text-white text-[13.5px] font-semibold transition-colors duration-150 hover:bg-[#cc0000]',
+  actionBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#b84800] border border-[#b84800] text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#cc0000] hover:border-[#cc0000]',
   actionBtnOutline: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-white border border-black text-black text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#eeeeee]',
-  nextBtn: 'inline-flex items-center justify-center gap-2 w-full px-[18px] py-[13px] rounded-none bg-[#df6500] text-white text-[13.5px] font-bold transition-[opacity,transform] duration-150 hover:bg-[#cc0000] hover:-translate-y-px',
+  nextBtn: 'inline-flex items-center justify-center gap-2 w-full px-[18px] py-[13px] rounded-none bg-[#b84800] text-white text-[13.5px] font-bold transition-[opacity,transform] duration-150 hover:bg-[#cc0000] hover:-translate-y-px',
 
   pillTabs: 'flex flex-wrap gap-2',
   pillTab: 'px-[15px] py-2 rounded-none border border-[#cccccc] bg-white text-black text-[13px] font-semibold transition-all duration-150 hover:border-[#cc0000] hover:bg-[#eeeeee]',
@@ -73,7 +73,7 @@ export const TW = {
   introCenter: 'max-w-[820px] mx-auto mb-7 text-center',
   summaryCard: 'py-2 flex flex-col gap-3.5',
   summaryRow: 'flex items-center justify-between pb-2.5 border-b border-sage-200 text-[13.5px] [&_span]:text-sage-700 [&_span]:font-semibold [&_strong]:text-ink-900 [&_strong]:font-bold',
-  stepBadge: 'inline-block py-0.5 text-[#df6500] text-[11px] font-extrabold uppercase tracking-[0.08em]',
+  stepBadge: 'inline-block py-0.5 text-[#b84800] text-[11px] font-extrabold uppercase tracking-[0.08em]',
   stepCard: 'h-full border-t-2 border-t-[#cc0000] pt-4 pb-2 [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:text-[16.5px] [&_h3]:font-bold [&_h3]:text-black [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-black',
   actionCard: 'h-full border-t border-t-sage-200 pt-4 pb-2 flex flex-col justify-between gap-3.5 [&_h3]:m-0 [&_h3]:text-[16.5px] [&_h3]:font-bold [&_h3]:text-black [&_p]:m-0 [&_p]:text-[13.5px] [&_p]:leading-[1.6] [&_p]:text-black',
   nextGrid: 'grid grid-cols-3 gap-6 mt-5 max-[900px]:grid-cols-1',
@@ -95,7 +95,7 @@ export const TW = {
 
   // Engagement banner
   engagementBanner: 'bg-black border border-black rounded-none px-7 py-9 text-center text-white shadow-[0_12px_30px_rgba(0,0,0,0.16)] [&_h3]:m-0 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:text-white [&_p]:max-w-[740px] [&_p]:mx-auto [&_p]:mb-3.5 [&_p]:text-[14.5px] [&_p]:leading-[1.65] [&_p]:text-[#eeeeee]',
-  engagementBannerBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#df6500] border border-[#df6500] text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#cc0000]',
+  engagementBannerBtn: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none bg-[#b84800] border border-[#b84800] text-white text-[13px] font-bold self-start transition-colors duration-150 hover:bg-[#cc0000]',
 
   // Shared slot helpers
   hiddenFileInput: 'hidden',

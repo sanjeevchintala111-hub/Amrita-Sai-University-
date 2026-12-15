@@ -31,7 +31,7 @@ export default function SplashScreen({ onComplete }) {
       aria-label="Amrita Sai University"
     >
       <img
-        src="/images/splash-logo.jpg"
+        src="/images/splash-logo.webp"
         alt="Amrita Sai University"
         className="block w-[min(560px,88vw)] max-h-[75vh] h-auto object-contain border-0 outline-none shadow-none bg-transparent mix-blend-multiply select-none origin-center animate-[introSplashGrow_1.35s_cubic-bezier(0.22,1,0.36,1)_forwards] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:scale-100"
         draggable={false}

@@ -11,7 +11,7 @@ export default function NirfPage({ onBackHome }) {
         eyebrow="INSTITUTIONAL RANKINGS"
         title="NIRF Institutional Data"
         subtitle="National Institutional Ranking Framework Submissions & Metrics"
-        heroImage="/images/campus-hero-2.jpg"
+        heroImage="/images/campus-hero-2.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />

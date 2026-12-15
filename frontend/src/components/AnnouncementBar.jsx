@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Megaphone } from 'lucide-react';
 import { HOME_ANNOUNCEMENTS } from '../data/siteData';
-import { DAILY_NEWS_STORAGE_KEY } from '../pages/DailyNewsPage';
+import { DAILY_NEWS_STORAGE_KEY } from '../utils/cmsStore';
 import { useCms } from '../utils/CmsContext';
 import { getCachedMediaItem, getMediaItem } from '../utils/mediaStore';
 import { TW } from '../utils/tw';
@@ -60,7 +60,7 @@ export default function AnnouncementBar({ onNavigate }) {
       aria-label="Live university headlines"
     >
       <div className={`${TW.container} flex items-center gap-4`}>
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#df6500] text-white text-[10.5px] font-extrabold tracking-[0.1em] uppercase shrink-0">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#b84800] text-white text-[10.5px] font-extrabold tracking-[0.1em] uppercase shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
           <Megaphone size={11} />
           <span>LIVE UPDATES</span>

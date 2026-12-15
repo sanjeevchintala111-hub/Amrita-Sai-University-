@@ -30,12 +30,12 @@ const EXAM_SUB_TABS = new Set([
 ]);
 
 const ADMISSIONS_HERO_IMAGES = {
-  'Admission Process': '/images/campus-hero-1.jpg',
-  'Eligibility Criteria': '/images/campus-hero-2.jpg',
-  'Important Dates': '/images/campus-hero-3.jpg',
-  'Fee Structure': '/images/campus-hero-4.jpg',
-  Scholarship: '/images/campus-hero-5.jpg',
-  FAQs: '/images/dept/dept-obe-photo.jpg',
+  'Admission Process': '/images/campus-hero-1.webp',
+  'Eligibility Criteria': '/images/campus-hero-2.webp',
+  'Important Dates': '/images/campus-hero-3.webp',
+  'Fee Structure': '/images/campus-hero-4.webp',
+  Scholarship: '/images/campus-hero-5.webp',
+  FAQs: '/images/dept/dept-obe-photo.webp',
 };
 
 function normalizeAdmissionsTab(subTitle) {
@@ -65,7 +65,7 @@ export default function AdmissionsPage({ page, onBackHome }) {
     );
   }
 
-  const heroImage = ADMISSIONS_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
+  const heroImage = ADMISSIONS_HERO_IMAGES[activeTab] || '/images/campus-hero-1.webp';
 
   const filteredFeeRows = ADMISSIONS_DATA.feeTable.filter((row) => {
     if (feeFilter === 'All') return true;

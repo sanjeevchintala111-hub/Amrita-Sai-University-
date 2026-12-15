@@ -14,7 +14,7 @@ export default function Footer({ onNavigate }) {
     <footer
       id="sec-footer"
       className="site-footer relative overflow-hidden bg-black bg-cover bg-center text-[#eeeeee] border-t-4 border-[#cc0000]"
-      style={{ backgroundImage: "url('/images/footer-campus-bg.jpg')" }}
+      style={{ backgroundImage: "url('/images/footer-campus-bg.webp')" }}
     >
       <div className="relative z-10 bg-gradient-to-b from-black/75 via-black/70 to-black/85 pt-12">
       {/* Top 4-column structured row */}
@@ -25,12 +25,14 @@ export default function Footer({ onNavigate }) {
         <div>
           <div className="flex items-center gap-3">
             <img
-              src="/images/amrita-sai-logo.png"
+              src="/images/amrita-sai-logo.webp"
               alt="Amrita Sai crest"
+              width={42}
+              height={42}
               className="w-[42px] h-[42px] rounded-full bg-white p-0.5 object-contain shrink-0"
             />
             <div>
-              <h3 className={headingClass}>AMRITA SAI</h3>
+              <h2 className={headingClass}>AMRITA SAI</h2>
               <p className="mt-0.5 mb-0 text-[10.5px] tracking-[0.08em] uppercase text-sage-100">
                 Institute of Science &amp; Technology
               </p>
@@ -45,7 +47,7 @@ export default function Footer({ onNavigate }) {
 
         {/* Column 2: Quick Links */}
         <div>
-          <h4 className={headingClass}>Quick Links</h4>
+          <h3 className={headingClass}>Quick Links</h3>
           <div className={headingRuleClass} aria-hidden="true" />
           <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
             {[
@@ -73,7 +75,7 @@ export default function Footer({ onNavigate }) {
 
         {/* Column 3: Useful Links */}
         <div>
-          <h4 className={headingClass}>Useful Links</h4>
+          <h3 className={headingClass}>Useful Links</h3>
           <div className={headingRuleClass} aria-hidden="true" />
           <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
             {[
@@ -100,7 +102,7 @@ export default function Footer({ onNavigate }) {
 
         {/* Column 4: Contact */}
         <div>
-          <h4 className={headingClass}>Contact</h4>
+          <h3 className={headingClass}>Contact</h3>
           <div className={headingRuleClass} aria-hidden="true" />
           <ul className="list-none m-0 p-0 flex flex-col gap-3 text-[13px] [&_li]:flex [&_li]:items-start [&_li]:gap-2.5 [&_li]:leading-[1.5]">
             <li>
@@ -133,7 +135,7 @@ export default function Footer({ onNavigate }) {
           </span>
           <button
             type="button"
-            className="px-5 py-1.5 rounded-none border border-[#df6500] bg-[#df6500] text-white text-[13px] font-bold tracking-[0.02em] transition-colors duration-150 hover:bg-[#cc0000] hover:border-[#cc0000]"
+            className="px-5 py-1.5 rounded-none border border-[#b84800] bg-[#b84800] text-white text-[13px] font-bold tracking-[0.02em] transition-colors duration-150 hover:bg-[#cc0000] hover:border-[#cc0000]"
             onClick={() => onNavigate('apply')}
           >
             Apply Now

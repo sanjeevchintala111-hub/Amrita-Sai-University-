@@ -9,9 +9,10 @@ import {
   getMediaItem,
   saveMediaItem,
 } from '../utils/mediaStore';
+import { DAILY_NEWS_STORAGE_KEY } from '../utils/cmsStore';
 import { TW } from '../utils/tw';
 
-export const DAILY_NEWS_STORAGE_KEY = 'asist_daily_news_v1';
+export { DAILY_NEWS_STORAGE_KEY };
 
 export function getDefaultDailyNews() {
   return HOME_ANNOUNCEMENTS.map((item, idx) => ({
@@ -155,7 +156,7 @@ export default function DailyNewsPage({ onBackHome }) {
         eyebrow="DAILY BULLETIN & LIVE TICKER"
         title="Daily News"
         subtitle="Official Daily Campus Bulletins, Academic Announcements & Live Updates"
-        heroImage="/images/campus-hero-1.jpg"
+        heroImage="/images/campus-hero-1.webp"
         heroPosition="center 38%"
         onBackHome={onBackHome}
       />

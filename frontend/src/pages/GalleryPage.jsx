@@ -6,32 +6,32 @@ import { useCms } from '../utils/CmsContext';
 import { TW } from '../utils/tw';
 
 const BASE_GALLERY_IMAGES = [
-  { src: '/images/campus-hero-1.jpg', title: 'Amrita Sai Main Academic Block' },
-  { src: '/images/campus-hero-2.jpg', title: 'Green CRDA Campus Panorama' },
-  { src: '/images/campus-hero-3.jpg', title: 'Convocation & Merit Awards' },
-  { src: '/images/campus-hero-4.jpg', title: 'AICTE IDEA Lab & Prototyping' },
-  { src: '/images/campus-hero-5.jpg', title: 'Technical Symposium & Keynotes' },
-  { src: '/images/footer-campus-bg.jpg', title: 'Campus Aerial View & Fleet' },
-  { src: '/images/spotlight-1.jpg', title: 'Cyber Resilience Conclave' },
-  { src: '/images/spotlight-2.jpg', title: 'Student Innovation Expo' },
-  { src: '/images/spotlight-3.jpg', title: 'Campus Placement Drive' },
-  { src: '/images/spotlight-4.jpg', title: 'VLSI & Embedded Systems Workshop' },
-  { src: '/images/spotlight-5.jpg', title: 'Research & Patent Showcase' },
-  { src: '/images/spotlight-6.jpg', title: 'Annual Cultural & Sports Meet' },
-  { src: '/images/dept/dept-cse.jpg', title: 'Computer Science Computing Lab' },
-  { src: '/images/dept/dept-aiml.jpg', title: 'AI & Machine Learning Hub' },
-  { src: '/images/dept/dept-aiml-photo.jpg', title: 'AI Project Demonstration' },
-  { src: '/images/dept/dept-bigdata.jpg', title: 'Big Data & Cloud Analytics Lab' },
-  { src: '/images/dept/dept-datascience.jpg', title: 'Data Science Research Wing' },
-  { src: '/images/dept/dept-quantum.jpg', title: 'Quantum Computing Centre' },
-  { src: '/images/dept/dept-ece.jpg', title: 'Electronics & Communication Lab' },
-  { src: '/images/dept/dept-ece-photo.jpg', title: 'Signal Processing & IoT Bench' },
-  { src: '/images/dept/dept-eee.jpg', title: 'Electrical Machines & Power Lab' },
-  { src: '/images/dept/dept-mech.jpg', title: 'Mechanical Engineering Workshop' },
-  { src: '/images/dept/dept-civil.jpg', title: 'Civil & Structural Testing Lab' },
-  { src: '/images/dept/dept-mgmt.jpg', title: 'MBA & Management Seminar Hall' },
-  { src: '/images/dept/dept-cse-iot.jpg', title: 'IoT & Smart Sensors Studio' },
-  { src: '/images/dept/dept-obe-photo.jpg', title: 'Faculty & Student Mentorship' },
+  { src: '/images/campus-hero-1.webp', title: 'Amrita Sai Main Academic Block' },
+  { src: '/images/campus-hero-2.webp', title: 'Green CRDA Campus Panorama' },
+  { src: '/images/campus-hero-3.webp', title: 'Convocation & Merit Awards' },
+  { src: '/images/campus-hero-4.webp', title: 'AICTE IDEA Lab & Prototyping' },
+  { src: '/images/campus-hero-5.webp', title: 'Technical Symposium & Keynotes' },
+  { src: '/images/footer-campus-bg.webp', title: 'Campus Aerial View & Fleet' },
+  { src: '/images/spotlight-1.webp', title: 'Cyber Resilience Conclave' },
+  { src: '/images/spotlight-2.webp', title: 'Student Innovation Expo' },
+  { src: '/images/spotlight-3.webp', title: 'Campus Placement Drive' },
+  { src: '/images/spotlight-4.webp', title: 'VLSI & Embedded Systems Workshop' },
+  { src: '/images/spotlight-5.webp', title: 'Research & Patent Showcase' },
+  { src: '/images/spotlight-6.webp', title: 'Annual Cultural & Sports Meet' },
+  { src: '/images/dept/dept-cse.webp', title: 'Computer Science Computing Lab' },
+  { src: '/images/dept/dept-aiml.webp', title: 'AI & Machine Learning Hub' },
+  { src: '/images/dept/dept-aiml-photo.webp', title: 'AI Project Demonstration' },
+  { src: '/images/dept/dept-bigdata.webp', title: 'Big Data & Cloud Analytics Lab' },
+  { src: '/images/dept/dept-datascience.webp', title: 'Data Science Research Wing' },
+  { src: '/images/dept/dept-quantum.webp', title: 'Quantum Computing Centre' },
+  { src: '/images/dept/dept-ece.webp', title: 'Electronics & Communication Lab' },
+  { src: '/images/dept/dept-ece-photo.webp', title: 'Signal Processing & IoT Bench' },
+  { src: '/images/dept/dept-eee.webp', title: 'Electrical Machines & Power Lab' },
+  { src: '/images/dept/dept-mech.webp', title: 'Mechanical Engineering Workshop' },
+  { src: '/images/dept/dept-civil.webp', title: 'Civil & Structural Testing Lab' },
+  { src: '/images/dept/dept-mgmt.webp', title: 'MBA & Management Seminar Hall' },
+  { src: '/images/dept/dept-cse-iot.webp', title: 'IoT & Smart Sensors Studio' },
+  { src: '/images/dept/dept-obe-photo.webp', title: 'Faculty & Student Mentorship' },
 ];
 
 // Build 5 columns x 8 unique photos = 40 photos total (each column loops seamlessly)
@@ -68,7 +68,7 @@ export default function GalleryPage() {
         eyebrow="CAMPUS MOMENTS & ARCHIVES"
         title="Amrita Sai Gallery"
         subtitle="40 curated moments across campus architecture, research laboratories, symposiums, placements, and student life."
-        heroImage="/images/footer-campus-bg.jpg"
+        heroImage="/images/footer-campus-bg.webp"
         heroPosition="center center"
       />
 

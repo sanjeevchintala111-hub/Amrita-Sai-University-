@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,8 +10,9 @@ import {
 import { HERO_SLIDES } from '../data/siteData';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
-import ImageCropModal from './ImageCropModal';
 import { TW } from '../utils/tw';
+
+const ImageCropModal = lazy(() => import('./ImageCropModal'));
 
 const TRANSITION_EFFECTS = ['slide', 'cube', 'depth'];
 const SLIDE_STORAGE_PREFIX = 'asist_hero_slide_v1_';
@@ -197,6 +198,11 @@ export default function HeroSection({
                 <img
                   src={displayImg}
                   alt={slide.badge}
+                  width={1376}
+                  height={768}
+                  loading="eager"
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  decoding={idx === 0 ? 'sync' : 'async'}
                   className="absolute inset-0 w-full h-full object-cover object-[center_42%] transition-transform duration-300 ease-out max-[900px]:!transform-none"
                   style={{
                     objectPosition: slide.imagePosition,
@@ -264,7 +270,7 @@ export default function HeroSection({
         </button>
 
         <div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[15] flex items-center gap-[7px]"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-[15] flex items-center gap-1"
           role="tablist"
           aria-label="Hero slides"
         >
@@ -275,11 +281,16 @@ export default function HeroSection({
               role="tab"
               aria-selected={idx === activeSlide}
               aria-label={`Slide ${idx + 1}`}
-              className={`h-1.5 p-0 border-0 rounded-full transition-[width,background-color] duration-250 ${
-                idx === activeSlide ? 'w-[24px] bg-[#df6500]' : 'w-1.5 bg-white/55 hover:bg-white'
-              }`}
+              className="min-w-[24px] min-h-[24px] px-0.5 border-0 bg-transparent inline-flex items-center justify-center"
               onClick={() => onSelectSlide(idx)}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-1.5 rounded-full transition-[width,background-color] duration-250 ${
+                  idx === activeSlide ? 'w-[24px] bg-[#df6500]' : 'w-2 bg-white/65 hover:bg-white'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -288,7 +299,7 @@ export default function HeroSection({
             <div className="hero__admin-controls inline-flex items-center gap-1.5">
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 px-3 py-[7px] rounded-none border border-white/60 bg-[#df6500] text-white text-[11.5px] font-bold shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-colors duration-150 hover:bg-[#cc0000]"
+                className="inline-flex items-center gap-1.5 px-3 py-[7px] rounded-none border border-white/60 bg-[#b84800] text-white text-[11.5px] font-bold shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition-colors duration-150 hover:bg-[#cc0000]"
                 onClick={() => setCropSlideSrc(customSlideImgs[currentSlide.id] || currentSlide.image)}
               >
                 <Crop size={13} />
@@ -323,14 +334,18 @@ export default function HeroSection({
           </div>
         </div>
       </div>
-      <ImageCropModal
-        open={Boolean(cropSlideSrc)}
-        src={cropSlideSrc}
-        title={`Crop & Fit — Hero Slide ${activeSlide + 1}`}
-        defaultAspect="16 / 9"
-        onApply={applyCroppedSlide}
-        onCancel={() => setCropSlideSrc('')}
-      />
+      {cropSlideSrc && (
+        <Suspense fallback={null}>
+          <ImageCropModal
+            open={Boolean(cropSlideSrc)}
+            src={cropSlideSrc}
+            title={`Crop & Fit — Hero Slide ${activeSlide + 1}`}
+            defaultAspect="16 / 9"
+            onApply={applyCroppedSlide}
+            onCancel={() => setCropSlideSrc('')}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

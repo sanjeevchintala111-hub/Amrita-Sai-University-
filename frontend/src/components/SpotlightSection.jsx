@@ -97,51 +97,45 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
         />
       )}
 
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={(e) => {
-          e.stopPropagation();
-          onOpenModal({ clip, customVideoUrl, storageKey });
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
+      <div className="photo-frame-3d relative w-full aspect-video overflow-hidden bg-black">
+        <button
+          type="button"
+          onClick={(e) => {
             e.stopPropagation();
             onOpenModal({ clip, customVideoUrl, storageKey });
-          }
-        }}
-        className="photo-frame-3d relative w-full aspect-video overflow-hidden bg-black cursor-pointer"
-        aria-label={`Play event video: ${clip.title}`}
-      >
-        {customVideoUrl ? (
-          <video
-            src={customVideoUrl}
-            muted
-            loop
-            playsInline
-            autoPlay={playing && isEventActive}
-            className="w-full h-full object-cover block"
-          />
-        ) : (
-          <img
-            src={clip.poster}
-            alt={clip.title}
-            className={`w-full h-full object-cover block transition-transform duration-[4200ms] ease-linear ${
-              playing && isEventActive
-                ? index % 2 === 0
-                  ? 'scale-[1.12] translate-x-1'
-                  : 'scale-[1.12] -translate-x-1'
-                : 'scale-100'
-            }`}
-            loading="lazy"
-          />
-        )}
+          }}
+          className="relative w-full h-full block border-0 p-0 bg-transparent cursor-pointer"
+          aria-label={`Play event video: ${clip.title}`}
+        >
+          {customVideoUrl ? (
+            <video
+              src={customVideoUrl}
+              muted
+              loop
+              playsInline
+              autoPlay={playing && isEventActive}
+              className="w-full h-full object-cover block"
+            />
+          ) : (
+            <img
+              src={clip.poster}
+              alt={clip.title}
+              className={`w-full h-full object-cover block transition-transform duration-[4200ms] ease-linear ${
+                playing && isEventActive
+                  ? index % 2 === 0
+                    ? 'scale-[1.12] translate-x-1'
+                    : 'scale-[1.12] -translate-x-1'
+                  : 'scale-100'
+              }`}
+              loading="lazy"
+            />
+          )}
 
-        <div
-          className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0.08)_0%,rgba(0,0,0,0.58)_100%)]"
-          aria-hidden="true"
-        />
+          <div
+            className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(0,0,0,0.08)_0%,rgba(0,0,0,0.58)_100%)]"
+            aria-hidden="true"
+          />
+        </button>
 
         <button
           type="button"
@@ -150,16 +144,19 @@ function EventVideoBox({ eventId, clip, index, isEventActive, onOpenModal }) {
             setPlaying((p) => !p);
           }}
           aria-label={playing ? `Pause ${clip.title}` : `Play ${clip.title}`}
-          className="absolute top-2 left-2 w-6 h-6 rounded-full bg-black/85 border border-white/50 text-white flex items-center justify-center transition-colors hover:bg-[#cc0000]"
+          className="absolute top-2 left-2 z-10 w-6 h-6 rounded-full bg-black/85 border border-white/50 text-white flex items-center justify-center transition-colors hover:bg-[#cc0000]"
         >
           {playing ? <Pause size={10} /> : <Play size={10} fill="currentColor" />}
         </button>
 
-        <span className="absolute top-2 right-2 px-1.5 py-0.5 bg-black/80 text-white text-[9.5px] font-bold tracking-[0.04em]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 right-2 z-10 px-1.5 py-0.5 bg-black/80 text-white text-[9.5px] font-bold tracking-[0.04em]"
+        >
           {clip.duration}
         </span>
 
-        <div className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-white/25 overflow-hidden">
+        <div className="pointer-events-none absolute left-0 right-0 bottom-0 z-10 h-[2.5px] bg-white/25 overflow-hidden" aria-hidden="true">
           <div
             className={`h-full bg-[#df6500] ${
               playing && isEventActive ? 'w-3/4 transition-all duration-1000' : 'w-1/4'
@@ -383,17 +380,22 @@ export default function SpotlightSection({ onSelectSpotlight, onNavigate }) {
                   <span>{activeItem.venue}</span>
                 </p>
 
-                <div className="mt-4 flex items-center gap-2 pointer-events-auto">
+                <div className="mt-2 flex items-center gap-1 pointer-events-auto">
                   {items.map((stepItem, idx) => (
                     <button
                       key={stepItem.id}
                       type="button"
                       onClick={() => jumpToEvent(idx)}
                       aria-label={`Jump to event ${idx + 1}: ${stepItem.title}`}
-                      className={`h-1.5 border-0 p-0 transition-all duration-250 ${
-                        idx === activeIndex ? 'w-8 bg-[#df6500]' : 'w-2.5 bg-white/55 hover:bg-white'
-                      }`}
-                    />
+                      className="min-w-[24px] min-h-[24px] px-0.5 border-0 bg-transparent inline-flex items-center justify-center"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`block h-1.5 transition-all duration-250 ${
+                          idx === activeIndex ? 'w-8 bg-[#df6500]' : 'w-3 bg-white/65 hover:bg-white'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </div>
@@ -413,8 +415,8 @@ export default function SpotlightSection({ onSelectSpotlight, onNavigate }) {
                   stepRefs.current[idx] = el;
                 }}
                 onClick={() => jumpToEvent(idx)}
-                className={`min-h-[64vh] max-[960px]:min-h-0 py-12 max-[960px]:py-8 flex flex-col justify-center transition-all duration-500 ${
-                  isCurrent ? 'opacity-100' : 'opacity-45 max-[960px]:opacity-100 hover:opacity-85'
+                className={`min-h-[64vh] max-[960px]:min-h-0 py-12 max-[960px]:py-8 pl-5 border-l-2 flex flex-col justify-center transition-colors duration-300 ${
+                  isCurrent ? 'border-l-[#cc0000]' : 'border-l-transparent hover:border-l-[#cccccc]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3 mb-2.5">

@@ -15,7 +15,7 @@ export default function LocationMapPage({ onBackHome }) {
         eyebrow="CAMPUS LOCATION"
         title="Live Campus Location — Paritala, Andhra Pradesh"
         subtitle="Gani Atkuru Rd, Bathinapadu, Andhra Pradesh 521180"
-        heroImage="/images/campus-hero-1.jpg"
+        heroImage="/images/campus-hero-1.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />

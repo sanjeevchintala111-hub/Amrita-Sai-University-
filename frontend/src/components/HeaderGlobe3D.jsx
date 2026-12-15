@@ -14,12 +14,17 @@ export default function HeaderGlobe3D({ onClick }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
+    const mqMobile = window.matchMedia('(max-width: 900px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isVisible = true;
+
     const size = 64;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = size * dpr;
     canvas.height = size * dpr;
 
     const handleMove = (e) => {
+      if (mqMobile.matches) return;
       pointerRef.current.x = Math.max(-0.4, Math.min(0.4, (e.clientX / window.innerWidth - 0.5) * 0.5));
       pointerRef.current.y = Math.max(-0.3, Math.min(0.3, (e.clientY / window.innerHeight - 0.5) * 0.4));
     };
@@ -28,6 +33,7 @@ export default function HeaderGlobe3D({ onClick }) {
 
     let rafId = 0;
     let t = 0;
+    let lastFrameTime = 0;
 
     const nodes = [];
     const latSteps = 6;
@@ -44,8 +50,19 @@ export default function HeaderGlobe3D({ onClick }) {
       }
     }
 
-    const draw = () => {
-      t += 0.008;
+    const draw = (now = 0) => {
+      if (mqMobile.matches || !isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      if (now - lastFrameTime < 32 && lastFrameTime !== 0) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastFrameTime = now;
+      if (!mqReduced.matches) {
+        t += 0.016;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
 
@@ -117,12 +134,46 @@ export default function HeaderGlobe3D({ onClick }) {
         ctx.fill();
       });
 
+      if (!mqReduced.matches) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId || mqMobile.matches || !isVisible || document.hidden) return;
       rafId = window.requestAnimationFrame(draw);
     };
 
-    rafId = window.requestAnimationFrame(draw);
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible) startLoop();
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    observer?.observe(canvas);
+
+    const onVisibility = () => {
+      if (!document.hidden) startLoop();
+    };
+    const onResize = () => {
+      if (!mqMobile.matches) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    mqMobile.addEventListener?.('change', onResize);
+
+    if (!mqMobile.matches) {
+      draw(0);
+    }
+
     return () => {
       window.removeEventListener('pointermove', handleMove);
+      document.removeEventListener('visibilitychange', onVisibility);
+      mqMobile.removeEventListener?.('change', onResize);
+      observer?.disconnect();
       window.cancelAnimationFrame(rafId);
     };
   }, []);

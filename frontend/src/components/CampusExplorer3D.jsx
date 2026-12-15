@@ -29,20 +29,21 @@ export default function CampusExplorer3D({ onNavigate }) {
           <div className="grid grid-cols-5 gap-6 max-[1024px]:grid-cols-3 max-[640px]:grid-cols-1">
             {HOME_METRICS.map((metric, idx) => (
               <Reveal key={metric.label} variant="up" delay={idx * 60}>
-                <div
-                  className="h-full pt-2 cursor-pointer group transition-colors"
+                <button
+                  type="button"
+                  className="w-full h-full pt-2 text-left bg-transparent border-0 p-0 cursor-pointer group transition-colors"
                   onClick={() => onNavigate(metric.target)}
                 >
-                  <p className="m-0 font-serif text-[26px] font-bold text-black leading-tight group-hover:text-[#cc0000] transition-colors">
+                  <span className="block m-0 font-serif text-[26px] font-bold text-black leading-tight group-hover:text-[#cc0000] transition-colors">
                     {metric.value}
-                  </p>
-                  <p className="m-0 mt-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#df6500]">
+                  </span>
+                  <span className="block m-0 mt-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#b84800]">
                     {metric.label}
-                  </p>
-                  <p className="m-0 mt-1.5 text-[12.5px] leading-[1.5] text-black">
+                  </span>
+                  <span className="block m-0 mt-1.5 text-[12.5px] leading-[1.5] text-black font-normal">
                     {metric.detail}
-                  </p>
-                </div>
+                  </span>
+                </button>
               </Reveal>
             ))}
           </div>

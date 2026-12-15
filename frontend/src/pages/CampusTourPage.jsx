@@ -81,7 +81,7 @@ export default function CampusTourPage({ onBackHome }) {
         eyebrow="PARITALA CAMPUS TOUR"
         title="Campus Tour"
         subtitle="Explore the 10.39-Acre Green Campus, IDEA Labs, Library & Residential Blocks"
-        heroImage="/images/campus-hero-2.jpg"
+        heroImage="/images/campus-hero-2.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />
@@ -117,7 +117,7 @@ export default function CampusTourPage({ onBackHome }) {
             ) : (
               <div className="relative w-full h-full">
                 <img
-                  src="/images/footer-campus-bg.jpg"
+                  src="/images/footer-campus-bg.webp"
                   alt="Amrita Sai Paritala Campus Aerial View"
                   className="w-full h-full object-cover block"
                 />

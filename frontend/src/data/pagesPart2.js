@@ -28,7 +28,7 @@ export const RESEARCH_DATA = {
       lead: 'The ASIST Research Policy establishes clear support for faculty and student researchers through seed funding grants, Scopus/SCI journal incentives, IPR & patent filing assistance, consultancy revenue sharing, and ethical research conduct.',
       slotId: 'research-policy-banner',
       slotLabel: 'Research Policy & Innovation Cell Photo',
-      defaultImage: '/images/dept/dept-aiml-photo.jpg',
+      defaultImage: '/images/dept/dept-aiml-photo.webp',
       pdfTitle: 'ASIST-Research-and-Innovation-Policy.pdf',
       pdfSubtitle: 'Upload or preview the official Research Policy & Seed Grant Document',
     },
@@ -38,7 +38,7 @@ export const RESEARCH_DATA = {
       lead: 'Faculty across CSE, ECE, EEE, AI & ML, and Core Engineering actively publish high-impact research in SCI/SCIE, Scopus, Web of Science, and IEEE journals — including recent 2026 papers on ML-assisted channel estimation and medical image segmentation.',
       slotId: 'research-preview-articles',
       slotLabel: 'Faculty Paper Publication & Journal Showcase Photo',
-      defaultImage: '/images/dept/dept-cse.jpg',
+      defaultImage: '/images/dept/dept-cse.webp',
       pdfTitle: 'Year-2024-26-Publications.pdf',
       pdfSubtitle: 'Upload or preview the complete Paper Publications Registry PDF',
       highlights: [
@@ -53,7 +53,7 @@ export const RESEARCH_DATA = {
       lead: 'Amrita Sai encourages applied invention, hardware prototyping, and patent prosecution across 6G communications, wearable IoT healthcare devices, AI automation, and embedded engineering systems.',
       slotId: 'research-preview-patents',
       slotLabel: 'Patent Prototyping & Hardware Lab Photo',
-      defaultImage: '/images/dept/dept-ece-photo.jpg',
+      defaultImage: '/images/dept/dept-ece-photo.webp',
       pdfTitle: 'Patents-Published-Website.pdf',
       pdfSubtitle: 'Upload or preview the complete Patents Published / Granted Registry PDF',
       highlights: [
@@ -68,7 +68,7 @@ export const RESEARCH_DATA = {
       lead: 'Dedicated faculty research groups in Computer Science, Electronics & Communication, and Electrical Engineering lead focused student-faculty cohorts, funded projects, and peer-reviewed publications.',
       slotId: 'research-preview-domains',
       slotLabel: 'Department Research Labs & Domain Group Photo',
-      defaultImage: '/images/dept/dept-obe-photo.jpg',
+      defaultImage: '/images/dept/dept-obe-photo.webp',
       pdfTitle: 'Domains-1.pdf',
       pdfSubtitle: 'Upload or preview the complete Research Domains Directory PDF',
       domainGroups: [
@@ -89,7 +89,7 @@ export const RESEARCH_DATA = {
       lead: 'Faculty members author engineering textbooks, laboratory manuals, and peer-reviewed book chapters with reputed national and international publishers to strengthen classroom reference and domain scholarship.',
       slotId: 'research-preview-books',
       slotLabel: 'Published Textbooks, Monographs & Chapters Photo',
-      defaultImage: '/images/campus-hero-2.jpg',
+      defaultImage: '/images/campus-hero-2.webp',
       pdfTitle: 'Book-Chapters.pdf',
       pdfSubtitle: 'Upload or preview the Book & Chapter Publications Registry PDF',
       highlights: [
@@ -104,7 +104,7 @@ export const RESEARCH_DATA = {
       lead: 'Celebrating faculty researchers honoured with Best Paper awards, NPTEL discipline star recognitions, state teaching excellence awards, and national professional society fellowships.',
       slotId: 'research-preview-awards',
       slotLabel: 'Faculty Award Ceremony & Recognition Photo',
-      defaultImage: '/images/campus-hero-3.jpg',
+      defaultImage: '/images/campus-hero-3.webp',
       pdfTitle: 'ASIST-Faculty-Awards-and-Honours.pdf',
       pdfSubtitle: 'Upload or preview the Faculty Awards & Honours PDF',
       highlights: [

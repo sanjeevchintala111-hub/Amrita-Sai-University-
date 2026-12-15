@@ -12,7 +12,7 @@ export default function NaacPage({ onBackHome }) {
         eyebrow="QUALITY ASSURANCE"
         title="NAAC Accreditation & SSR / DVV"
         subtitle="Self Study Reports, DVV Clarifications & AQAR Disclosures"
-        heroImage="/images/campus-hero-1.jpg"
+        heroImage="/images/campus-hero-1.webp"
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />

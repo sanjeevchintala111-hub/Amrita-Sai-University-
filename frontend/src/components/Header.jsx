@@ -45,8 +45,10 @@ export default function Header({
           }}
         >
           <img
-            src="/images/amrita-sai-logo.png"
+            src="/images/amrita-sai-logo.webp"
             alt="Amrita Sai Institute of Science and Technology crest"
+            width={82}
+            height={82}
             className={`w-[clamp(58px,5.5vw,82px)] h-[clamp(58px,5.5vw,82px)] max-[900px]:w-[46px] max-[900px]:h-[46px] max-[560px]:w-9 max-[560px]:h-9 object-contain rounded-full shrink-0 ${
               overlayMode ? 'bg-white/95 p-0.5 shadow-md' : 'mix-blend-multiply'
             }`}
@@ -88,8 +90,10 @@ export default function Header({
           >
             <span className="relative w-[38px] h-7 rounded-none overflow-hidden shrink-0">
               <img
-                src="/images/campus-hero-1.jpg"
+                src="/images/campus-hero-1.webp"
                 alt="Amrita Sai campus preview"
+                width={38}
+                height={28}
                 className="w-full h-full object-cover block"
               />
               <span
@@ -104,7 +108,7 @@ export default function Header({
 
           <button
             type="button"
-            className="inline-flex items-center gap-[7px] bg-[#df6500] border border-[#df6500] rounded-none px-4 py-2.5 max-[560px]:px-2.5 max-[560px]:py-1.5 text-white text-[12.5px] max-[560px]:text-[11px] font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.16)] transition-all duration-150 whitespace-nowrap hover:bg-[#cc0000] hover:border-[#cc0000] hover:-translate-y-px"
+            className="inline-flex items-center gap-[7px] bg-[#b84800] border border-[#b84800] rounded-none px-4 py-2.5 max-[560px]:px-2.5 max-[560px]:py-1.5 text-white text-[12.5px] max-[560px]:text-[11px] font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.16)] transition-all duration-150 whitespace-nowrap hover:bg-[#cc0000] hover:border-[#cc0000] hover:-translate-y-px"
             onClick={onOpenApply}
           >
             <span>Apply Now</span>

@@ -1,24 +1,26 @@
-import AboutUsPage from './AboutUsPage';
-import AcademicsPage from './AcademicsPage';
-import AdmissionsPage from './AdmissionsPage';
-import ExaminationsPage from './ExaminationsPage';
-import PlacementsPage from './PlacementsPage';
-import ResearchPage from './ResearchPage';
-import FacilitiesPage from './FacilitiesPage';
-import AccreditationPage from './AccreditationPage';
-import CampusLifePage from './CampusLifePage';
-import CellsPage from './CellsPage';
-import ContactUsPage from './ContactUsPage';
-import LocationMapPage from './LocationMapPage';
-import CampusTourPage from './CampusTourPage';
-import ApplyNowPage from './ApplyNowPage';
-import NaacPage from './NaacPage';
-import NirfPage from './NirfPage';
-import FeeStructurePage from './FeeStructurePage';
-import ErpPage from './ErpPage';
-import DailyNewsPage from './DailyNewsPage';
-import GalleryPage from './GalleryPage';
-import SpotlightDetailPage from './SpotlightDetailPage';
+import { lazy } from 'react';
+
+const AboutUsPage = lazy(() => import('./AboutUsPage'));
+const AcademicsPage = lazy(() => import('./AcademicsPage'));
+const AdmissionsPage = lazy(() => import('./AdmissionsPage'));
+const ExaminationsPage = lazy(() => import('./ExaminationsPage'));
+const PlacementsPage = lazy(() => import('./PlacementsPage'));
+const ResearchPage = lazy(() => import('./ResearchPage'));
+const FacilitiesPage = lazy(() => import('./FacilitiesPage'));
+const AccreditationPage = lazy(() => import('./AccreditationPage'));
+const CampusLifePage = lazy(() => import('./CampusLifePage'));
+const CellsPage = lazy(() => import('./CellsPage'));
+const ContactUsPage = lazy(() => import('./ContactUsPage'));
+const LocationMapPage = lazy(() => import('./LocationMapPage'));
+const CampusTourPage = lazy(() => import('./CampusTourPage'));
+const ApplyNowPage = lazy(() => import('./ApplyNowPage'));
+const NaacPage = lazy(() => import('./NaacPage'));
+const NirfPage = lazy(() => import('./NirfPage'));
+const FeeStructurePage = lazy(() => import('./FeeStructurePage'));
+const ErpPage = lazy(() => import('./ErpPage'));
+const DailyNewsPage = lazy(() => import('./DailyNewsPage'));
+const GalleryPage = lazy(() => import('./GalleryPage'));
+const SpotlightDetailPage = lazy(() => import('./SpotlightDetailPage'));
 
 export const PAGE_COMPONENTS = {
   about: AboutUsPage,

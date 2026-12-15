@@ -11,7 +11,7 @@ export default function ContactUsPage({ onBackHome }) {
         eyebrow="REACH AMRITA SAI"
         title="Contact Amrita Sai"
         subtitle="Start your admission conversation here"
-        heroImage="/images/campus-hero-1.jpg"
+        heroImage="/images/campus-hero-1.webp"
         heroPosition="center 38%"
         onBackHome={onBackHome}
       />

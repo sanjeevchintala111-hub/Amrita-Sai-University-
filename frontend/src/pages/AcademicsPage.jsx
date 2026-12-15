@@ -282,7 +282,7 @@ export default function AcademicsPage({ page, onBackHome }) {
 
   const cseSpec = CSE_SPECIALIZATIONS[activeTab];
   const dept = DEPARTMENT_PROFILES[activeTab];
-  const heroImage = ACADEMICS_HERO_IMAGES[activeTab] || '/images/dept/dept-cse.jpg';
+  const heroImage = ACADEMICS_HERO_IMAGES[activeTab] || '/images/dept/dept-cse.webp';
 
   const pathwayCardClass =
     'flex items-center gap-4 border-t border-slate-200 pt-3.5 pb-1 transition-colors duration-200 hover:border-t-[#df6500] [&_h3]:m-0 [&_h3]:text-[15.5px] [&_h3]:font-bold [&_h3]:text-black [&_p]:mt-1 [&_p]:mb-0 [&_p]:text-[12.5px] [&_p]:text-black';
@@ -739,7 +739,7 @@ export default function AcademicsPage({ page, onBackHome }) {
             intro={PG_OUTCOMES['Outcome-Based Education'].intro}
             outcomes={PG_OUTCOMES['Outcome-Based Education'].outcomes}
             careers={PG_OUTCOMES['Outcome-Based Education'].careers}
-            image="/images/dept/dept-obe-photo.jpg"
+            image="/images/dept/dept-obe-photo.webp"
             imageAlt="Outcome Based Education mentoring"
           />
         </div>

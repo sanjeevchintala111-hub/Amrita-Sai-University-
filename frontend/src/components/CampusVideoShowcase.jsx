@@ -6,27 +6,27 @@ const CAMPUS_FILM_KEY = 'asist_campus_film_v1';
 
 const SAMPLE_SCENES = [
   {
-    image: '/images/campus-hero-1.jpg',
+    image: '/images/campus-hero-1.webp',
     caption: '01 / 05 — Aerial View of Amrita Sai Campus, Paritala',
     sub: '10.39-acre green campus along NH-65 within CRDA limits of Andhra Pradesh',
   },
   {
-    image: '/images/campus-hero-2.jpg',
+    image: '/images/campus-hero-2.webp',
     caption: '02 / 05 — Academic Blocks & Landscaped Lawns',
     sub: 'Smart classrooms, specialized labs, and student learning spaces',
   },
   {
-    image: '/images/campus-hero-3.jpg',
+    image: '/images/campus-hero-3.webp',
     caption: '03 / 05 — National Cyber Fest & Student Excellence',
     sub: 'Fostering innovation, technical fests, and competitive readiness',
   },
   {
-    image: '/images/campus-hero-4.jpg',
+    image: '/images/campus-hero-4.webp',
     caption: '04 / 05 — Annual Convocation & Graduation Ceremony',
     sub: 'Honoring Autonomous engineering and management graduates',
   },
   {
-    image: '/images/campus-hero-5.jpg',
+    image: '/images/campus-hero-5.webp',
     caption: '05 / 05 — Hands-On Science & Engineering Laboratories',
     sub: 'Guided experimentation with experienced faculty mentors',
   },

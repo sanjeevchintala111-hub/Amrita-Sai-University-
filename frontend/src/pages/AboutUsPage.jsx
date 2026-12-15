@@ -20,13 +20,13 @@ const ACCREDITATION_SUB_TABS = new Set([
 ]);
 
 const ABOUT_HERO_IMAGES = {
-  Overview: '/images/campus-hero-1.jpg',
-  'Vision & Mission': '/images/campus-hero-2.jpg',
-  Leadership: '/images/campus-hero-4.jpg',
-  Campus: '/images/campus-hero-1.jpg',
-  'Organization Chart': '/images/dept/dept-obe-photo.jpg',
-  "Principal's Message": '/images/campus-hero-3.jpg',
-  'Strategic Plan': '/images/dept/dept-cse.jpg',
+  Overview: '/images/campus-hero-1.webp',
+  'Vision & Mission': '/images/campus-hero-2.webp',
+  Leadership: '/images/campus-hero-4.webp',
+  Campus: '/images/campus-hero-1.webp',
+  'Organization Chart': '/images/dept/dept-obe-photo.webp',
+  "Principal's Message": '/images/campus-hero-3.webp',
+  'Strategic Plan': '/images/dept/dept-cse.webp',
 };
 
 function normalizeAboutTab(subTitle) {
@@ -55,7 +55,7 @@ export default function AboutUsPage({ page, onBackHome }) {
     );
   }
 
-  const heroImage = ABOUT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.jpg';
+  const heroImage = ABOUT_HERO_IMAGES[activeTab] || '/images/campus-hero-1.webp';
 
   const outcomeCardClass =
     'h-full border-t-2 border-t-sage-700 pt-4 pb-2 flex flex-col gap-2 [&_h3]:mt-1 [&_h3]:mb-0 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:leading-[1.3] [&_h3]:text-ink-900 [&_p]:m-0 [&_p]:text-[13.8px] [&_p]:leading-[1.62] [&_p]:text-ink-700';

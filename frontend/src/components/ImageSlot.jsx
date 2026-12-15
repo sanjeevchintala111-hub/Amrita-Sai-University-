@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Crop, ImagePlus, Trash2, Upload } from 'lucide-react';
 import { deleteMediaItem, getMediaItem, saveMediaItem } from '../utils/mediaStore';
 import { useCms } from '../utils/CmsContext';
-import ImageCropModal from './ImageCropModal';
+
+const ImageCropModal = lazy(() => import('./ImageCropModal'));
 
 const STORAGE_PREFIX = 'asist_image_slot_v1_';
 
@@ -192,14 +193,18 @@ export default function ImageSlot({
           </span>
         </div>
       )}
-      <ImageCropModal
-        open={Boolean(cropSrc)}
-        src={cropSrc}
-        title={`Crop & Fit — ${label}`}
-        defaultAspect={aspectRatio}
-        onApply={saveCroppedResult}
-        onCancel={() => setCropSrc('')}
-      />
+      {cropSrc && (
+        <Suspense fallback={null}>
+          <ImageCropModal
+            open={Boolean(cropSrc)}
+            src={cropSrc}
+            title={`Crop & Fit — ${label}`}
+            defaultAspect={aspectRatio}
+            onApply={saveCroppedResult}
+            onCancel={() => setCropSrc('')}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

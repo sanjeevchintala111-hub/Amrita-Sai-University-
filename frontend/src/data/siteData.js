@@ -122,7 +122,7 @@ export const HERO_SLIDES = [
       'Explore engineering and technology programs, and get to know campus life in Paritala.',
     ctaLabel: 'Explore Programs',
     ctaTarget: 'academics',
-    image: '/images/campus-hero-1.jpg',
+    image: '/images/campus-hero-1.webp',
     imagePosition: 'center 42%',
     badge: 'Amrita Sai campus, Paritala',
   },
@@ -135,7 +135,7 @@ export const HERO_SLIDES = [
       'NAAC-accredited B.Tech, M.Tech, MBA, and MCA programs set in a green campus environment.',
     ctaLabel: 'Explore Admissions',
     ctaTarget: 'admissions',
-    image: '/images/campus-hero-2.jpg',
+    image: '/images/campus-hero-2.webp',
     imagePosition: 'center center',
     badge: 'Academic Block & Gardens',
   },
@@ -148,7 +148,7 @@ export const HERO_SLIDES = [
       'National hackathons, cyber fests, and academic recognition empowering every student.',
     ctaLabel: 'View Campus Life',
     ctaTarget: 'campus-life',
-    image: '/images/campus-hero-3.jpg',
+    image: '/images/campus-hero-3.webp',
     imagePosition: 'center 22%',
     badge: 'ASIST Autonomous Events',
   },
@@ -161,7 +161,7 @@ export const HERO_SLIDES = [
       'Recognizing top scholars and graduates ready to lead in engineering, research, and management.',
     ctaLabel: 'Explore Placements',
     ctaTarget: 'placements',
-    image: '/images/campus-hero-4.jpg',
+    image: '/images/campus-hero-4.webp',
     imagePosition: 'center 20%',
     badge: 'Annual Convocation Ceremony',
   },
@@ -174,7 +174,7 @@ export const HERO_SLIDES = [
       'Dedicated science and engineering laboratories fostering analytical thinking and technical skill.',
     ctaLabel: 'Explore Facilities',
     ctaTarget: 'facilities',
-    image: '/images/campus-hero-5.jpg',
+    image: '/images/campus-hero-5.webp',
     imagePosition: 'center 25%',
     badge: 'Applied Science & Tech Labs',
   },
@@ -191,13 +191,13 @@ export const SPOTLIGHT_ITEMS = [
     description:
       'Keynote lecture and panel discussion on privacy engineering, cloud security, and quantum-safe cryptography across modern enterprise infrastructure. Hosted by the Department of Computer Science & Engineering.',
     meta: 'Monday, 14 December, 10:30am',
-    image: '/images/spotlight-1.jpg',
+    image: '/images/spotlight-1.webp',
     imageAlt: 'Illuminated cybersecurity microprocessor and circuit pathways',
     videos: [
-      { id: 'v1', title: 'Keynote Opening', duration: '0:22', poster: '/images/spotlight-1.jpg' },
-      { id: 'v2', title: 'Ethical Hacking Lab', duration: '0:18', poster: '/images/dept/dept-cse-iot.jpg' },
-      { id: 'v3', title: 'Cyber Panel Q&A', duration: '0:25', poster: '/images/campus-hero-3.jpg' },
-      { id: 'v4', title: 'Quantum Crypto Demo', duration: '0:16', poster: '/images/dept/dept-quantum.jpg' },
+      { id: 'v1', title: 'Keynote Opening', duration: '0:22', poster: '/images/spotlight-1.webp' },
+      { id: 'v2', title: 'Ethical Hacking Lab', duration: '0:18', poster: '/images/dept/dept-cse-iot.webp' },
+      { id: 'v3', title: 'Cyber Panel Q&A', duration: '0:25', poster: '/images/campus-hero-3.webp' },
+      { id: 'v4', title: 'Quantum Crypto Demo', duration: '0:16', poster: '/images/dept/dept-quantum.webp' },
     ],
   },
   {
@@ -210,13 +210,13 @@ export const SPOTLIGHT_ITEMS = [
     description:
       'Annual showcase of working software systems, AI assistants, and hardware prototypes built by undergraduate teams across all engineering branches at Amrita Sai Institute of Science and Technology.',
     meta: 'Thursday, 17 December, 2:00pm',
-    image: '/images/spotlight-2.jpg',
+    image: '/images/spotlight-2.webp',
     imageAlt: 'Innovate Amrita Student Project Expo minimal poster artwork',
     videos: [
-      { id: 'v1', title: 'IDEA Lab Showcase', duration: '0:24', poster: '/images/spotlight-2.jpg' },
-      { id: 'v2', title: 'Hardware Prototypes', duration: '0:19', poster: '/images/dept/dept-ece-photo.jpg' },
-      { id: 'v3', title: 'AAHWAN Expo Floor', duration: '0:21', poster: '/images/campus-hero-1.jpg' },
-      { id: 'v4', title: 'Student Team Pitch', duration: '0:15', poster: '/images/campus-hero-5.jpg' },
+      { id: 'v1', title: 'IDEA Lab Showcase', duration: '0:24', poster: '/images/spotlight-2.webp' },
+      { id: 'v2', title: 'Hardware Prototypes', duration: '0:19', poster: '/images/dept/dept-ece-photo.webp' },
+      { id: 'v3', title: 'AAHWAN Expo Floor', duration: '0:21', poster: '/images/campus-hero-1.webp' },
+      { id: 'v4', title: 'Student Team Pitch', duration: '0:15', poster: '/images/campus-hero-5.webp' },
     ],
   },
   {
@@ -229,13 +229,13 @@ export const SPOTLIGHT_ITEMS = [
     description:
       'Three-day intensive lab workshop covering transformer architectures, retrieval-augmented generation, and model deployment pipelines led by faculty researchers and visiting AI engineers.',
     meta: 'Saturday, 19 December, 9:30am',
-    image: '/images/spotlight-3.jpg',
+    image: '/images/spotlight-3.webp',
     imageAlt: 'Engineering students collaborating in the AI and Data Science lab',
     videos: [
-      { id: 'v1', title: 'LLM & RAG Lab', duration: '0:26', poster: '/images/spotlight-3.jpg' },
-      { id: 'v2', title: 'Big Data Cluster', duration: '0:18', poster: '/images/dept/dept-bigdata.jpg' },
-      { id: 'v3', title: 'AI Model Training', duration: '0:20', poster: '/images/dept/dept-aiml-photo.jpg' },
-      { id: 'v4', title: 'Data Science Sprint', duration: '0:17', poster: '/images/dept/dept-datascience.jpg' },
+      { id: 'v1', title: 'LLM & RAG Lab', duration: '0:26', poster: '/images/spotlight-3.webp' },
+      { id: 'v2', title: 'Big Data Cluster', duration: '0:18', poster: '/images/dept/dept-bigdata.webp' },
+      { id: 'v3', title: 'AI Model Training', duration: '0:20', poster: '/images/dept/dept-aiml-photo.webp' },
+      { id: 'v4', title: 'Data Science Sprint', duration: '0:17', poster: '/images/dept/dept-datascience.webp' },
     ],
   },
   {
@@ -248,13 +248,13 @@ export const SPOTLIGHT_ITEMS = [
     description:
       'Interactive corporate connect bringing HR leaders and technical recruiters to Paritala for pre-placement talks, mock technical interviews, and full-time engineering hiring drives.',
     meta: 'Tuesday, 22 December, 11:00am',
-    image: '/images/spotlight-4.jpg',
+    image: '/images/spotlight-4.webp',
     imageAlt: 'Placement seminar and speaker presentation in university auditorium',
     videos: [
-      { id: 'v1', title: 'Recruiter Keynote', duration: '0:20', poster: '/images/spotlight-4.jpg' },
-      { id: 'v2', title: 'Mock Interview Prep', duration: '0:18', poster: '/images/campus-hero-4.jpg' },
-      { id: 'v3', title: 'CRT Coding Bootcamp', duration: '0:22', poster: '/images/dept/dept-cse.jpg' },
-      { id: 'v4', title: 'Campus Tour & Offers', duration: '0:19', poster: '/images/campus-hero-2.jpg' },
+      { id: 'v1', title: 'Recruiter Keynote', duration: '0:20', poster: '/images/spotlight-4.webp' },
+      { id: 'v2', title: 'Mock Interview Prep', duration: '0:18', poster: '/images/campus-hero-4.webp' },
+      { id: 'v3', title: 'CRT Coding Bootcamp', duration: '0:22', poster: '/images/dept/dept-cse.webp' },
+      { id: 'v4', title: 'Campus Tour & Offers', duration: '0:19', poster: '/images/campus-hero-2.webp' },
     ],
   },
 ];
@@ -323,7 +323,7 @@ export const HOME_CAMPUS_BUILDINGS = [
     highlights: ['Autonomous R-23 Curriculum', 'Smart Lecture Theatres', 'Dedicated Faculty Cabins'],
     target: 'academics',
     cta: 'Explore Academics',
-    image: '/images/campus-hero-2.jpg',
+    image: '/images/campus-hero-2.webp',
   },
   {
     id: 'idea-lab',
@@ -335,7 +335,7 @@ export const HOME_CAMPUS_BUILDINGS = [
     highlights: ['₹90 Lakhs AICTE Grant', '11 Institutional Patents', 'IIC & Startup Support'],
     target: 'research',
     cta: 'View R&D Ecosystem',
-    image: '/images/dept/dept-aiml-photo.jpg',
+    image: '/images/dept/dept-aiml-photo.webp',
   },
   {
     id: 'computing-cluster',
@@ -348,7 +348,7 @@ export const HOME_CAMPUS_BUILDINGS = [
     target: 'academics',
     subTarget: 'CSE – AI & ML',
     cta: 'Explore Computing Labs',
-    image: '/images/dept/dept-cse.jpg',
+    image: '/images/dept/dept-cse.webp',
   },
   {
     id: 'central-library',
@@ -361,7 +361,7 @@ export const HOME_CAMPUS_BUILDINGS = [
     target: 'facilities',
     subTarget: 'Library',
     cta: 'Explore Library',
-    image: '/images/dept/dept-obe-photo.jpg',
+    image: '/images/dept/dept-obe-photo.webp',
   },
   {
     id: 'vlsi-core',
@@ -374,7 +374,7 @@ export const HOME_CAMPUS_BUILDINGS = [
     target: 'academics',
     subTarget: 'ECE Department',
     cta: 'Explore Engineering Wings',
-    image: '/images/dept/dept-ece-photo.jpg',
+    image: '/images/dept/dept-ece-photo.webp',
   },
   {
     id: 'hostels-sports',
@@ -387,7 +387,7 @@ export const HOME_CAMPUS_BUILDINGS = [
     target: 'facilities',
     subTarget: 'Hostels',
     cta: 'Explore Campus Facilities',
-    image: '/images/campus-hero-5.jpg',
+    image: '/images/campus-hero-5.webp',
   },
 ];
 
@@ -400,7 +400,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'CSE Department',
     tag: 'NBA Tier-1',
     summary: 'Core algorithms, software architecture, cloud systems, and full-stack engineering.',
-    image: '/images/dept/dept-cse.jpg',
+    image: '/images/dept/dept-cse.webp',
   },
   {
     id: 'prog-aiml',
@@ -410,7 +410,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'CSE – AI & ML',
     tag: 'High Demand',
     summary: 'Deep learning, NLP, computer vision, and production MLOps pipelines.',
-    image: '/images/dept/dept-aiml-photo.jpg',
+    image: '/images/dept/dept-aiml-photo.webp',
   },
   {
     id: 'prog-iot',
@@ -420,7 +420,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'CSE – IOT & Cyber Security',
     tag: 'Ethical Hacking Lab',
     summary: 'Network defense, packet forensics, embedded IoT telemetry, and smart contracts.',
-    image: '/images/dept/dept-cse-iot.jpg',
+    image: '/images/dept/dept-cse-iot.webp',
   },
   {
     id: 'prog-bigdata',
@@ -430,7 +430,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'CSE – Big Data Analytics',
     tag: '1:20 Node Cluster',
     summary: 'Distributed Hadoop/Spark clusters, predictive analytics, and enterprise data lakes.',
-    image: '/images/dept/dept-datascience.jpg',
+    image: '/images/dept/dept-datascience.webp',
   },
   {
     id: 'prog-quantum',
@@ -440,7 +440,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'Quantum Computing',
     tag: 'Next-Gen Lab',
     summary: 'Quantum algorithms, AI & Data Science tracks, and interdisciplinary research cohorts.',
-    image: '/images/dept/dept-quantum.jpg',
+    image: '/images/dept/dept-quantum.webp',
   },
   {
     id: 'prog-ece',
@@ -450,7 +450,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'ECE Department',
     tag: 'NBA Tier-1',
     summary: 'VLSI design, embedded systems, 6G communications, and signal processing labs.',
-    image: '/images/dept/dept-ece-photo.jpg',
+    image: '/images/dept/dept-ece-photo.webp',
   },
   {
     id: 'prog-eee',
@@ -460,7 +460,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'EEE Department',
     tag: 'NBA Tier-1',
     summary: 'Power electronics, smart grids, electric drives, and renewable energy systems.',
-    image: '/images/dept/dept-eee.jpg',
+    image: '/images/dept/dept-eee.webp',
   },
   {
     id: 'prog-mech-civil',
@@ -470,7 +470,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'Mechanical Department',
     tag: 'Core Infrastructure',
     summary: 'CAD/CAM, thermal systems, structural design, and sustainable infrastructure.',
-    image: '/images/dept/dept-mech-civil-photo.jpg',
+    image: '/images/dept/dept-mech-civil-photo.webp',
   },
   {
     id: 'prog-pg',
@@ -480,7 +480,7 @@ export const HOME_PROGRAM_CARDS = [
     subTarget: 'Management',
     tag: 'AP ICET / PGECET',
     summary: 'Business analytics, enterprise management, hotel management (MHM), and advanced computing.',
-    image: '/images/dept/dept-obe-photo.jpg',
+    image: '/images/dept/dept-obe-photo.webp',
   },
 ];
 
@@ -493,7 +493,7 @@ export const HOME_NEWS_ITEMS = [
     title: 'AICTE Sanctions ₹90 Lakh IDEA Lab & ATAL FDP Grant to Accelerate Student Innovation',
     excerpt:
       'Under the leadership of R&D Dean Dr. G. Vijay Kumar, Amrita Sai secured ₹90,00,000 under the AICTE IDEA Lab Scheme alongside ₹3,50,000 for AICTE ATAL FDP, empowering hands-on prototyping, 50+ indexed publications, and 11 institutional patents.',
-    image: '/images/campus-hero-2.jpg',
+    image: '/images/campus-hero-2.webp',
     imageAlt: 'Amrita Sai Academic Wing and Green Campus Courtyard',
     target: 'research',
     subTarget: 'Sponsored Projects',
@@ -506,7 +506,7 @@ export const HOME_NEWS_ITEMS = [
     title: 'Campus Placements Cross 342 Offers Across 19+ Leading Recruiters',
     excerpt:
       '687 eligible students participated in structured CRT and technical readiness drives, securing offers from Infosys, Tessolve, Hexaware, Renault Nissan, MRF, and Efftronics up to ₹8.0 LPA.',
-    image: '/images/campus-hero-4.jpg',
+    image: '/images/campus-hero-4.webp',
     imageAlt: 'Amrita Sai Annual Convocation and Graduate Success',
     target: 'placements',
   },
@@ -518,7 +518,7 @@ export const HOME_NEWS_ITEMS = [
     title: 'Faculty Patents Published on 6G Spectrum Allocation & IoT Wearable Health Monitors',
     excerpt:
       'Recent 2026 patents and Scopus/SCI publications span AI-enabled 6G networks, real-time ECG IoT wearables, OFDM deep learning channel estimation, and MRI segmentation.',
-    image: '/images/dept/dept-ece-photo.jpg',
+    image: '/images/dept/dept-ece-photo.webp',
     imageAlt: 'Electronics and Communication Research Lab',
     target: 'research',
     subTarget: 'Patents',
@@ -531,7 +531,7 @@ export const HOME_NEWS_ITEMS = [
     title: 'NBA Tier-1 Accreditation & NAAC Quality Framework Strengthens Outcome-Based Learning',
     excerpt:
       'Permanently affiliated to JNTUK as an Autonomous institute, ASIST maintains NBA Tier-1 accreditation for CSE, ECE, and EEE with merit laptop & tablet support incentives.',
-    image: '/images/campus-hero-3.jpg',
+    image: '/images/campus-hero-3.webp',
     imageAlt: 'Student Achievement and Academic Recognition at Amrita Sai',
     target: 'accreditation',
   },

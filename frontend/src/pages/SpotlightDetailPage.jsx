@@ -13,7 +13,7 @@ export default function SpotlightDetailPage({ page, onBackHome }) {
         eyebrow="CAMPUS SPOTLIGHT & EVENTS"
         title={item?.title || page.title}
         subtitle={item?.meta || 'Amrita Sai Institute of Science and Technology'}
-        heroImage={item?.image || '/images/campus-hero-1.jpg'}
+        heroImage={item?.image || '/images/campus-hero-1.webp'}
         heroPosition="center 36%"
         onBackHome={onBackHome}
       />
