@@ -92,7 +92,11 @@ export default function DailyNewsPage({ onBackHome }) {
       type: 'application/json',
       dataUrl: JSON.stringify(nextList),
     });
-    setSyncStatus(res?.connected ? 'Saved to DB & synced to Live Ticker!' : 'Saved locally');
+    setSyncStatus(
+      res?.connected
+        ? 'Saved to Xata & synced to Live Ticker!'
+        : res?.error || 'Xata not connected — news not saved to database.'
+    );
     window.setTimeout(() => setSyncStatus(''), 4000);
   };
 

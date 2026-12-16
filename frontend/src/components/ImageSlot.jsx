@@ -20,47 +20,32 @@ export default function ImageSlot({
 }) {
   const { isAdminEdit } = useCms();
   const inputRef = useRef(null);
-  const [previewSrc, setPreviewSrc] = useState(() => {
-    try {
-      return window.localStorage.getItem(`${STORAGE_PREFIX}${slotId}`) || '';
-    } catch {
-      return '';
-    }
-  });
+  const [previewSrc, setPreviewSrc] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [cropSrc, setCropSrc] = useState('');
 
   useEffect(() => {
     let active = true;
-    try {
-      const saved = window.localStorage.getItem(`${STORAGE_PREFIX}${slotId}`) || '';
-      setPreviewSrc(saved);
-      if (!saved) {
-        getMediaItem(`${STORAGE_PREFIX}${slotId}`).then((blobSrc) => {
-          if (active && typeof blobSrc === 'string' && blobSrc) {
-            setPreviewSrc(blobSrc);
-          }
-        });
-      }
-    } catch {
-      setPreviewSrc('');
-    }
+    setPreviewSrc('');
     setErrorMsg('');
+    getMediaItem(`${STORAGE_PREFIX}${slotId}`).then((remoteSrc) => {
+      if (active && typeof remoteSrc === 'string' && remoteSrc) {
+        setPreviewSrc(remoteSrc);
+      }
+    });
     return () => {
       active = false;
     };
   }, [slotId]);
 
-  const saveCroppedResult = (result) => {
+  const saveCroppedResult = async (result) => {
     if (!result) return;
     setPreviewSrc(result);
     setErrorMsg('');
     setCropSrc('');
-    saveMediaItem(`${STORAGE_PREFIX}${slotId}`, result);
-    try {
-      window.localStorage.setItem(`${STORAGE_PREFIX}${slotId}`, result);
-    } catch {
-      // Large images still persist cleanly via IndexedDB above.
+    const res = await saveMediaItem(`${STORAGE_PREFIX}${slotId}`, result);
+    if (!res?.connected) {
+      setErrorMsg(res?.error || 'Xata not connected — photo not saved to database.');
     }
   };
 
@@ -86,11 +71,6 @@ export default function ImageSlot({
     setErrorMsg('');
     if (inputRef.current) inputRef.current.value = '';
     deleteMediaItem(`${STORAGE_PREFIX}${slotId}`);
-    try {
-      window.localStorage.removeItem(`${STORAGE_PREFIX}${slotId}`);
-    } catch {
-      // Ignore storage errors.
-    }
   };
 
   const displaySrc = previewSrc || defaultSrc;

@@ -227,8 +227,8 @@ export default function Campus3DCanvas({ selectedId, onSelectBuilding }) {
     const res = await saveMediaItem(CAMPUS_3D_VIDEO_KEY, file);
     setVideoSyncStatus(
       res?.connected
-        ? 'Saved to database!'
-        : 'Saved in browser (start backend to sync NeonDB)'
+        ? 'Saved to Xata!'
+        : res?.error || 'Xata not connected — video not saved.'
     );
     window.setTimeout(() => setVideoSyncStatus(''), 4000);
   };

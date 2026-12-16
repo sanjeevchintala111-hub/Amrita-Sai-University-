@@ -11,13 +11,10 @@ import NewsSection3D from './components/NewsSection3D';
 import ResearchPlacements3D from './components/ResearchPlacements3D';
 import ScrollProgressRail from './components/ScrollProgressRail';
 import Footer from './components/Footer';
-import CookieBanner from './components/CookieBanner';
 
 const AdminStudio = lazy(() => import('./components/AdminStudio'));
-const AdminAuthGate = lazy(() => import('./components/AdminAuthGate'));
 const CustomTextBoxesLayer = lazy(() => import('./components/CustomTextBoxesLayer'));
 const ImageCropModal = lazy(() => import('./components/ImageCropModal'));
-import { apiUrl } from './utils/apiClient';
 import { CmsContext } from './utils/CmsContext';
 import { PAGE_COMPONENTS } from './pages';
 import { HERO_SLIDES, NAV_ITEMS, PAGE_TITLES, SPOTLIGHT_ITEMS } from './data/siteData';
@@ -33,8 +30,6 @@ import {
   getPageScope,
   isEditableImageElement,
   isEditableLeafElement,
-  loadPublishedImageOverrides,
-  loadPublishedTextOverrides,
   sanitizeRichHtml,
   savePublishedOverrides,
   writeCmsStyleToElement,
@@ -167,19 +162,10 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [cmsMode, setCmsMode] = useState(() => (isAdminUrl() ? 'admin-edit' : 'user'));
-  const [adminAuth, setAdminAuth] = useState({
-    checked: false,
-    configured: false,
-    passwordEnabled: false,
-    googleEnabled: false,
-    authenticated: false,
-    clientId: '',
-    email: null,
-  });
   const [editNavLinks, setEditNavLinks] = useState(false);
-  const [publishedText, setPublishedText] = useState(loadPublishedTextOverrides);
+  const [publishedText, setPublishedText] = useState({});
   const [publishedImages, setPublishedImages] = useState({});
-  const [draftText, setDraftText] = useState(loadPublishedTextOverrides);
+  const [draftText, setDraftText] = useState({});
   const [draftImages, setDraftImages] = useState({});
   const [dbStatus, setDbStatus] = useState({ checked: false, connected: false, reason: '' });
   const [saveToast, setSaveToast] = useState('');
@@ -197,37 +183,7 @@ export default function App() {
   const activeEditRef = useRef(null);
   const draftTextRef = useRef(draftText);
 
-  useEffect(() => {
-    if (cmsMode === 'user') return undefined;
-    let active = true;
-    fetch(apiUrl('/api/admin-auth'), { credentials: 'include' })
-      .then((res) => res.json())
-      .then((json) => {
-        if (!active) return;
-        setAdminAuth({
-          checked: true,
-          configured: Boolean(json?.configured),
-          passwordEnabled: Boolean(json?.passwordEnabled),
-          googleEnabled: Boolean(json?.googleEnabled),
-          authenticated: Boolean(json?.authenticated),
-          clientId: json?.clientId || '',
-          email: json?.email || null,
-        });
-      })
-      .catch(() => {
-        if (!active) return;
-        setAdminAuth((prev) => ({ ...prev, checked: true }));
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [cmsMode]);
-
-  const adminGateBlocked =
-    cmsMode !== 'user' &&
-    (!adminAuth.checked || (adminAuth.configured && !adminAuth.authenticated));
-  const effectiveCmsMode = adminGateBlocked ? 'user' : cmsMode;
+  const effectiveCmsMode = cmsMode;
 
   const pageScope = getPageScope(activePage);
   const boxesKey = `boxes::${pageScope}`;
@@ -241,15 +197,9 @@ export default function App() {
     setDraftText(next);
   }, []);
 
-  // Hydrate published CMS & image overrides from NeonDB first, then IndexedDB fallback
+  // Hydrate published CMS & image overrides directly from Xata
   useEffect(() => {
     let active = true;
-
-    loadPublishedImageOverrides().then((imgMap) => {
-      if (!active || !imgMap) return;
-      setPublishedImages(imgMap);
-      setDraftImages((prev) => (Object.keys(prev).length ? prev : imgMap));
-    });
 
     if (cmsMode !== 'user') {
       checkDbHealth().then((health) => {
@@ -874,8 +824,8 @@ export default function App() {
     setActivePage({ id: 'home', title: 'Home', subTitle: null });
     setSaveToast(
       res?.connected
-        ? 'All changes saved to NeonDB! Returned to normal user interface.'
-        : 'Saved in browser cache (set DATABASE_URL in .env to sync NeonDB).'
+        ? 'All changes saved directly to Xata!'
+        : 'Xata is not connected — set XATA_DATABASE_URL to save changes.'
     );
     window.setTimeout(() => setSaveToast(''), 4500);
   };
@@ -903,19 +853,6 @@ export default function App() {
 
   return (
     <CmsContext.Provider value={{ cmsMode: effectiveCmsMode, isAdminEdit: effectiveCmsMode === 'admin-edit' }}>
-      {cmsMode !== 'user' && adminAuth.checked && adminAuth.configured && !adminAuth.authenticated && (
-        <Suspense fallback={null}>
-          <AdminAuthGate
-            clientId={adminAuth.clientId}
-            passwordEnabled={adminAuth.passwordEnabled}
-            googleEnabled={adminAuth.googleEnabled}
-            onAuthenticated={(email) =>
-              setAdminAuth((prev) => ({ ...prev, authenticated: true, email }))
-            }
-            onCancel={() => leaveAdminToNormalUrl('')}
-          />
-        </Suspense>
-      )}
       <div
         ref={shellRef}
         className={`site-shell min-h-screen flex flex-col overflow-x-clip ${
@@ -1050,7 +987,6 @@ export default function App() {
       </div>
 
       <Footer onNavigate={navigateToPage} />
-      {effectiveCmsMode === 'user' && <CookieBanner />}
 
       {pendingAdminCrop && (
         <Suspense fallback={null}>

@@ -145,7 +145,7 @@ export default function AdminStudio({
             <span className="h-3.5 w-px bg-[#2d4d7a]" aria-hidden="true" />
             <span className="text-[12.5px] text-slate-200">
               Showing exactly how visitors will see your website. Click <strong>Save</strong> to
-              publish to {dbStatus?.connected ? 'NeonDB' : 'browser'} and open the normal URL.
+              publish to {dbStatus?.connected ? 'Xata' : 'browser'} and open the normal URL.
             </span>
           </div>
 
@@ -190,12 +190,12 @@ export default function AdminStudio({
               }`}
               title={
                 dbStatus?.connected
-                  ? 'Connected to Neon Postgres'
-                  : dbStatus?.reason || 'Set DATABASE_URL in backend/.env to enable NeonDB'
+                  ? 'Connected to Xata PostgreSQL'
+                  : dbStatus?.reason || 'Set XATA_DATABASE_URL in backend/.env to enable Xata'
               }
             >
               <Database size={13} />
-              <span>{dbStatus?.connected ? 'NeonDB Connected' : 'NeonDB: Set .env'}</span>
+              <span>{dbStatus?.connected ? 'Xata Connected' : 'Xata: Set .env'}</span>
             </span>
 
             <div>
@@ -244,7 +244,7 @@ export default function AdminStudio({
               type="button"
               className={adminBtnGhost}
               onClick={handleOpenSubmissions}
-              title="View Apply Now & Grievance submissions stored in NeonDB"
+              title="View Apply Now & Grievance submissions stored in Xata"
             >
               <Inbox size={13} />
               <span>Submissions</span>
@@ -521,7 +521,7 @@ export default function AdminStudio({
             <span>
               Click any text or photo on any page to edit/format/upload, upload PDFs on any document
               card, then click <strong>View</strong> and <strong>Save</strong> to publish{' '}
-              {dbStatus?.connected ? 'to NeonDB' : ''} and return to the normal website.
+              {dbStatus?.connected ? 'to Xata' : ''} and return to the normal website.
             </span>
           </div>
         </div>
@@ -552,17 +552,17 @@ export default function AdminStudio({
             <div className="p-5 overflow-y-auto">
               {!dbStatus?.connected ? (
                 <p className="m-0 text-[14px] text-ink-700 leading-[1.6]">
-                  NeonDB is not connected yet. Paste your Neon connection string into{' '}
-                  <code>DATABASE_URL</code> inside <code>backend/.env</code> and restart the backend
-                  server.
+                  Xata is not connected yet. Paste your Xata PostgreSQL connection string into{' '}
+                  <code>XATA_DATABASE_URL</code> inside <code>backend/.env</code> and restart the
+                  backend server.
                 </p>
               ) : loadingSubs ? (
                 <p className="m-0 text-[14px] text-ink-700 leading-[1.6]">
-                  Loading records from NeonDB...
+                  Loading records from Xata...
                 </p>
               ) : submissions.length === 0 ? (
                 <p className="m-0 text-[14px] text-ink-700 leading-[1.6]">
-                  No form submissions recorded in NeonDB yet.
+                  No form submissions recorded in Xata yet.
                 </p>
               ) : (
                 <div className="flex flex-col gap-3">
